@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="my">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -174,6 +174,28 @@
       .q-legend .sw.dash { border-top: 2px dashed var(--term-amber); }
       .q-legend .sw.adj { border-top: 2px dashed #7cc4ff; }
       .q-legend .sw.buy { width: 10px; height: 10px; border-radius: 50%; background: var(--term-amber); border-top: 0; vertical-align: -1px; }
+      .q-chart-title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; color: var(--term-ink); margin: 0 0 12px; }
+
+      /* home preview tile: mini chart + price, opens the Quotron page */
+      .pv-tile {
+        display: block; width: 100%; text-align: left; cursor: pointer;
+        appearance: none; -webkit-appearance: none;
+        background: var(--term-bg); color: var(--term-ink);
+        border: 1px solid var(--term-line); border-radius: var(--radius);
+        padding: 16px 20px; margin-bottom: 16px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      .pv-tile:hover { border-color: var(--term-amber); }
+      .pv-tile:focus-visible { outline: 2px solid var(--term-amber); outline-offset: 2px; }
+      .pv-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .pv-sym { font-size: 16px; font-weight: 700; letter-spacing: 0.04em; }
+      .pv-title { font-size: 12.5px; font-weight: 600; color: var(--term-dim); }
+      .pv-mid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; margin-top: 6px; }
+      .pv-price { font-size: 30px; font-weight: 700; line-height: 1.1; }
+      .pv-chg { font-size: 15px; font-weight: 700; }
+      .pv-chg.up { color: var(--term-green); } .pv-chg.dn { color: var(--term-red); }
+      .pv-chart { display: block; margin-top: 10px; }
+      .pv-chart svg { display: block; width: 100%; height: auto; }
 
       /* buy-marker popup on the quotron chart */
       .buy-dot { cursor: pointer; outline: none; }
@@ -205,7 +227,8 @@
       .q-ranges button[aria-pressed="true"] { color: #0b120e; background: var(--term-green); border-color: var(--term-green); }
       #q-reset { color: var(--term-amber); border-color: var(--term-amber); }
       #q-viewlab { font-size: 12px; color: var(--term-dim); font-weight: 600; letter-spacing: 0.03em; margin-left: auto; }
-      .q-chart svg { touch-action: none; cursor: crosshair; }
+      .q-chart svg { touch-action: none; cursor: grab; }
+      .q-chart.panning svg { cursor: grabbing; }
       .q-tip {
         position: absolute; z-index: 6; pointer-events: none;
         transform: translate(-50%, calc(-100% - 12px));
@@ -215,9 +238,59 @@
         font-size: 12.5px; font-weight: 600; line-height: 1.5; white-space: pre-line;
         width: max-content; max-width: min(280px, 88%); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       }
-      .q-sel { position: absolute; z-index: 4; pointer-events: none; background: rgba(62, 207, 122, 0.13); border-left: 1px solid var(--term-green); border-right: 1px solid var(--term-green); }
       .q-legend .sw.candle-up { width: 7px; height: 13px; border-top: 0; border-radius: 1px; background: var(--term-green); vertical-align: -2px; }
       .q-legend .sw.candle-dn { width: 7px; height: 13px; border-top: 0; border-radius: 1px; background: var(--term-red); vertical-align: -2px; margin-right: 8px; }
+
+      /* ---------- home insights (terminal style) ---------- */
+      .tcard {
+        background: var(--term-bg); color: var(--term-ink);
+        border: 1px solid var(--term-line); border-radius: var(--radius);
+        padding: 20px; margin-bottom: 16px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      .tcard h2 { color: var(--term-ink); }
+      .tcard .block-head .when { color: var(--term-dim); }
+      .tnote { font-size: 13px; color: var(--term-dim); margin: 12px 0 0; line-height: 1.55; font-family: "Public Sans", "Noto Sans Myanmar", system-ui, sans-serif; }
+
+      /* return waterfall */
+      .wf { position: relative; }
+      .wf-cols { display: flex; gap: 12px; }
+      .wf-col { flex: 1; min-width: 0; text-align: center; }
+      .wf-plot { position: relative; height: 148px; }
+      .wf-zero { position: absolute; left: 0; right: 0; top: 74px; border-top: 1px solid var(--term-dim); opacity: 0.55; }
+      .wf-bar { position: absolute; left: 50%; transform: translateX(-50%); width: min(62px, 72%); border-radius: 4px; }
+      .wf-bar.red { background: var(--term-red); }
+      .wf-bar.grn { background: var(--term-green); }
+      .wf-bar.amb { background: var(--term-amber); }
+      .wf-val { position: absolute; left: -8px; right: -8px; text-align: center; font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+      .wf-val.red { color: var(--term-red); }
+      .wf-val.grn { color: var(--term-green); }
+      .wf-val.amb { color: var(--term-amber); }
+      .wf-name { margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--term-dim); line-height: 1.45; }
+
+      /* remittance readiness */
+      .tkv { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 8px 0; border-bottom: 1px dashed var(--term-line); font-size: 15px; }
+      .tkv .k { color: var(--term-dim); }
+      .tkv .v { font-weight: 700; text-align: right; white-space: nowrap; }
+      .r-status { margin-top: 14px; font-size: 19px; font-weight: 700; }
+      .r-status.ok { color: var(--term-green); }
+      .r-status.bad { color: var(--term-red); }
+
+      /* price milestones */
+      .ms-head, .ms-row { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto auto; gap: 6px 14px; align-items: baseline; }
+      .ms-head { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--term-dim); font-weight: 600; padding-bottom: 7px; border-bottom: 1px solid var(--term-line); }
+      html[lang="my"] .ms-head { letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+      .ms-head .r, .ms-row .r { text-align: right; }
+      .ms-row { padding: 10px 0; border-bottom: 1px dashed var(--term-line); font-size: 15px; }
+      .ms-row:last-child { border-bottom: 0; }
+      .ms-price { font-weight: 700; font-size: 16.5px; }
+      .ms-name { color: var(--term-dim); font-size: 13.5px; }
+      .ms-move { font-weight: 700; }
+      .ms-move.up { color: var(--term-green); }
+      .ms-move.dn { color: var(--term-red); }
+      .ms-pnl { font-weight: 700; }
+      .ms-pnl.up { color: var(--term-green); }
+      .ms-pnl.dn { color: var(--term-red); }
 
       /* ---------- tables ---------- */
       table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -261,7 +334,7 @@
         .navbtn { justify-content: center; background: var(--surface-2); flex: 1; }
         .navbtn[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
         .main { padding: 18px 14px 48px; }
-        .card, .quotron { padding: 16px; }
+        .card, .quotron, .tcard, .pv-tile { padding: 16px; }
         .q-grid { grid-template-columns: repeat(2, 1fr); }
         table.stack thead { display: none; }
         table.stack, table.stack tbody, table.stack tfoot, table.stack tr, table.stack td { display: block; width: 100%; }
@@ -293,6 +366,10 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
             <span class="nl" data-i18n="nav_home">Home</span>
           </button>
+          <button class="navbtn" data-nav="quotron">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3"/><path d="M7 15v6"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><path d="M17 2v4"/><path d="M17 15v5"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg>
+            <span class="nl" data-i18n="nav_quotron">Quotron</span>
+          </button>
           <button class="navbtn" data-nav="options">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg>
             <span class="nl" data-i18n="nav_options">Options</span>
@@ -304,8 +381,8 @@
         </nav>
         <div class="side-foot">
           <div class="langtoggle" role="group" aria-label="Language / ဘာသာစကား">
-            <button id="lang-en" aria-pressed="true">English</button>
-            <button id="lang-my" aria-pressed="false">မြန်မာ</button>
+            <button id="lang-en" aria-pressed="false">English</button>
+            <button id="lang-my" aria-pressed="true">မြန်မာ</button>
           </div>
           <p class="side-note" data-i18n="side_note">All figures USD.</p>
         </div>
@@ -317,58 +394,17 @@
           <!-- ================= PAGE · HOME ================= -->
           <section class="page" id="page-home" aria-label="Home">
 
-            <div class="quotron" aria-label="UBER quote">
-              <div class="q-head">
-                <div class="q-sym">UBER <span class="q-name">Uber Technologies, Inc. · NYSE</span></div>
-                <div class="q-asof" id="q-asof">CLOSE · FRI 27 NOV 2026</div>
-              </div>
-              <div class="q-price-row">
-                <div class="q-price" id="q-price">$66.63</div>
-                <div class="q-chg up" id="q-chg">▲ +0.28 (+0.42%)</div>
-                <div class="q-day" data-i18n="q_today">Today</div>
-              </div>
-              <div class="q-grid">
-                <div class="q-cell"><div class="lab" data-i18n="q_open">Open</div><div class="val" id="q-open">67.35</div></div>
-                <div class="q-cell"><div class="lab" data-i18n="q_high">Day high</div><div class="val" id="q-high">67.76</div></div>
-                <div class="q-cell"><div class="lab" data-i18n="q_low">Day low</div><div class="val" id="q-low">66.45</div></div>
-                <div class="q-cell"><div class="lab" data-i18n="q_prev">Prev close</div><div class="val" id="q-prev">66.35</div></div>
-                <div class="q-cell"><div class="lab" data-i18n="q_vol">Volume</div><div class="val" id="q-vol">7.94M</div></div>
-                <div class="q-cell"><div class="lab" data-i18n="q_cost">Avg cost</div><div class="val" id="q-cost-val">71.64</div></div>
-              </div>
-              <div class="q-range">
-                <div class="lab" data-i18n="q_52">52-week range</div>
-                <div class="q-track">
-                  <div class="q-dayseg" id="q-dayseg"></div>
-                  <div class="q-dot" id="q-dot"></div>
-                </div>
-                <div class="q-range-ends"><span id="q-52lo">63.29</span><span id="q-52hi">92.78</span></div>
-              </div>
-              <div class="q-chart">
-                <div class="q-tools">
-                  <div class="q-ranges" role="group" aria-label="Chart range">
-                    <button type="button" data-range="3M">3M</button>
-                    <button type="button" data-range="6M">6M</button>
-                    <button type="button" data-range="1Y">1Y</button>
-                    <button type="button" data-range="2Y">2Y</button>
-                    <button type="button" data-range="ALL" data-i18n="q_all">All</button>
-                  </div>
-                  <button type="button" id="q-reset" data-i18n="q_reset" hidden>Reset view</button>
-                  <span id="q-viewlab"></span>
-                </div>
-                <div id="chart" role="img" aria-label="UBER daily price candles from the IPO on 10 May 2019 to 27 November 2026, with markers on the two share purchases. Drag across the chart to zoom in."></div>
-                <div class="q-pop" id="q-pop" hidden></div>
-                <div class="q-tip" id="q-tip" hidden></div>
-                <div class="q-sel" id="q-sel" hidden></div>
-                <div class="q-legend">
-                  <span><span class="sw candle-up"></span><span class="sw candle-dn"></span><span data-i18n="lg_close">Daily candles</span></span>
-                  <span><span class="sw dash"></span><span data-i18n="lg_cost">Avg cost $71.64</span></span>
-                  <span><span class="sw adj"></span><span data-i18n="lg_adjcost">Adjusted cost $67.58</span></span>
-                  <span><span class="sw buy"></span><span data-i18n="lg_buy1">Bought 300 · 16 Oct 2026 · put assigned @ $72</span></span>
-                  <span><span class="sw buy"></span><span data-i18n="lg_buy2">Bought 34 · 21 Oct 2026 · @ $68.50</span></span>
-                  <span id="q-src">10 MAY 2019 – 27 NOV 2026 · YAHOO FINANCE</span>
-                </div>
-              </div>
-            </div>
+            <button type="button" class="pv-tile" id="pv-tile">
+              <span class="pv-head">
+                <span class="pv-sym">UBER</span>
+                <span class="pv-title" data-i18n="q_chart_title">Candlestick chart</span>
+              </span>
+              <span class="pv-mid">
+                <span class="pv-price" id="pv-price">$66.63</span>
+                <span class="pv-chg up" id="pv-chg">▲ +0.28 (+0.42%)</span>
+              </span>
+              <span class="pv-chart" id="pv-chart"></span>
+            </button>
 
             <div class="stats">
               <div class="stat"><div class="lab" data-i18n="st_equity">Total value</div><div class="val mono" id="st-equity">$22,869.28</div></div>
@@ -408,6 +444,121 @@
               <div class="kv"><span class="k" data-i18n="a_wd">Withdrawals</span><span class="v mono" id="a-wd-val">$0</span></div>
               <div class="kv total"><span class="k" data-i18n="a_cash">Cash</span><span class="v mono" id="a-cash-val">$614.86</span></div>
             </section>
+
+            <section class="tcard" aria-label="Where the return comes from">
+              <div class="block-head"><h2 data-i18n="wf_title">Where the return comes from</h2><span class="when">USD</span></div>
+              <div class="wf" id="wf" role="img" aria-label="Shares (unrealised) −$1,674.58, premiums net +$1,356.94, cumulative P&amp;L −$317.64">
+                <div class="wf-zero" aria-hidden="true"></div>
+                <div class="wf-cols">
+                  <div class="wf-col">
+                    <div class="wf-plot">
+                      <div class="wf-bar red" id="wf-bar-shares" style="top:50%;height:56px"></div>
+                      <div class="wf-val red" id="wf-val-shares" style="top:calc(50% + 62px)">−$1,674.58</div>
+                    </div>
+                    <div class="wf-name" data-i18n="wf_shares">Shares (unrealised)</div>
+                  </div>
+                  <div class="wf-col">
+                    <div class="wf-plot">
+                      <div class="wf-bar grn" id="wf-bar-prem" style="bottom:50%;height:45px"></div>
+                      <div class="wf-val grn" id="wf-val-prem" style="bottom:calc(50% + 51px)">+$1,356.94</div>
+                    </div>
+                    <div class="wf-name" data-i18n="wf_prem">Premiums, net</div>
+                  </div>
+                  <div class="wf-col">
+                    <div class="wf-plot">
+                      <div class="wf-bar amb" id="wf-bar-total" style="top:50%;height:11px"></div>
+                      <div class="wf-val amb" id="wf-val-total" style="top:calc(50% + 17px)">−$317.64</div>
+                    </div>
+                    <div class="wf-name" data-i18n="wf_total">Cumulative P&amp;L</div>
+                  </div>
+                </div>
+              </div>
+              <p class="tnote" data-i18n="wf_note">Derived cash omits the $0.01 CAT fee on the 21 Oct share buy, so the derived total (−$317.64) runs 1¢ above the app balance (−$317.65) — not the $0.07 premium rounding, which is $1.00 and already handled by the typed $20 gross.</p>
+            </section>
+
+            <section class="tcard" aria-label="Next remittance readiness">
+              <div class="block-head"><h2 data-i18n="r_title">Next $500 remittance</h2></div>
+              <div class="tkv"><span class="k" data-i18n="r_cash">Cash on hand</span><span class="v mono" id="r-cash-val">$614.87</span></div>
+              <div class="tkv"><span class="k" data-i18n="r_target">Target</span><span class="v mono">$500.00</span></div>
+              <div class="r-status ok" id="r-status">Covered · $114.87 spare</div>
+            </section>
+
+            <section class="tcard" aria-label="Price milestones">
+              <div class="block-head"><h2 data-i18n="m_title">Price milestones</h2><span class="when">USD</span></div>
+              <div class="ms-head"><span data-i18n="m_price">Price</span><span></span><span data-i18n="m_move">Move</span><span class="r" data-i18n="m_pnl">Total P&amp;L</span></div>
+              <div class="ms-row">
+                <span class="ms-price mono" id="ms-p-0">$67.58</span>
+                <span class="ms-name" data-i18n="m_be">Breakeven</span>
+                <span class="ms-move up" id="ms-mv-0">+1.4%</span>
+                <span class="ms-pnl mono r" id="ms-pnl-0">$0.00</span>
+              </div>
+              <div class="ms-row">
+                <span class="ms-price mono" id="ms-p-1">$71.64</span>
+                <span class="ms-name" data-i18n="m_cost">Cost recovered</span>
+                <span class="ms-move up" id="ms-mv-1">+7.5%</span>
+                <span class="ms-pnl mono r up" id="ms-pnl-1">+$1,356.94</span>
+              </div>
+              <div class="ms-row">
+                <span class="ms-price mono" id="ms-p-2">$80.00</span>
+                <span class="ms-name" data-i18n="m_t80">Target price</span>
+                <span class="ms-move up" id="ms-mv-2">+20.1%</span>
+                <span class="ms-pnl mono r up" id="ms-pnl-2">+$4,147.94</span>
+              </div>
+            </section>
+          </section>
+
+          <!-- ================= PAGE · QUOTRON ================= -->
+          <section class="page" id="page-quotron" aria-label="Quotron" hidden>
+
+            <div class="quotron" aria-label="UBER quote">
+              <div class="q-head">
+                <div class="q-sym">UBER <span class="q-name">Uber Technologies, Inc. · NYSE</span></div>
+                <div class="q-asof" id="q-asof">CLOSE · FRI 27 NOV 2026</div>
+              </div>
+              <div class="q-price-row">
+                <div class="q-price" id="q-price">$66.63</div>
+                <div class="q-chg up" id="q-chg">▲ +0.28 (+0.42%)</div>
+                <div class="q-day" data-i18n="q_today">Today</div>
+              </div>
+              <div class="q-grid">
+                <div class="q-cell"><div class="lab" data-i18n="q_open">Open</div><div class="val" id="q-open">67.35</div></div>
+                <div class="q-cell"><div class="lab" data-i18n="q_high">Day high</div><div class="val" id="q-high">67.76</div></div>
+                <div class="q-cell"><div class="lab" data-i18n="q_low">Day low</div><div class="val" id="q-low">66.45</div></div>
+                <div class="q-cell"><div class="lab" data-i18n="q_prev">Prev close</div><div class="val" id="q-prev">66.35</div></div>
+                <div class="q-cell"><div class="lab" data-i18n="q_vol">Volume</div><div class="val" id="q-vol">7.94M</div></div>
+                <div class="q-cell"><div class="lab" data-i18n="q_cost">Avg cost</div><div class="val" id="q-cost-val">71.64</div></div>
+              </div>
+              <div class="q-range">
+                <div class="lab" data-i18n="q_52">52-week range</div>
+                <div class="q-track">
+                  <div class="q-dayseg" id="q-dayseg"></div>
+                  <div class="q-dot" id="q-dot"></div>
+                </div>
+                <div class="q-range-ends"><span id="q-52lo">63.29</span><span id="q-52hi">92.78</span></div>
+              </div>
+              <div class="q-chart">
+                <h2 class="q-chart-title" data-i18n="q_chart_title">Candlestick chart</h2>
+                <div class="q-tools">
+                  <div class="q-ranges" role="group" aria-label="Chart range">
+                    <button type="button" data-range="3M">3M</button>
+                    <button type="button" data-range="6M">6M</button>
+                    <button type="button" data-range="1Y">1Y</button>
+                    <button type="button" data-range="2Y">2Y</button>
+                    <button type="button" data-range="ALL" data-i18n="q_all">All</button>
+                  </div>
+                  <button type="button" id="q-reset" data-i18n="q_reset" hidden>Reset view</button>
+                  <span id="q-viewlab"></span>
+                </div>
+                <div id="chart" role="img" aria-label="UBER daily price candles from the IPO on 10 May 2019 to 27 November 2026, with markers on the two share purchases. Drag across the chart to pan sideways through the history."></div>
+                <div class="q-pop" id="q-pop" hidden></div>
+                <div class="q-tip" id="q-tip" hidden></div>
+                <div class="q-legend">
+                  <span><span class="sw dash"></span><span data-i18n="lg_cost">Avg cost $71.64</span></span>
+                  <span><span class="sw adj"></span><span data-i18n="lg_adjcost">Adjusted cost $67.58</span></span>
+                </div>
+              </div>
+            </div>
+
           </section>
 
           <!-- ================= PAGE · OPTIONS ================= -->
@@ -527,7 +678,7 @@
             { date: '2026-10-26', type: 'Call', strike: 72, expiry: '2026-11-06', lots: 3, premium: 0.87, gross: 261, fees: 0.15, outcome: 'Expired worthless' },
             { date: '2026-11-09', type: 'Call', strike: 72, expiry: '2026-11-13', lots: 3, premium: 0.45, gross: 135, fees: 0.15, outcome: 'Expired worthless' },
             { date: '2026-11-16', type: 'Call', strike: 73, expiry: '2026-11-20', lots: 3, premium: 0.35, gross: 105, fees: 0.15, outcome: 'Expired worthless' },
-            { date: '2026-11-27', type: 'Call', strike: 68, expiry: '2026-11-27', lots: 3, premium: 0.07, gross: 20, fees: 0, outcome: 'Expired worthless' }
+            { date: '2026-11-27', type: 'Call', strike: 68, expiry: '2026-11-27', lots: 3, premium: 0.07, gross: 20, fees: 0.15, outcome: 'Expired worthless' }
           ],
           shares: [
             { date: '2026-10-16', shares: 300, price: 72, amount: 21600, note: 'Put assigned @ $72' },
@@ -562,6 +713,7 @@
             q_vol: "အရောင်းအဝယ် ပမာဏ",
             q_cost: "သင်၏ပျမ်းမျှဝယ်စျေး",
             q_52: "52 ပတ် အကွာအဝေး",
+            q_chart_title: "ဖယောင်းတိုင်ဇယား",
             lg_close: "နေ့စဉ် ဈေးနှုန်း မီးခွက်ပုံ",
             lg_cost: "သင်၏ပျမ်းမျှဝယ်စျေး $71.64",
             lg_adjcost: "ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $67.58",
@@ -586,6 +738,25 @@
             a_bought: "ရှယ်ယာ ဝယ်ယူမှု",
             a_wd: "ငွေထုတ်ယူမှုအကြိမ်အရေ",
             a_cash: "ငွေသား",
+            wf_title: "အမြတ်/အရှုံး ဘယ်ကလာသလဲ",
+            wf_shares: "ရှယ်ယာ (စာရင်းပေါ်)",
+            wf_prem: "အာမခံကြေး (အသားတင်)",
+            wf_total: "စုစုပေါင်း အမြတ်/အရှုံး",
+            wf_note: "တွက်ချက်ထားသော ငွေသားတွင် 21 အောက်တိုဘာ ရှယ်ယာဝယ်ယူမှု၏ $0.01 CAT အခကြေးငွေ မပါဝင်သောကြောင့် တွက်ချက်ထားသော စုစုပေါင်း (−$317.64) သည် အက်ပ်လက်ကျန် (−$317.65) ထက် 1¢ ပိုများသည် — ၎င်းသည် $0.07 ပရီမီယံ အဝိုင်းချိန်ခြင်းကြောင့် မဟုတ်ပါ။ ၎င်းမှာ $1.00 ဖြစ်ပြီး ရေးသွင်းထားသော $20 စုစုပေါင်းဖြင့် ကိုင်တွယ်ပြီးဖြစ်သည်။",
+            r_title: "နောက်ထပ် $500 ငွေလွှဲ",
+            r_cash: "လက်ဝယ်ရှိငွေသား",
+            r_target: "ပစ်မှတ်",
+            r_covered: "လုံလောက်သည်",
+            r_spare: "ပိုလျှံ",
+            r_shortfall: "မလုံလောက်ပါ",
+            r_short: "လိုအပ်သည်",
+            m_title: "ဈေးနှုန်း မှတ်တိုင်များ",
+            m_price: "ဈေးနှုန်း",
+            m_move: "အရွေ့",
+            m_pnl: "စုစုပေါင်း အမြတ်/အရှုံး",
+            m_be: "အရှုံးအမြတ်မရှိ မှတ်",
+            m_cost: "ဝယ်ယူစားရိတ် ပြန်ရမှတ်",
+            m_t80: "ပစ်မှတ်ဈေးနှုန်း",
             o_title: "ခေါ်စျေး/ပစ်စျေးစာချုပ်များ",
             o_gross: "အာမခံကြေး (စုစုပေါင်းရငွေ)",
             o_fees: "အခကြေးငွေ",
@@ -623,7 +794,7 @@
         var COL_EN = { sold: 'Date sold', contract: 'Contract', expiry: 'Expiry', prem: 'Premium', lots: 'Lots', gross: 'Gross', outcome: 'Outcome' };
         var en = {};
         document.querySelectorAll('[data-i18n]').forEach(function (el) { en[el.getAttribute('data-i18n')] = el.innerHTML; });
-        var curLang = 'en';
+        var curLang = 'my';
         function L(key) { return curLang === 'my' && dict.my[key] ? dict.my[key] : (en[key] != null ? en[key] : key); }
 
         /* ---------- formatting ---------- */
@@ -883,8 +1054,49 @@
           syncTools(disp.agg);
         }
 
-        /* ----- gestures: drag to zoom, pinch, wheel, hover/tap tooltip ----- */
+        /* ----- home preview tile: mini candles of the most recent weeks,
+           drawn from the same candle data as the full chart ----- */
+        function renderPreview() {
+          var box = document.getElementById('pv-chart');
+          if (!box || !ALL.length) return;
+          var n = Math.min(ALL.length, 66);
+          var list = ALL.slice(ALL.length - n);
+          var W = 660, H = 92, pT = 6, pB = 6;
+          var lo = Infinity, hi = -Infinity;
+          list.forEach(function (c) { lo = Math.min(lo, c.l); hi = Math.max(hi, c.h); });
+          if (!(hi > lo)) hi = lo + 1;
+          var ph = H - pT - pB;
+          function Y(v) { return pT + (1 - (v - lo) / (hi - lo)) * ph; }
+          var step = W / n, bw = Math.max(1, step * 0.62);
+          var s = '';
+          list.forEach(function (c, i) {
+            var cx = (i + 0.5) * step, col = c.c >= c.o ? '#3ecf7a' : '#ff7a6b';
+            var yO = Y(c.o), yC = Y(c.c);
+            s += '<line x1="' + cx.toFixed(1) + '" y1="' + Y(c.h).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + Y(c.l).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
+            s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + Math.min(yO, yC).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(yC - yO)).toFixed(1) + '" fill="' + col + '"/>';
+          });
+          box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + s + '</svg>';
+        }
+
+        /* ----- gestures: drag to pan, pinch, wheel, hover/tap tooltip ----- */
         var pointers = {}, drag = null, pinch = null;
+        function setPanning(on) {
+          var box = document.querySelector('.q-chart');
+          if (box) box.classList.toggle('panning', !!on);
+        }
+        /* Shift the visible window by a horizontal chart-geometry delta
+           (finger moving right reveals earlier candles). No-op at full span. */
+        function panByVx(dvx) {
+          if (!lastGeom || !ALL.length) return;
+          var span = view.end - view.start;
+          if (span >= ALL.length) return;
+          var shift = -Math.round(dvx * span / (lastGeom.list.length * lastGeom.step));
+          if (!shift) return;
+          var s = Math.max(0, Math.min(ALL.length - span, view.start + shift));
+          if (s === view.start) return;
+          view = { start: s, end: s + span };
+          hidePop(); hideTip(); renderChart();
+        }
         function chartPos(ev) {
           var el = document.getElementById('chart');
           var r = el.getBoundingClientRect();
@@ -895,27 +1107,6 @@
           var f = (vx - lastGeom.pL) / lastGeom.step - 0.5;
           return Math.max(0, Math.min(lastGeom.list.length - 1, Math.round(f)));
         }
-        function rangeFromVx(a, b) {
-          if (!lastGeom) return null;
-          var list = lastGeom.list;
-          var f0 = (a - lastGeom.pL) / lastGeom.step - 0.5;
-          var f1 = (b - lastGeom.pL) / lastGeom.step - 0.5;
-          var iA = Math.max(0, Math.min(list.length - 1, Math.floor(f0)));
-          var iB = Math.max(0, Math.min(list.length - 1, Math.ceil(f1) - 1));
-          if (iB < iA) { var t = iA; iA = iB; iB = t; }
-          return [list[iA].i0, list[iB].i1 + 1];
-        }
-        function showSel(a, b) {
-          var chartEl = document.getElementById('chart'), sel = document.getElementById('q-sel');
-          if (!chartEl || !sel) return;
-          var cr = chartEl.getBoundingClientRect(), pr = chartEl.parentNode.getBoundingClientRect();
-          var x0 = cr.left - pr.left + (Math.min(a, b) / chartGeom.W) * cr.width;
-          var x1 = cr.left - pr.left + (Math.max(a, b) / chartGeom.W) * cr.width;
-          sel.style.left = x0 + 'px'; sel.style.width = Math.max(2, x1 - x0) + 'px';
-          sel.style.top = (cr.top - pr.top) + 'px'; sel.style.height = cr.height + 'px';
-          sel.hidden = false;
-        }
-        function hideSel() { var sel = document.getElementById('q-sel'); if (sel) sel.hidden = true; }
         function ptrDist() {
           var ks = Object.keys(pointers);
           if (ks.length < 2) return 0;
@@ -933,28 +1124,46 @@
             if (Object.keys(pointers).length === 2) {
               var ks = Object.keys(pointers);
               var mid = { clientX: (pointers[ks[0]].x + pointers[ks[1]].x) / 2, clientY: 0 };
-              var di = dispIndexAt(chartPos(mid).vx);
+              var midP = chartPos(mid);
+              var di = dispIndexAt(midP.vx);
               var it = lastGeom ? lastGeom.list[di] : null;
               var cg = it ? (it.i0 + it.i1) / 2 : (view.start + view.end) / 2;
               pinch = { d: ptrDist(), view: { start: view.start, end: view.end }, cg: cg,
-                        frac: (cg - view.start) / Math.max(1, view.end - view.start) };
-              drag = null; hideSel();
+                        frac: (cg - view.start) / Math.max(1, view.end - view.start), midVx: midP.vx };
+              drag = null; setPanning(false);
             } else {
               var p = chartPos(ev);
-              drag = { x0: p.vx, x1: p.vx, moved: false };
+              drag = { x0: p.vx, x1: p.vx, moved: false, lastVx: p.vx };
+              setPanning(true);
             }
           });
           el.addEventListener('pointermove', function (ev) {
             if (pointers[ev.pointerId]) pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
             if (pinch && Object.keys(pointers).length === 2) {
+              var ks2 = Object.keys(pointers);
+              var midVx = chartPos({ clientX: (pointers[ks2[0]].x + pointers[ks2[1]].x) / 2, clientY: 0 }).vx;
               var d = ptrDist();
               if (d > 0 && pinch.d > 0) {
-                var size = Math.round((pinch.view.end - pinch.view.start) * (pinch.d / d));
-                size = Math.max(10, Math.min(ALL.length, size));
-                var s = Math.round(pinch.cg - size * pinch.frac);
-                s = Math.max(0, Math.min(ALL.length - size, s));
-                view = { start: s, end: s + size };
-                hidePop(); hideTip(); renderChart();
+                if (Math.abs(d / pinch.d - 1) < 0.08) {
+                  /* two-finger drag: pan by the midpoint's movement, then
+                     re-baseline so a following pinch zooms from here */
+                  panByVx(midVx - pinch.midVx);
+                  pinch.d = d;
+                  pinch.view = { start: view.start, end: view.end };
+                  var diP = dispIndexAt(midVx);
+                  var itP = lastGeom ? lastGeom.list[diP] : null;
+                  pinch.cg = itP ? (itP.i0 + itP.i1) / 2 : (view.start + view.end) / 2;
+                  pinch.frac = (pinch.cg - view.start) / Math.max(1, view.end - view.start);
+                  pinch.midVx = midVx;
+                } else {
+                  var size = Math.round((pinch.view.end - pinch.view.start) * (pinch.d / d));
+                  size = Math.max(10, Math.min(ALL.length, size));
+                  var s = Math.round(pinch.cg - size * pinch.frac);
+                  s = Math.max(0, Math.min(ALL.length - size, s));
+                  view = { start: s, end: s + size };
+                  hidePop(); hideTip(); renderChart();
+                  pinch.midVx = midVx;
+                }
               }
               return;
             }
@@ -962,7 +1171,9 @@
               var p = chartPos(ev);
               drag.x1 = p.vx;
               if (Math.abs(drag.x1 - drag.x0) > 5) drag.moved = true;
-              if (drag.moved) { hideTip(); showSel(drag.x0, drag.x1); }
+              var dvx = p.vx - drag.lastVx;
+              drag.lastVx = p.vx;
+              if (drag.moved) { hideTip(); panByVx(dvx); }
               return;
             }
             if (ev.pointerType === 'mouse' && ev.buttons === 0 && lastGeom) {
@@ -977,11 +1188,9 @@
             delete pointers[ev.pointerId];
             if (pinch) { if (Object.keys(pointers).length < 2) pinch = null; drag = null; return; }
             if (!drag) return;
-            var d = drag; drag = null; hideSel();
-            if (d.moved) {
-              var r = rangeFromVx(Math.min(d.x0, d.x1), Math.max(d.x0, d.x1));
-              if (r) setView(r[0], r[1]);
-            } else if (lastGeom) {
+            var d = drag; drag = null;
+            setPanning(false);
+            if (!d.moved && lastGeom) {
               var p = chartPos(ev), di = dispIndexAt(p.vx);
               if (di >= 0) {
                 var it = lastGeom.list[di];
@@ -991,7 +1200,7 @@
           }
           el.addEventListener('pointerup', endPointer);
           el.addEventListener('pointercancel', function (ev) {
-            delete pointers[ev.pointerId]; pinch = null; drag = null; hideSel();
+            delete pointers[ev.pointerId]; pinch = null; drag = null; setPanning(false);
           });
           el.addEventListener('pointerleave', function (ev) {
             if (ev.pointerType === 'mouse' && !drag) hideTip();
@@ -1064,10 +1273,21 @@
           seg.style.width = Math.max(1.5, (q.high - q.low) / span * 100) + '%';
           dot.style.left = ((q.price - q.week52Low) / span * 100) + '%';
           dot.style.background = chg >= 0 ? 'var(--term-green)' : 'var(--term-red)';
-          var cFirst = ALL[0].d, cLast = ALL[ALL.length - 1].d;
-          document.getElementById('q-src').textContent =
-            (dShort(cFirst) + ' ' + dParts(cFirst).y + ' – ' + dShort(cLast) + ' ' + dParts(cLast).y + ' · ' + (data.source || 'Yahoo Finance')).toUpperCase();
+          var srcEl = document.getElementById('q-src');
+          if (srcEl) {
+            var cFirst = ALL[0].d, cLast = ALL[ALL.length - 1].d;
+            srcEl.textContent =
+              (dShort(cFirst) + ' ' + dParts(cFirst).y + ' – ' + dShort(cLast) + ' ' + dParts(cLast).y + ' · ' + (data.source || 'Yahoo Finance')).toUpperCase();
+          }
+          var pvP = document.getElementById('pv-price');
+          if (pvP) pvP.textContent = '$' + fmt2(q.price);
+          var pvC = document.getElementById('pv-chg');
+          if (pvC) {
+            pvC.textContent = (chg >= 0 ? '▲ +' : '▼ −') + fmt2(Math.abs(chg)) + ' (' + (chg >= 0 ? '+' : '−') + Math.abs(pct).toFixed(2) + '%)';
+            pvC.className = 'pv-chg ' + (chg >= 0 ? 'up' : 'dn');
+          }
           renderChart();
+          renderPreview();
           /* holdings derived from latest price */
           var mv = SHARES * q.price, unreal = mv - COST_TOTAL, equity = mv + CASH;
           document.getElementById('st-equity').textContent = money(equity);
@@ -1093,6 +1313,79 @@
           var aSP = document.getElementById('alloc-shares-pct'), aCP = document.getElementById('alloc-cash-pct');
           if (aSP) aSP.textContent = spct.toFixed(1) + '%';
           if (aCP) aCP.textContent = cpct.toFixed(1) + '%';
+          renderInsights();
+        }
+
+        /* ---------- home insights: return waterfall, remittance readiness, price milestones ---------- */
+        var REMIT_TARGET = 500;
+        var INS_EN = { covered: 'Covered', spare: 'spare', shortfall: 'Shortfall', short: 'short' };
+        function LI(key) { return curLang === 'my' && dict.my['r_' + key] ? dict.my['r_' + key] : INS_EN[key]; }
+        function signed(n) { return (n > 0 ? '+' : '') + money(n); }
+        function setBar(barId, valId, v, maxAbs, amber) {
+          var bar = document.getElementById(barId), val = document.getElementById(valId);
+          if (!bar || !val) return;
+          var h = Math.max(3, Math.round(Math.abs(v) / maxAbs * 56));
+          val.textContent = signed(v);
+          var sc = v < 0 ? 'red' : 'grn';
+          bar.className = 'wf-bar ' + (amber ? 'amb' : sc);
+          val.className = 'wf-val ' + sc;
+          if (v >= 0) {
+            bar.style.top = 'auto'; bar.style.bottom = '50%'; bar.style.height = h + 'px';
+            val.style.top = 'auto'; val.style.bottom = 'calc(50% + ' + (h + 6) + 'px)';
+          } else {
+            bar.style.bottom = 'auto'; bar.style.top = '50%'; bar.style.height = h + 'px';
+            val.style.bottom = 'auto'; val.style.top = 'calc(50% + ' + (h + 6) + 'px)';
+          }
+        }
+        function renderInsights() {
+          var tot = tradeData && tradeData.totals;
+          if (!tot || !curData || !curData.quote) return;
+          var price = curData.quote.price;
+          /* waterfall: shares unrealised + net premiums = cumulative P&L (sum of the two bars) */
+          var sharesPnl = SHARES * price - COST_TOTAL;
+          var prem = tot.net;
+          var total = sharesPnl + prem;
+          var maxAbs = Math.max(Math.abs(sharesPnl), Math.abs(prem), Math.abs(total), 1);
+          setBar('wf-bar-shares', 'wf-val-shares', sharesPnl, maxAbs);
+          setBar('wf-bar-prem', 'wf-val-prem', prem, maxAbs);
+          setBar('wf-bar-total', 'wf-val-total', total, maxAbs, true);
+          var wf = document.getElementById('wf');
+          if (wf) wf.setAttribute('aria-label',
+            L('wf_title') + ': ' + L('wf_shares') + ' ' + signed(sharesPnl) + ', ' +
+            L('wf_prem') + ' ' + signed(prem) + ', ' + L('wf_total') + ' ' + signed(total));
+          /* remittance readiness: cash on hand vs the fixed $500 target — reports readiness only */
+          setText('r-cash-val', money(CASH));
+          var st = document.getElementById('r-status');
+          if (st) {
+            if (CASH >= REMIT_TARGET) {
+              st.textContent = LI('covered') + ' · ' + money(CASH - REMIT_TARGET) + ' ' + LI('spare');
+              st.className = 'r-status ok';
+            } else {
+              st.textContent = LI('shortfall') + ' · ' + money(REMIT_TARGET - CASH) + ' ' + LI('short');
+              st.className = 'r-status bad';
+            }
+          }
+          /* price milestones from exact (untruncated) costs; P&L = equity − deposits at that price */
+          var mrows = [
+            SHARES ? (COST_TOTAL - tot.net) / SHARES : 0,
+            SHARES ? COST_TOTAL / SHARES : 0,
+            80
+          ];
+          mrows.forEach(function (p, i) {
+            var pnl = SHARES * p + CASH - tot.deposits;
+            var move = price ? (p - price) / price * 100 : 0;
+            setText('ms-p-' + i, '$' + fmt2(p));
+            var mvEl = document.getElementById('ms-mv-' + i);
+            if (mvEl) {
+              mvEl.textContent = (move >= 0 ? '+' : '−') + Math.abs(move).toFixed(1) + '%';
+              mvEl.className = 'ms-move ' + (move >= 0 ? 'up' : 'dn');
+            }
+            var pnEl = document.getElementById('ms-pnl-' + i);
+            if (pnEl) {
+              pnEl.textContent = Math.abs(pnl) < 0.005 ? '$0.00' : signed(pnl);
+              pnEl.className = 'ms-pnl mono r ' + (pnl < -0.005 ? 'dn' : (pnl > 0.005 ? 'up' : ''));
+            }
+          });
         }
 
         /* ---------- options page ---------- */
@@ -1133,7 +1426,7 @@
           document.getElementById('pbars').innerHTML = html;
         }
 
-        /* ---------- trade data (data:application/json;base64,ewogInRyYWRlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNjksCiAgICJleHBpcnkiOiAiMjAyNi0xMC0wOSIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjkxLAogICAiZ3Jvc3MiOiAyNzMsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMTIiLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNzIsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0xNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAxLjcsCiAgICJncm9zcyI6IDUxMCwKICAgImZlZXMiOiAwLjE2LAogICAib3V0Y29tZSI6ICJBc3NpZ25lZCDigJQgMzAwIHNoYXJlcyBAICQ3MiIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yMiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzAsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0yMyIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjE4LAogICAiZ3Jvc3MiOiA1NCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yNiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzIsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0wNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjg3LAogICAiZ3Jvc3MiOiAyNjEsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTEtMDkiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDcyLAogICAiZXhwaXJ5IjogIjIwMjYtMTEtMTMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC40NSwKICAgImdyb3NzIjogMTM1LAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTExLTE2IiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3MywKICAgImV4cGlyeSI6ICIyMDI2LTExLTIwIiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuMzUsCiAgICJncm9zcyI6IDEwNSwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNjgsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0yNyIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjA3LAogICAiZ3Jvc3MiOiAyMCwKICAgImZlZXMiOiAwLAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9CiBdLAogInNoYXJlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMTYiLAogICAic2hhcmVzIjogMzAwLAogICAicHJpY2UiOiA3MiwKICAgImFtb3VudCI6IDIxNjAwLAogICAibm90ZSI6ICJQdXQgYXNzaWduZWQgQCAkNzIiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMjEiLAogICAic2hhcmVzIjogMzQsCiAgICJwcmljZSI6IDY4LjUsCiAgICJhbW91bnQiOiAyMzI5LAogICAibm90ZSI6ICJCb3VnaHQgQCAkNjguNTAiCiAgfQogXSwKICJjYXNoIjogWwogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0wNyIsCiAgICJ0eXBlIjogIkRlcG9zaXQiLAogICAiYW1vdW50IjogMjMxODYuOTMsCiAgICJub3RlIjogIkluaXRpYWwgZnVuZGluZyDigJQgc2luZ2xlIGRlcG9zaXQiCiAgfQogXSwKICJ0b3RhbHMiOiB7CiAgImdyb3NzIjogMTM1OCwKICAiZmVlcyI6IDEuMDYsCiAgIm5ldCI6IDEzNTYuOTQsCiAgInRyYWRlQ291bnQiOiA3LAogICJzaGFyZXMiOiAzMzQsCiAgInNoYXJlc0Nvc3QiOiAyMzkyOSwKICAiZGVwb3NpdHMiOiAyMzE4Ni45MywKICAid2l0aGRyYXdhbHMiOiAwLAogICJjYXNoRGVyaXZlZCI6IDYxNC44NwogfSwKICJ1cGRhdGVkQXQiOiAiMjAyNi0xMS0yOSIKfQo=, fallback above) ---------- */
+        /* ---------- trade data (data:application/json;base64,ewogInRyYWRlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNjksCiAgICJleHBpcnkiOiAiMjAyNi0xMC0wOSIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjkxLAogICAiZ3Jvc3MiOiAyNzMsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMTIiLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNzIsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0xNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAxLjcsCiAgICJncm9zcyI6IDUxMCwKICAgImZlZXMiOiAwLjE2LAogICAib3V0Y29tZSI6ICJBc3NpZ25lZCDigJQgMzAwIHNoYXJlcyBAICQ3MiIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yMiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzAsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0yMyIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjE4LAogICAiZ3Jvc3MiOiA1NCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yNiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzIsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0wNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjg3LAogICAiZ3Jvc3MiOiAyNjEsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTEtMDkiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDcyLAogICAiZXhwaXJ5IjogIjIwMjYtMTEtMTMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC40NSwKICAgImdyb3NzIjogMTM1LAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTExLTE2IiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3MywKICAgImV4cGlyeSI6ICIyMDI2LTExLTIwIiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuMzUsCiAgICJncm9zcyI6IDEwNSwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNjgsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0yNyIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjA3LAogICAiZ3Jvc3MiOiAyMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9CiBdLAogInNoYXJlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMTYiLAogICAic2hhcmVzIjogMzAwLAogICAicHJpY2UiOiA3MiwKICAgImFtb3VudCI6IDIxNjAwLAogICAibm90ZSI6ICJQdXQgYXNzaWduZWQgQCAkNzIiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMjEiLAogICAic2hhcmVzIjogMzQsCiAgICJwcmljZSI6IDY4LjUsCiAgICJhbW91bnQiOiAyMzI5LAogICAibm90ZSI6ICJCb3VnaHQgQCAkNjguNTAiCiAgfQogXSwKICJjYXNoIjogWwogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0wNyIsCiAgICJ0eXBlIjogIkRlcG9zaXQiLAogICAiYW1vdW50IjogMjMxODYuOTMsCiAgICJub3RlIjogIkluaXRpYWwgZnVuZGluZyDigJQgc2luZ2xlIGRlcG9zaXQiCiAgfQogXSwKICJ0b3RhbHMiOiB7CiAgImdyb3NzIjogMTM1OCwKICAiZmVlcyI6IDEuMDYsCiAgIm5ldCI6IDEzNTYuOTQsCiAgInRyYWRlQ291bnQiOiA3LAogICJzaGFyZXMiOiAzMzQsCiAgInNoYXJlc0Nvc3QiOiAyMzkyOSwKICAiZGVwb3NpdHMiOiAyMzE4Ni45MywKICAid2l0aGRyYXdhbHMiOiAwLAogICJjYXNoRGVyaXZlZCI6IDYxNC44NwogfSwKICJ1cGRhdGVkQXQiOiAiMjAyNi0xMS0yOSIKfQo=, fallback above) ---------- */
         function trunc2(n) { return Math.floor(n * 100) / 100; }
         function dLong(iso) { return dShort(iso) + ' ' + dParts(iso).y; }
         function mapTrades(td) {
@@ -1232,7 +1525,7 @@
         }
 
         /* ---------- navigation ---------- */
-        var PAGES = ['home', 'options', 'withdrawals'];
+        var PAGES = ['home', 'quotron', 'options', 'withdrawals'];
         function showPage(name) {
           if (PAGES.indexOf(name) < 0) name = 'home';
           PAGES.forEach(function (p) {
@@ -1248,6 +1541,8 @@
         document.querySelectorAll('[data-nav]').forEach(function (b) {
           b.addEventListener('click', function () { showPage(b.getAttribute('data-nav')); });
         });
+        var pvTile = document.getElementById('pv-tile');
+        if (pvTile) pvTile.addEventListener('click', function () { showPage('quotron'); });
 
         /* ---------- language ---------- */
         var bEn = document.getElementById('lang-en'), bMy = document.getElementById('lang-my');
@@ -1270,18 +1565,22 @@
           renderTradeDerived();
           applyPrices(curData, true);
         }
-        bEn.addEventListener('click', function () { setLang('en'); });
-        bMy.addEventListener('click', function () { setLang('my'); });
+        function saveLang(lang) { try { localStorage.setItem('syfe-hub-lang', lang); } catch (e) {} }
+        bEn.addEventListener('click', function () { setLang('en'); saveLang('en'); });
+        bMy.addEventListener('click', function () { setLang('my'); saveLang('my'); });
 
         /* ---------- init ---------- */
         applyTrades(TRADE_FALLBACK);
         applyPrices(FALLBACK);
         document.getElementById('chart').addEventListener('click', function () { hidePop(); });
-        window.addEventListener('resize', function () { hidePop(); hideTip(); hideSel(); });
+        window.addEventListener('resize', function () { hidePop(); hideTip(); });
         wireGestures();
         wireTools();
         var startPage = (location.hash || '').replace('#', '');
         showPage(PAGES.indexOf(startPage) >= 0 ? startPage : 'home');
+        var savedLang = null;
+        try { savedLang = localStorage.getItem('syfe-hub-lang'); } catch (e) {}
+        setLang(savedLang === 'en' || savedLang === 'my' ? savedLang : 'my');
 
         /* Live-update hook: when the portal is hosted alongside a prices.json
            (refreshed by the GitHub Actions job after the GitHub Pages move),
