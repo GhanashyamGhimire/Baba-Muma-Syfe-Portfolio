@@ -1,6 +1,9 @@
 # Refreshes assets/prices.json from Yahoo Finance (server-side) so the
 # Syfe Hub quotron stays current. The page cannot fetch Yahoo directly
 # (no CORS header), so this job fetches it here and commits the file.
+# Also refreshes assets/trades.json from the published Hub Log sheet
+# (Baba Muma Syfe Portfolio — Hub Log), so the Options log, holdings
+# and cash on the Hub update themselves when the user logs a trade.
 # Runs every 15 minutes during US market hours (13:00-21:59 UTC, Mon-Fri),
 # and can also be run manually from the Actions tab.
 
@@ -76,14 +79,148 @@ jobs:
           print(f"Wrote {len(candles)} candles, asOf {last[0]}, close {last[4]}")
           PYEOF
 
+      - name: Fetch Syfe Hub Log CSVs (published Google Sheet)
+        run: |
+          # The published endpoint 307-redirects to googleusercontent.com,
+          # so -L (follow redirects) is required.
+          BASE="https://docs.google.com/spreadsheets/d/e/2PACX-1vST1n76DQSVaRzfM3nyHUFyyTDJoubR8p8lz1gUCixtwpMd5dbc-c5INVd3DoDvge-aGWNzjPs8KusU/pub"
+          curl -sSL -o /tmp/trades.csv "$BASE?output=csv"
+          curl -sSL -o /tmp/shares.csv "$BASE?gid=521606790&output=csv"
+          curl -sSL -o /tmp/cash.csv "$BASE?gid=1522313297&output=csv"
+          wc -c /tmp/trades.csv /tmp/shares.csv /tmp/cash.csv
+
+      - name: Parse log and write assets/trades.json
+        run: |
+          python3 - <<'PYEOF'
+          import csv, json, sys
+          from datetime import datetime, timezone
+
+          # Known-good values (28 Nov 2026 snapshot). The gate below refuses
+          # to write trades.json if the parsed sheet disagrees with these.
+          EXPECTED = {
+              "tradeCount": 7,
+              "gross": 1358.0,
+              "fees": 1.06,
+              "net": 1356.94,
+              "shares": 334,
+              "sharesCost": 23929.0,
+              "deposits": 23186.93,
+              "withdrawals": 0.0,
+          }
+
+          def money(x):
+              return round(float(str(x).strip().replace(",", "")), 2)
+
+          def read_rows(path):
+              with open(path, newline="", encoding="utf-8-sig") as f:
+                  return [r for r in csv.DictReader(f)
+                          if any((v or "").strip() for v in r.values())]
+
+          trades = []
+          seen = set()
+          dropped_dupes = 0
+          for r in read_rows("/tmp/trades.csv"):
+              t = {
+                  "date": r["Date"].strip(),
+                  "type": r["Type"].strip(),
+                  "strike": money(r["Strike"]),
+                  "expiry": r["Expiry"].strip(),
+                  "lots": int(float(r["Lots"])),
+                  "premium": money(r["Premium / contract ($)"]),
+                  # Gross is the source of truth — never recompute it from
+                  # premium x lots x 100. The 27 Nov $68 call premium $0.07
+                  # is a rounded display price; recomputing gives $21
+                  # instead of the $20 actually received.
+                  "gross": money(r["Gross ($)"]),
+                  "fees": money(r["Fees ($)"]),
+                  "outcome": r["Outcome"].strip(),
+              }
+              key = (t["date"], t["type"], t["strike"], t["expiry"], t["lots"],
+                     t["premium"], t["gross"], t["fees"])
+              if key in seen:
+                  dropped_dupes += 1
+                  continue
+              seen.add(key)
+              trades.append(t)
+          trades.sort(key=lambda t: t["date"])
+
+          shares = []
+          for r in read_rows("/tmp/shares.csv"):
+              shares.append({
+                  "date": r["Date"].strip(),
+                  "shares": int(float(r["Shares"])),
+                  "price": money(r["Price ($)"]),
+                  "amount": money(r["Amount ($)"]),
+                  "note": (r.get("Note") or "").strip(),
+              })
+          shares.sort(key=lambda s: s["date"])
+
+          cash = []
+          for r in read_rows("/tmp/cash.csv"):
+              cash.append({
+                  "date": r["Date"].strip(),
+                  "type": r["Type"].strip(),
+                  "amount": money(r["Amount ($)"]),
+                  "note": (r.get("Note") or "").strip(),
+              })
+          cash.sort(key=lambda c: c["date"])
+
+          gross = round(sum(t["gross"] for t in trades), 2)
+          fees = round(sum(t["fees"] for t in trades), 2)
+          net = round(gross - fees, 2)
+          total_shares = sum(s["shares"] for s in shares)
+          shares_cost = round(sum(s["amount"] for s in shares), 2)
+          deposits = round(sum(c["amount"] for c in cash if c["type"].lower() == "deposit"), 2)
+          withdrawals = round(sum(c["amount"] for c in cash if c["type"].lower() == "withdrawal"), 2)
+          derived_cash = round(deposits + net - shares_cost - withdrawals, 2)
+
+          totals = {
+              "gross": gross,
+              "fees": fees,
+              "net": net,
+              "tradeCount": len(trades),
+              "shares": total_shares,
+              "sharesCost": shares_cost,
+              "deposits": deposits,
+              "withdrawals": withdrawals,
+              "cashDerived": derived_cash,
+          }
+
+          if dropped_dupes:
+              print(f"NOTE: dropped {dropped_dupes} duplicate trade row(s)")
+          problems = [f"{k}: got {totals[k]}, expected {want}"
+                      for k, want in EXPECTED.items() if totals[k] != want]
+          if problems:
+              print("VALIDATION GATE FAILED — not writing assets/trades.json:")
+              for p in problems:
+                  print(f"  - {p}")
+              print("The log sheet disagrees with the known snapshot. Fix the sheet,")
+              print("then re-run the workflow. prices.json is unaffected.")
+              sys.exit(1)
+
+          out = {
+              "trades": trades,
+              "shares": shares,
+              "cash": cash,
+              "totals": totals,
+              "updatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+          }
+          with open("assets/trades.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, indent=1, ensure_ascii=False)
+              f.write("\n")
+          print(f"Wrote assets/trades.json: {len(trades)} trades, gross {gross}, "
+                f"fees {fees}, net {net}, shares {total_shares}, cost {shares_cost}, "
+                f"deposits {deposits}, withdrawals {withdrawals}, cashDerived {derived_cash}")
+          PYEOF
+
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/prices.json
+          git add assets/prices.json assets/trades.json
           if git diff --cached --quiet; then
-            echo "No price change."
+            echo "No price or trade change."
           else
-            git commit -m "Refresh UBER prices"
+            git commit -m "Refresh UBER prices and Syfe log"
             git push
           fi
