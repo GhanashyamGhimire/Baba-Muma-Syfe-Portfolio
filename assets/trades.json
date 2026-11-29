@@ -1,117 +1,117 @@
 {
- "trades": [
-  {
-   "date": "2026-10-07",
-   "type": "Put",
-   "strike": 69,
-   "expiry": "2026-10-09",
-   "lots": 3,
-   "premium": 0.91,
-   "gross": 273,
-   "fees": 0.15,
-   "outcome": "Expired worthless"
+  "trades": [
+    {
+      "date": "2026-10-07",
+      "type": "Put",
+      "strike": 69,
+      "expiry": "2026-10-09",
+      "lots": 3,
+      "premium": 0.91,
+      "gross": 273,
+      "fees": 0.15,
+      "outcome": "Expired worthless"
+    },
+    {
+      "date": "2026-10-12",
+      "type": "Put",
+      "strike": 72,
+      "expiry": "2026-10-16",
+      "lots": 3,
+      "premium": 1.7,
+      "gross": 510,
+      "fees": 0.16,
+      "outcome": "Assigned \u2014 300 shares @ $72"
+    },
+    {
+      "date": "2026-10-22",
+      "type": "Call",
+      "strike": 70,
+      "expiry": "2026-10-23",
+      "lots": 3,
+      "premium": 0.18,
+      "gross": 54,
+      "fees": 0.15,
+      "outcome": "Expired worthless"
+    },
+    {
+      "date": "2026-10-26",
+      "type": "Call",
+      "strike": 72,
+      "expiry": "2026-11-06",
+      "lots": 3,
+      "premium": 0.87,
+      "gross": 261,
+      "fees": 0.15,
+      "outcome": "Expired worthless"
+    },
+    {
+      "date": "2026-11-09",
+      "type": "Call",
+      "strike": 72,
+      "expiry": "2026-11-13",
+      "lots": 3,
+      "premium": 0.45,
+      "gross": 135,
+      "fees": 0.15,
+      "outcome": "Expired worthless"
+    },
+    {
+      "date": "2026-11-16",
+      "type": "Call",
+      "strike": 73,
+      "expiry": "2026-11-20",
+      "lots": 3,
+      "premium": 0.35,
+      "gross": 105,
+      "fees": 0.15,
+      "outcome": "Expired worthless"
+    },
+    {
+      "date": "2026-11-27",
+      "type": "Call",
+      "strike": 68,
+      "expiry": "2026-11-27",
+      "lots": 3,
+      "premium": 0.07,
+      "gross": 20,
+      "fees": 0.15,
+      "outcome": "Expired worthless"
+    }
+  ],
+  "shares": [
+    {
+      "date": "2026-10-16",
+      "shares": 300,
+      "price": 72,
+      "amount": 21600,
+      "note": "Put assigned @ $72"
+    },
+    {
+      "date": "2026-10-21",
+      "shares": 34,
+      "price": 68.5,
+      "amount": 2329,
+      "note": "Bought @ $68.50"
+    }
+  ],
+  "cash": [
+    {
+      "date": "2026-10-07",
+      "type": "Deposit",
+      "amount": 23186.93,
+      "note": "Initial funding \u2014 single deposit"
+    }
+  ],
+  "totals": {
+    "gross": 1358,
+    "fees": 1.06,
+    "net": 1356.94,
+    "tradeCount": 7,
+    "shares": 334,
+    "sharesCost": 23929,
+    "deposits": 23186.93,
+    "withdrawals": 0,
+    "cashDerived": 614.87
   },
-  {
-   "date": "2026-10-12",
-   "type": "Put",
-   "strike": 72,
-   "expiry": "2026-10-16",
-   "lots": 3,
-   "premium": 1.7,
-   "gross": 510,
-   "fees": 0.16,
-   "outcome": "Assigned — 300 shares @ $72"
-  },
-  {
-   "date": "2026-10-22",
-   "type": "Call",
-   "strike": 70,
-   "expiry": "2026-10-23",
-   "lots": 3,
-   "premium": 0.18,
-   "gross": 54,
-   "fees": 0.15,
-   "outcome": "Expired worthless"
-  },
-  {
-   "date": "2026-10-26",
-   "type": "Call",
-   "strike": 72,
-   "expiry": "2026-11-06",
-   "lots": 3,
-   "premium": 0.87,
-   "gross": 261,
-   "fees": 0.15,
-   "outcome": "Expired worthless"
-  },
-  {
-   "date": "2026-11-09",
-   "type": "Call",
-   "strike": 72,
-   "expiry": "2026-11-13",
-   "lots": 3,
-   "premium": 0.45,
-   "gross": 135,
-   "fees": 0.15,
-   "outcome": "Expired worthless"
-  },
-  {
-   "date": "2026-11-16",
-   "type": "Call",
-   "strike": 73,
-   "expiry": "2026-11-20",
-   "lots": 3,
-   "premium": 0.35,
-   "gross": 105,
-   "fees": 0.15,
-   "outcome": "Expired worthless"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "Call",
-   "strike": 68,
-   "expiry": "2026-11-27",
-   "lots": 3,
-   "premium": 0.07,
-   "gross": 20,
-   "fees": 0,
-   "outcome": "Expired worthless"
-  }
- ],
- "shares": [
-  {
-   "date": "2026-10-16",
-   "shares": 300,
-   "price": 72,
-   "amount": 21600,
-   "note": "Put assigned @ $72"
-  },
-  {
-   "date": "2026-10-21",
-   "shares": 34,
-   "price": 68.5,
-   "amount": 2329,
-   "note": "Bought @ $68.50"
-  }
- ],
- "cash": [
-  {
-   "date": "2026-10-07",
-   "type": "Deposit",
-   "amount": 23186.93,
-   "note": "Initial funding — single deposit"
-  }
- ],
- "totals": {
-  "gross": 1358,
-  "fees": 1.06,
-  "net": 1356.94,
-  "tradeCount": 7,
-  "shares": 334,
-  "sharesCost": 23929,
-  "deposits": 23186.93,
-  "withdrawals": 0,
-  "cashDerived": 614.87
- },
- "updatedAt": "2026-11-29T06:50:00Z"
+  "updatedAt": "2026-11-29T06:50:00Z"
 }
