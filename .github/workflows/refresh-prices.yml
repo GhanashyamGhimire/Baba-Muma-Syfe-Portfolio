@@ -1,0 +1,89 @@
+# Refreshes assets/prices.json from Yahoo Finance (server-side) so the
+# Syfe Hub quotron stays current. The page cannot fetch Yahoo directly
+# (no CORS header), so this job fetches it here and commits the file.
+# Runs every 15 minutes during US market hours (13:00-21:59 UTC, Mon-Fri),
+# and can also be run manually from the Actions tab.
+
+name: Refresh prices
+
+on:
+  schedule:
+    - cron: '*/15 13-21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Fetch UBER daily OHLC from Yahoo Finance
+        run: |
+          python3 - <<'PYEOF'
+          import datetime, json, urllib.request
+
+          url = "https://query1.finance.yahoo.com/v8/finance/chart/UBER?range=10y&interval=1d"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.load(resp)
+
+          result = data["chart"]["result"][0]
+          stamps = result["timestamp"]
+          q = result["indicators"]["quote"][0]
+
+          candles = []
+          closes = []
+          for ts, o, h, l, c, v in zip(stamps, q["open"], q["high"], q["low"], q["close"], q["volume"]):
+              if c is None:
+                  continue
+              day = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat()
+              o, h, l, c = round(o, 2), round(h, 2), round(l, 2), round(c, 2)
+              candles.append([day, o, h, l, c])
+              closes.append([day, c])
+              last_volume = v
+
+          last = candles[-1]
+          window = candles[-252:]
+          out = {
+              "symbol": "UBER",
+              "name": "Uber Technologies, Inc.",
+              "exchange": "NYSE",
+              "currency": "USD",
+              "asOf": last[0],
+              "source": "Yahoo Finance",
+              "quote": {
+                  "price": last[4],
+                  "prevClose": closes[-2][1],
+                  "open": last[1],
+                  "high": last[2],
+                  "low": last[3],
+                  "volume": last_volume,
+                  "week52High": max(r[2] for r in window),
+                  "week52Low": min(r[3] for r in window),
+              },
+              "candles": candles,
+              "closes": closes,
+          }
+
+          with open("assets/prices.json", "w") as f:
+              json.dump(out, f, indent=1)
+              f.write("\n")
+
+          print(f"Wrote {len(candles)} candles, asOf {last[0]}, close {last[4]}")
+          PYEOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/prices.json
+          if git diff --cached --quiet; then
+            echo "No price change."
+          else
+            git commit -m "Refresh UBER prices"
+            git push
+          fi
