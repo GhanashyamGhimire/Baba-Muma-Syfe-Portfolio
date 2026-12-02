@@ -35,14 +35,30 @@ jobs:
               data = json.load(resp)
 
           result = data["chart"]["result"][0]
+          meta = result["meta"]
           stamps = result["timestamp"]
           q = result["indicators"]["quote"][0]
+          # Yahoo leaves the latest day's close null for hours after the
+          # market closes (verified Mon 30 Nov 2026: O 66.49 H 66.28
+          # L 65.18 C null, volume 19.3M, regularMarketPrice 65.84).
+          # Skipping that candle made the Quotron fall back to Friday.
+          # Fall back to the live regularMarketPrice for the close
+          # instead of skipping the candle.
+          rmp = meta.get("regularMarketPrice")
 
           candles = []
           closes = []
           for ts, o, h, l, c, v in zip(stamps, q["open"], q["high"], q["low"], q["close"], q["volume"]):
               if c is None:
-                  continue
+                  if rmp is None:
+                      continue
+                  c = rmp
+              if o is None:
+                  o = c
+              if h is None:
+                  h = c
+              if l is None:
+                  l = c
               day = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat()
               o, h, l, c = round(o, 2), round(h, 2), round(l, 2), round(c, 2)
               candles.append([day, o, h, l, c])
@@ -72,11 +88,24 @@ jobs:
               "closes": closes,
           }
 
-          with open("assets/prices.json", "w") as f:
-              json.dump(out, f, indent=1)
-              f.write("\n")
-
-          print(f"Wrote {len(candles)} candles, asOf {last[0]}, close {last[4]}")
+          # Only stamp updatedAt (and rewrite the file) when the content
+          # actually changed, so the Hub can show when the price was last
+          # updated instead of a meaningless per-run timestamp.
+          import os
+          changed = True
+          if os.path.exists("assets/prices.json"):
+              with open("assets/prices.json") as f:
+                  old = json.load(f)
+              old.pop("updatedAt", None)
+              changed = (old != out)
+          if changed:
+              out["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+              with open("assets/prices.json", "w") as f:
+                  json.dump(out, f, indent=1)
+                  f.write("\n")
+              print(f"Wrote {len(candles)} candles, asOf {last[0]}, close {last[4]}")
+          else:
+              print(f"No price change (asOf {last[0]}, close {last[4]}); prices.json untouched")
           PYEOF
 
       - name: Fetch Syfe Hub Log CSVs (published Google Sheet)
@@ -95,26 +124,49 @@ jobs:
           import csv, json, sys
           from datetime import datetime, timezone
 
-          # Known-good values (28 Nov 2026 snapshot). The gate below refuses
-          # to write trades.json if the parsed sheet disagrees with these.
+          # Known-good values. The gate below refuses to write trades.json
+          # if the parsed sheet disagrees with these. Updated 2 Dec 2026:
+          # an 8th trade was logged 1 Dec 2026 (Call $68, exp 4 Dec, 3 lots,
+          # $0.20 premium, $60 gross, $0.15 fees, outcome still open), so
+          # the 28 Nov snapshot (7 trades, gross $1,358, fees $1.06, net
+          # $1,356.94, premiumCash $614.87) no longer matches the sheet.
+          # RESOLVED 2 Dec 2026: the 27 Nov $68 call Gross now reads
+          # $20.00 in the sheet. The user registered premium 0.06667 —
+          # the blended fill (2 lots @ $0.07, 1 lot @ $0.06, $20 received
+          # in total, order placed at a $0.04 ask) — so the Gross formula
+          # (=lots*premium*100) yields $20.00. Totals below are on $20
+          # for that row: gross $1,418, net $1,416.79, premiumCash
+          # $674.72. realised: cumulative realised P&L from share sales
+          # (0.00 — no sales yet). premiumCash: cash attributable to
+          # option premiums, excluding sale proceeds held for a new
+          # holding; equals cashDerived while there are no sales.
           EXPECTED = {
-              "tradeCount": 7,
-              "gross": 1358.0,
-              "fees": 1.06,
-              "net": 1356.94,
+              "tradeCount": 8,
+              "gross": 1418.0,
+              "fees": 1.21,
+              "net": 1416.79,
               "shares": 334,
               "sharesCost": 23929.0,
               "deposits": 23186.93,
               "withdrawals": 0.0,
+              "realised": 0.0,
+              "premiumCash": 674.72,
           }
 
           def money(x):
-              return round(float(str(x).strip().replace(",", "")), 2)
+              # Published CSVs render currency-formatted cells with a
+              # leading $ (e.g. Premium "$0.91", Gross "$273.00").
+              return round(float(str(x).strip().replace(",", "").replace("$", "")), 2)
 
           def read_rows(path):
               with open(path, newline="", encoding="utf-8-sig") as f:
+                  # Skip rows with no Date: the Trades Gross formula runs
+                  # down empty rows and renders as $0.00, which would
+                  # otherwise pass the non-empty check and crash on the
+                  # empty Strike.
                   return [r for r in csv.DictReader(f)
-                          if any((v or "").strip() for v in r.values())]
+                          if any((v or "").strip() for v in r.values())
+                          and (r.get("Date") or "").strip()]
 
           trades = []
           seen = set()
@@ -128,9 +180,11 @@ jobs:
                   "lots": int(float(r["Lots"])),
                   "premium": money(r["Premium / contract ($)"]),
                   # Gross is the source of truth — never recompute it from
-                  # premium x lots x 100. The 27 Nov $68 call premium $0.07
-                  # is a rounded display price; recomputing gives $21
-                  # instead of the $20 actually received.
+                  # premium x lots x 100. (The 27 Nov $68 call premium
+                  # $0.07 is a rounded display price — the fills were 2
+                  # lots @ $0.07 and 1 lot @ $0.06, $20 received in total;
+                  # the sheet now registers premium 0.06667 so the Gross
+                  # formula shows $20.00. Fix the cell, not this code.)
                   "gross": money(r["Gross ($)"]),
                   "fees": money(r["Fees ($)"]),
                   "outcome": r["Outcome"].strip(),
@@ -146,14 +200,57 @@ jobs:
 
           shares = []
           for r in read_rows("/tmp/shares.csv"):
+              # Type is Buy / Sell / Called / Put. Rows logged before the
+              # Type column existed were all buys, so an empty Type means Buy.
+              sh_type = (r.get("Type") or "").strip() or "Buy"
               shares.append({
                   "date": r["Date"].strip(),
+                  "type": sh_type,
                   "shares": int(float(r["Shares"])),
                   "price": money(r["Price ($)"]),
+                  # Amount is cost for Buy/Put, proceeds received for
+                  # Sell/Called.
                   "amount": money(r["Amount ($)"]),
                   "note": (r.get("Note") or "").strip(),
               })
           shares.sort(key=lambda s: s["date"])
+
+          # Running average-cost maths, in date order. Buy/Put add shares
+          # at their Amount cost. Sell/Called remove cost basis =
+          # avg cost x shares sold; realised P&L = proceeds - cost basis.
+          # Sale proceeds are held for a new holding (capital gains are
+          # not withdrawn — only premium cash is), so track proceedsHeld:
+          # cumulative sale proceeds minus the cost of shares bought after
+          # a sale with those proceeds (later buys consume held proceeds
+          # first). premiumCash = cashDerived - proceedsHeld.
+          held_shares = 0
+          held_cost = 0.0
+          realised = 0.0
+          proceeds_held = 0.0
+          share_errors = []
+          for s in shares:
+              n, amt, typ = s["shares"], s["amount"], s["type"]
+              if n <= 0:
+                  share_errors.append(f"{s['date']}: shares {n} not positive")
+                  continue
+              if typ in ("Buy", "Put"):
+                  held_shares += n
+                  held_cost = round(held_cost + amt, 2)
+                  proceeds_held = round(proceeds_held - min(proceeds_held, amt), 2)
+              elif typ in ("Sell", "Called"):
+                  if n > held_shares:
+                      share_errors.append(
+                          f"{s['date']}: selling {n} shares but only "
+                          f"{held_shares} held")
+                      continue
+                  avg_cost = held_cost / held_shares if held_shares else 0.0
+                  basis = round(avg_cost * n, 2)
+                  realised = round(realised + (amt - basis), 2)
+                  held_shares -= n
+                  held_cost = round(held_cost - basis, 2)
+                  proceeds_held = round(proceeds_held + amt, 2)
+              else:
+                  share_errors.append(f"{s['date']}: unknown Type {typ!r}")
 
           cash = []
           for r in read_rows("/tmp/cash.csv"):
@@ -168,11 +265,15 @@ jobs:
           gross = round(sum(t["gross"] for t in trades), 2)
           fees = round(sum(t["fees"] for t in trades), 2)
           net = round(gross - fees, 2)
-          total_shares = sum(s["shares"] for s in shares)
-          shares_cost = round(sum(s["amount"] for s in shares), 2)
+          total_shares = held_shares
+          shares_cost = round(held_cost, 2)
           deposits = round(sum(c["amount"] for c in cash if c["type"].lower() == "deposit"), 2)
           withdrawals = round(sum(c["amount"] for c in cash if c["type"].lower() == "withdrawal"), 2)
-          derived_cash = round(deposits + net - shares_cost - withdrawals, 2)
+          # Cash rises by the full proceeds on a sale (basis removed from
+          # sharesCost, realised P&L added back): deposits + net -
+          # sharesCost + realised - withdrawals.
+          derived_cash = round(deposits + net - shares_cost + realised - withdrawals, 2)
+          premium_cash = round(derived_cash - proceeds_held, 2)
 
           totals = {
               "gross": gross,
@@ -184,12 +285,15 @@ jobs:
               "deposits": deposits,
               "withdrawals": withdrawals,
               "cashDerived": derived_cash,
+              "realised": round(realised, 2),
+              "premiumCash": premium_cash,
           }
 
           if dropped_dupes:
               print(f"NOTE: dropped {dropped_dupes} duplicate trade row(s)")
           problems = [f"{k}: got {totals[k]}, expected {want}"
                       for k, want in EXPECTED.items() if totals[k] != want]
+          problems += share_errors
           if problems:
               print("VALIDATION GATE FAILED — not writing assets/trades.json:")
               for p in problems:
@@ -210,7 +314,8 @@ jobs:
               f.write("\n")
           print(f"Wrote assets/trades.json: {len(trades)} trades, gross {gross}, "
                 f"fees {fees}, net {net}, shares {total_shares}, cost {shares_cost}, "
-                f"deposits {deposits}, withdrawals {withdrawals}, cashDerived {derived_cash}")
+                f"deposits {deposits}, withdrawals {withdrawals}, cashDerived {derived_cash}, "
+                f"realised {round(realised, 2)}, premiumCash {premium_cash}")
           PYEOF
 
       - name: Commit and push if changed
