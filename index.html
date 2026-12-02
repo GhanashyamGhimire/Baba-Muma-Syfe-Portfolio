@@ -1821,8 +1821,10 @@
 
         /* ---------- navigation ---------- */
         var PAGES = ['home', 'quotron', 'options', 'withdrawals'];
+        var currentPage = 'home';
         function showPage(name) {
           if (PAGES.indexOf(name) < 0) name = 'home';
+          currentPage = name;
           PAGES.forEach(function (p) {
             document.getElementById('page-' + p).hidden = p !== name;
           });
@@ -1838,6 +1840,48 @@
         });
         var pvTile = document.getElementById('pv-tile');
         if (pvTile) pvTile.addEventListener('click', function () { showPage('quotron'); });
+
+        /* ---------- swipe between pages (touch) ----------
+           A deliberate horizontal flick moves to the next / previous page
+           in sidebar order, so the home-screen app feels app-like. The
+           move must travel at least 64px sideways and clearly dominate
+           the vertical move, so ordinary scrolling and taps never
+           qualify. Gestures starting on the Quotron chart are left
+           alone — the chart owns horizontal drags (pan and pinch).
+           After a qualifying swipe, the click the browser would
+           otherwise fire on whatever sits under the finger is swallowed
+           once, so a swipe across the home preview tile doesn't also
+           open the Quotron page. Listeners are passive: page scrolling
+           is never blocked. */
+        var swipeStart = null, swipeDoneAt = 0;
+        document.addEventListener('touchstart', function (ev) {
+          if (ev.touches.length !== 1) { swipeStart = null; return; }
+          var t = ev.touches[0];
+          var onChart = !!(ev.target && ev.target.closest && ev.target.closest('#chart'));
+          swipeStart = { x: t.clientX, y: t.clientY, chart: onChart };
+        }, { passive: true });
+        document.addEventListener('touchmove', function (ev) {
+          if (swipeStart && ev.touches.length !== 1) swipeStart = null;
+        }, { passive: true });
+        document.addEventListener('touchcancel', function () { swipeStart = null; }, { passive: true });
+        document.addEventListener('touchend', function (ev) {
+          if (!swipeStart) return;
+          var start = swipeStart; swipeStart = null;
+          if (start.chart) return;
+          var t = ev.changedTouches && ev.changedTouches[0];
+          if (!t) return;
+          var dx = t.clientX - start.x, dy = t.clientY - start.y;
+          if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+          swipeDoneAt = Date.now();
+          var i = PAGES.indexOf(currentPage);
+          var next = dx < 0 ? i + 1 : i - 1;
+          if (next >= 0 && next < PAGES.length) showPage(PAGES[next]);
+        }, { passive: true });
+        document.addEventListener('click', function (ev) {
+          if (swipeDoneAt && Date.now() - swipeDoneAt < 400) {
+            ev.preventDefault(); ev.stopPropagation(); swipeDoneAt = 0;
+          }
+        }, true);
 
         /* ---------- language ---------- */
         var bEn = document.getElementById('lang-en'), bMy = document.getElementById('lang-my');
