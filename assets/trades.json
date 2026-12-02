@@ -20,7 +20,7 @@
    "premium": 1.7,
    "gross": 510.0,
    "fees": 0.16,
-   "outcome": "Assigned — 300 shares @ $72"
+   "outcome": "Assigned"
   },
   {
    "date": "2026-10-22",
@@ -128,5 +128,5 @@
   "realised": 0.0,
   "premiumCash": 674.72
  },
- "updatedAt": "2026-12-02T08:07:26.147243Z"
+ "updatedAt": "2026-12-02T11:29:21.509471Z"
 }
