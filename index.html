@@ -549,7 +549,7 @@
             <section class="card" aria-label="Holding">
               <div class="block-head">
                 <h2 data-i18n="h_title">Holding</h2>
-                <span class="when" data-i18n="h_when">28 Nov 2026</span>
+                <span class="when" id="h-when">2 Dec 2026</span>
               </div>
               <div class="kv"><span class="k"><strong>Uber Technologies (UBER)</strong></span><span class="v mono" id="h-mv">$22,254.42</span></div>
               <div class="kv"><span class="k" data-i18n="h_shares">Shares</span><span class="v mono" id="h-shares-val">334</span></div>
@@ -613,7 +613,7 @@
                   </div>
                 </div>
               </div>
-              <p class="tnote" data-i18n="wf_note">Derived cash omits the $0.01 CAT fee on the 21 Oct share buy, so the derived total (−$257.79) runs 1¢ above the app balance (−$257.80) — not the $0.07 premium rounding, which is $1.00 and already handled by the typed $20 gross.</p>
+              <p class="tnote" data-i18n="wf_note" id="wf-note">Derived cash omits the $0.01 CAT fee on the 21 Oct share buy, so the derived total (−$257.79) runs 1¢ above the app balance (−$257.80) — not the $0.07 premium rounding, which is $1.00 and already handled by the typed $20 gross.</p>
             </section>
 
             <section class="tcard" aria-label="Next remittance readiness">
@@ -861,7 +861,7 @@
             q_chart_title: "ဖယောင်းတိုင်ဇယား",
             lg_close: "နေ့စဉ် ဈေးနှုန်း မီးခွက်ပုံ",
             lg_cost: "သင်၏ပျမ်းမျှဝယ်စျေး $71.64",
-            lg_adjcost: "ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $67.58",
+            lg_adjcost: "ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $67.40",
             lg_buy1: "ရှယ်ယာ 300 ဝယ်ယူ · 16 အောက်တိုဘာ 2026 · ပစ်စျေးအဝယ်မိ @ $72",
             lg_buy2: "ရှယ်ယာ 34 ဝယ်ယူ · 21 အောက်တိုဘာ 2026 · @ $68.50",
             v_lab: "ငွေသား လက်ကျန်",
@@ -872,7 +872,6 @@
             st_nextexp: "နောက်သက်တမ်းကုန်ရက်",
             st_unreal: "စာရင်းပေါ် ရှိအရှုံး/အမြတ်",
             h_title: "ပိုင်ဆိုင်မှု",
-            h_when: "28 နိုဝင်ဘာ 2026",
             h_shares: "ရှယ်ယာ အရေအတွက်",
             h_cost: "သင်၏ပျမ်းမျှဝယ်စျေး",
             h_adjcost: "ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ်",
@@ -967,6 +966,7 @@
         function money(n) { return (n < 0 ? '−$' : '$') + fmt2(Math.abs(n)); }
         function volFmt(v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : fmt0(v); }
         var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var MONL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
         var DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
         function dParts(iso) { var p = iso.split('-'); return { y: +p[0], m: +p[1], d: +p[2] }; }
         function dShort(iso) { var p = dParts(iso); return p.d + ' ' + MON[p.m - 1]; }
@@ -975,6 +975,7 @@
           var wd = DOW[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
           return wd + ' ' + p.d + ' ' + MON[p.m - 1].toUpperCase() + ' ' + p.y;
         }
+        function dLongFull(iso) { var p = dParts(iso); return p.d + ' ' + MONL[p.m - 1] + ' ' + p.y; }
         /* prices.json "updatedAt" (UTC ISO) rendered in the viewer's local time */
         function fmtUpdated(iso) {
           var d = new Date(iso);
@@ -1229,8 +1230,13 @@
               '<circle class="dot-vis" cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="' + (c.keys.length > 1 ? 6.5 : 5.5) + '" fill="#f2c14e" stroke="#0b120e" stroke-width="2"/>' +
               '</g>';
           });
-          document.getElementById('chart').innerHTML =
+          var chartBox = document.getElementById('chart');
+          chartBox.innerHTML =
             '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">' + s + '</svg>';
+          /* the spoken date range tracks the candle data, never a fixed date */
+          chartBox.setAttribute('aria-label',
+            'UBER daily price candles from the IPO on ' + dLongFull(ALL[0].d) + ' to ' + dLongFull(ALL[ALL.length - 1].d) +
+            ', with markers on the two share purchases. Drag across the chart to pan sideways through the history.');
           wireBuyDots(clusters);
           syncTools(disp.agg);
         }
@@ -1497,6 +1503,7 @@
           if (aSP) aSP.textContent = spct.toFixed(1) + '%';
           if (aCP) aCP.textContent = cpct.toFixed(1) + '%';
           renderInsights();
+          renderHoldingDate();
         }
 
         /* ---------- home insights: return waterfall, remittance readiness, price milestones ---------- */
@@ -1542,6 +1549,18 @@
             L('wf_prem') + ' ' + signed(prem) +
             (realised ? ', ' + L('wf_realised') + ' ' + signed(realised) : '') +
             ', ' + L('wf_total') + ' ' + signed(total));
+          /* the note under the waterfall quotes the derived total and the
+             app balance (the derived total less the omitted 1¢ CAT fee) —
+             refresh both parenthesised figures so the prose follows the
+             live price instead of the figures from when it was written */
+          var wfNote = document.getElementById('wf-note');
+          if (wfNote) {
+            var ni = 0;
+            wfNote.textContent = wfNote.textContent.replace(/\((?:−|-)?\$[\d,]+\.\d{2}\)/g, function () {
+              ni++;
+              return '(' + money(ni === 1 ? total : total - 0.01) + ')';
+            });
+          }
           /* remittance readiness: premium cash (sale proceeds earmarked for a new
              holding never count) vs the fixed $500 target — reports readiness only */
           var remitCash = tot.premiumCash != null ? +tot.premiumCash : CASH;
@@ -1673,6 +1692,17 @@
           return String(tpl).replace(/\d+/g, function (m) { i++; return i === 1 ? String(a) : (i === 2 ? String(b) : m); });
         }
         function setText(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+        /* Holding card date: the newest date in the data behind the card —
+           the latest price date or the trade log's update date, whichever
+           is fresher — so it moves with the data, never a fixed build date. */
+        function renderHoldingDate() {
+          var el = document.getElementById('h-when');
+          if (!el) return;
+          var d = curData && curData.asOf ? curData.asOf : null;
+          var td = tradeData && tradeData.updatedAt ? String(tradeData.updatedAt).slice(0, 10) : null;
+          if (td && (!d || td > d)) d = td;
+          if (d) el.textContent = dLong(d);
+        }
         function renderWithdrawals() {
           var body = document.getElementById('wd-body');
           if (!body) return;
@@ -1770,6 +1800,7 @@
           var lgC = document.querySelector('[data-i18n="lg_cost"]'); if (lgC) lgC.innerHTML = L('lg_cost');
           var lgA = document.querySelector('[data-i18n="lg_adjcost"]'); if (lgA) lgA.innerHTML = L('lg_adjcost');
           renderNextExpiry();
+          renderHoldingDate();
         }
         function applyTrades(data) {
           if (!data || !data.totals || !data.trades) return;
