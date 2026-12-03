@@ -10,12 +10,18 @@
 # runs, plus two runs labelled Scheduled at odd hours outside this window),
 # so re-uploading this file re-registers the cron with GitHub. If it still
 # does not fire, toggle the workflow off and on in the Actions tab.
+# 3 Dec 2026 (Plan B): re-upload AND toggle both failed — no scheduled run
+# fired overnight (12:45 AM–6:00 AM SGT). So the minutes were changed from
+# */15 to 7,22,37,52 — same every-15-minutes cadence in the same market
+# hours, but a genuinely different schedule value, which forces GitHub to
+# register a fresh schedule instead of re-using the stuck one. The offset
+# also avoids the top-of-the-hour congestion GitHub warns about.
 
 name: Refresh prices
 
 on:
   schedule:
-    - cron: '*/15 13-21 * * 1-5'
+    - cron: '7,22,37,52 13-21 * * 1-5'
   workflow_dispatch:
 
 permissions:
