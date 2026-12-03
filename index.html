@@ -2068,12 +2068,17 @@
         /* Live updates: when the portal is hosted alongside trades.json /
            prices.json (kept fresh by the GitHub Actions job after the GitHub
            Pages move), the quote, chart and holdings re-render from them.
-           The page re-fetches every 15 minutes while open — matching the
-           workflow's cadence — and immediately when it comes back to the
-           foreground after being away longer than that, which is how the
-           home-screen app is mostly used. Falls back silently to the baked-in
-           snapshot above whenever a file is unreachable. */
+           Prices come from the Apps Script feed (Yahoo via script.google.com)
+           first — it updates live while the market is open — and fall back
+           to assets/prices.json (GitHub Actions, 15-min cadence) if the
+           feed is unreachable. The page re-fetches every 15 minutes while
+           open — matching the workflow's cadence — and immediately when it
+           comes back to the foreground after being away longer than that,
+           which is how the home-screen app is mostly used. Falls back
+           silently to the baked-in snapshot above whenever every source is
+           unreachable. */
         var REFRESH_MS = 15 * 60 * 1000;
+        var PRICE_FEED_URL = 'https://script.google.com/macros/s/AKfycbzS2gg4fMn9mK9rkNUAe9UVouML1NR0Pg2mVuHfEJmJD5j3NaEKvOtpCxYeHsq5nIL0cA/exec';
         var lastRefresh = 0, refreshStarted = 0, pricesLoaded = false;
         function refreshData() {
           if (!window.fetch) return;
@@ -2087,10 +2092,16 @@
             .then(function (r) { if (!r.ok) throw new Error('no trades.json'); return r.json(); })
             .then(function (data) { applyTrades(data); fin(); })
             .catch(function () { fin(); /* baked fallback already rendered */ });
-          fetch('assets/prices.json', { cache: 'no-store' })
-            .then(function (r) { if (!r.ok) throw new Error('no prices.json'); return r.json(); })
+          fetch(PRICE_FEED_URL, { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('no feed'); return r.json(); })
             .then(function (data) { applyPrices(data, pricesLoaded); pricesLoaded = true; fin(); })
-            .catch(function () { fin(); /* baked snapshot already rendered */ });
+            .catch(function () {
+              /* feed unreachable — fall back to the GitHub Actions file */
+              fetch('assets/prices.json', { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error('no prices.json'); return r.json(); })
+                .then(function (data) { applyPrices(data, pricesLoaded); pricesLoaded = true; fin(); })
+                .catch(function () { fin(); /* baked snapshot already rendered */ });
+            });
         }
         refreshData();
         setInterval(refreshData, REFRESH_MS);
