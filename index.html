@@ -116,6 +116,35 @@
       .main { padding: 24px 26px 56px; min-width: 0; }
       .main-inner { max-width: 920px; margin: 0 auto; }
       .page[hidden] { display: none; }
+      /* ---------- deck page transitions ----------
+         Pages switch like cards in a deck: the page being left tilts
+         and slides away dimmed while the next page swings in from the
+         side with a slight rotation and soft shadow, settling flat
+         over ~0.52s. Both pages stack in one grid cell only while the
+         animation runs, so layout is untouched the rest of the time.
+         The swipe handlers add a small live tilt that follows the
+         finger before the switch, so the flip is visible as it starts. */
+      .main-inner { perspective: 1400px; perspective-origin: 50% 28%; }
+      .page { transform-origin: 50% 42%; }
+      .main-inner.deck-animating { display: grid; }
+      .main-inner.deck-animating .page { grid-area: 1 / 1; min-width: 0; }
+      .page.deck-moving {
+        will-change: transform, opacity, filter;
+        transition: transform 520ms cubic-bezier(0.22, 0.9, 0.26, 1), opacity 520ms ease, filter 520ms ease;
+      }
+      .page.deck-drag { will-change: transform; }
+      .page.deck-in { position: relative; z-index: 2; box-shadow: 0 26px 60px rgba(10, 20, 14, 0.28); border-radius: 18px; }
+      .page.deck-out { position: relative; z-index: 1; }
+      .page.deck-from-right { transform: translateX(58%) rotateY(-20deg) scale(0.97); opacity: 0; }
+      .page.deck-from-left { transform: translateX(-58%) rotateY(20deg) scale(0.97); opacity: 0; }
+      .page.deck-to-left { transform: translateX(-34%) rotateY(14deg) scale(0.965); opacity: 0.15; filter: brightness(0.78); }
+      .page.deck-to-right { transform: translateX(34%) rotateY(-14deg) scale(0.965); opacity: 0.15; filter: brightness(0.78); }
+      .page.deck-settle { transform: translateX(0) rotateY(0deg) scale(1); opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .page.deck-moving { transition: opacity 120ms ease; }
+        .page.deck-from-right, .page.deck-from-left, .page.deck-to-left, .page.deck-to-right { transform: none; filter: none; }
+        .page.deck-in { box-shadow: none; }
+      }
       h1 { font-size: clamp(24px, 4vw, 30px); line-height: 1.15; margin: 0 0 16px; font-weight: 800; letter-spacing: -0.02em; }
       h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; margin: 0; }
 
@@ -465,25 +494,6 @@
               </ol>
             </div>
 
-            <button type="button" class="pv-tile" id="pv-tile">
-              <span class="pv-head">
-                <span class="pv-sym">UBER</span>
-                <span class="pv-title" data-i18n="q_chart_title">Candlestick chart</span>
-              </span>
-              <span class="pv-mid">
-                <span class="pv-price" id="pv-price">$66.63</span>
-                <span class="pv-chg up" id="pv-chg">▲ +0.28 (+0.42%)</span>
-              </span>
-              <span class="pv-chart" id="pv-chart"></span>
-            </button>
-
-            <div class="stats">
-              <div class="stat"><div class="lab" data-i18n="st_equity">Total value</div><div class="val mono" id="st-equity">$22,929.14</div></div>
-              <div class="stat"><div class="lab" data-i18n="st_shares">Shares value</div><div class="val mono" id="st-shares">$22,254.42</div><div class="sub2"><span id="st-shares-n">334</span> × <span id="st-price">$66.63</span></div></div>
-              <div class="stat"><div class="lab" data-i18n="st_nextexp">Next expiry</div><div class="val mono" id="nx-val">Fri 4 Dec</div><div class="sub2" id="nx-sub">$68 call · 3 lots · 2 days to go</div></div>
-              <div class="stat"><div class="lab" data-i18n="st_unreal">Unrealised</div><div class="val mono neg" id="st-unreal">−$1,674.58</div><div class="sub2 neg" id="st-unreal-pct">−7.0%</div></div>
-            </div>
-
             <section class="vault" aria-label="Cash vault">
               <span class="rivet tl" aria-hidden="true"></span>
               <span class="rivet tr" aria-hidden="true"></span>
@@ -546,6 +556,13 @@
               </div>
             </section>
 
+            <div class="stats">
+              <div class="stat"><div class="lab" data-i18n="st_equity">Total value</div><div class="val mono" id="st-equity">$22,929.14</div></div>
+              <div class="stat"><div class="lab" data-i18n="st_shares">Shares value</div><div class="val mono" id="st-shares">$22,254.42</div><div class="sub2"><span id="st-shares-n">334</span> × <span id="st-price">$66.63</span></div></div>
+              <div class="stat"><div class="lab" data-i18n="st_nextexp">Next expiry</div><div class="val mono" id="nx-val">Fri 4 Dec</div><div class="sub2" id="nx-sub">$68 call · 3 lots · 2 days to go</div></div>
+              <div class="stat"><div class="lab" data-i18n="st_unreal">Unrealised</div><div class="val mono neg" id="st-unreal">−$1,674.58</div><div class="sub2 neg" id="st-unreal-pct">−7.0%</div></div>
+            </div>
+
             <section class="card" aria-label="Holding">
               <div class="block-head">
                 <h2 data-i18n="h_title">Holding</h2>
@@ -577,6 +594,18 @@
               <div class="kv"><span class="k" data-i18n="a_wd">Withdrawals</span><span class="v mono" id="a-wd-val">$0</span></div>
               <div class="kv total"><span class="k" data-i18n="a_cash">Cash</span><span class="v mono" id="a-cash-val">$674.72</span></div>
             </section>
+
+            <button type="button" class="pv-tile" id="pv-tile">
+              <span class="pv-head">
+                <span class="pv-sym">UBER</span>
+                <span class="pv-title" data-i18n="q_chart_title">Candlestick chart</span>
+              </span>
+              <span class="pv-mid">
+                <span class="pv-price" id="pv-price">$66.63</span>
+                <span class="pv-chg up" id="pv-chg">▲ +0.28 (+0.42%)</span>
+              </span>
+              <span class="pv-chart" id="pv-chart"></span>
+            </button>
 
             <section class="tcard" aria-label="Where the return comes from">
               <div class="block-head"><h2 data-i18n="wf_title">Where the return comes from</h2><span class="when">USD</span></div>
@@ -1822,18 +1851,77 @@
         /* ---------- navigation ---------- */
         var PAGES = ['home', 'quotron', 'options', 'withdrawals'];
         var currentPage = 'home';
-        function showPage(name) {
+        var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var deckAnimating = false, deckTimer = null, deckCleanup = null;
+        function clearDeckStyles(el) {
+          if (!el) return;
+          el.classList.remove('deck-moving', 'deck-in', 'deck-out', 'deck-drag',
+            'deck-from-right', 'deck-from-left', 'deck-to-left', 'deck-to-right', 'deck-settle');
+          el.style.transform = ''; el.style.opacity = ''; el.style.filter = '';
+        }
+        function finishDeck() {
+          if (deckTimer) { clearTimeout(deckTimer); deckTimer = null; }
+          if (deckCleanup) { var fn = deckCleanup; deckCleanup = null; fn(); }
+          deckAnimating = false;
+        }
+        function showPage(name, opts) {
           if (PAGES.indexOf(name) < 0) name = 'home';
+          opts = opts || {};
+          var prev = currentPage;
           currentPage = name;
-          PAGES.forEach(function (p) {
-            document.getElementById('page-' + p).hidden = p !== name;
-          });
           document.querySelectorAll('[data-nav]').forEach(function (b) {
             if (b.getAttribute('data-nav') === name) b.setAttribute('aria-current', 'page');
             else b.removeAttribute('aria-current');
           });
           try { history.replaceState(null, '', '#' + name); } catch (e) {}
+          var animate = opts.animate !== false && prev !== name && !reduceMotion;
+          if (!animate) {
+            if (deckAnimating) finishDeck();
+            PAGES.forEach(function (p) {
+              document.getElementById('page-' + p).hidden = p !== name;
+            });
+            window.scrollTo(0, 0);
+            return;
+          }
+          if (deckAnimating) finishDeck();
+          var fromEl = document.getElementById('page-' + prev);
+          var toEl = document.getElementById('page-' + name);
+          if (!fromEl || !toEl) {
+            PAGES.forEach(function (p) {
+              document.getElementById('page-' + p).hidden = p !== name;
+            });
+            window.scrollTo(0, 0);
+            return;
+          }
+          var dir = opts.dir != null ? opts.dir
+            : (PAGES.indexOf(name) > PAGES.indexOf(prev) ? 1 : -1);
+          var inner = document.querySelector('.main-inner');
           window.scrollTo(0, 0);
+          PAGES.forEach(function (p) {
+            if (p !== prev && p !== name) document.getElementById('page-' + p).hidden = true;
+          });
+          toEl.hidden = false;
+          deckAnimating = true;
+          if (inner) inner.classList.add('deck-animating');
+          clearDeckStyles(fromEl);
+          clearDeckStyles(toEl);
+          fromEl.classList.add('deck-out');
+          toEl.classList.add('deck-in', dir > 0 ? 'deck-from-right' : 'deck-from-left');
+          /* force reflow so the start states paint before transitioning */
+          void toEl.offsetWidth; void fromEl.offsetWidth;
+          fromEl.classList.add('deck-moving', dir > 0 ? 'deck-to-left' : 'deck-to-right');
+          toEl.classList.add('deck-moving', 'deck-settle');
+          toEl.classList.remove(dir > 0 ? 'deck-from-right' : 'deck-from-left');
+          var done = false;
+          deckCleanup = function () {
+            if (done) return; done = true;
+            fromEl.hidden = true;
+            clearDeckStyles(fromEl);
+            clearDeckStyles(toEl);
+            if (inner) inner.classList.remove('deck-animating');
+            deckAnimating = false;
+          };
+          deckTimer = setTimeout(finishDeck, 580);
         }
         document.querySelectorAll('[data-nav]').forEach(function (b) {
           b.addEventListener('click', function () { showPage(b.getAttribute('data-nav')); });
@@ -1846,36 +1934,75 @@
            in sidebar order, so the home-screen app feels app-like. The
            move must travel at least 64px sideways and clearly dominate
            the vertical move, so ordinary scrolling and taps never
-           qualify. Gestures starting on the Quotron chart are left
-           alone — the chart owns horizontal drags (pan and pinch).
-           After a qualifying swipe, the click the browser would
-           otherwise fire on whatever sits under the finger is swallowed
-           once, so a swipe across the home preview tile doesn't also
-           open the Quotron page. Listeners are passive: page scrolling
-           is never blocked. */
-        var swipeStart = null, swipeDoneAt = 0;
+           qualify. While the finger drags, the current page tilts a
+           few degrees and follows it slightly, so the deck flip is
+           already visible before the switch animates in. Gestures
+           starting on the Quotron chart are left alone — the chart
+           owns horizontal drags (pan and pinch). After a qualifying
+           swipe, the click the browser would otherwise fire on
+           whatever sits under the finger is swallowed once, so a swipe
+           across the home preview tile doesn't also open the Quotron
+           page. Listeners are passive: page scrolling is never blocked. */
+        var swipeStart = null, swipeDoneAt = 0, swipeTilted = false;
+        function clearSwipeTilt() {
+          if (!swipeTilted) return;
+          swipeTilted = false;
+          var el = document.getElementById('page-' + currentPage);
+          if (el) { el.classList.remove('deck-drag'); el.style.transform = ''; }
+        }
+        function snapBackTilt() {
+          if (!swipeTilted) return;
+          swipeTilted = false;
+          var el = document.getElementById('page-' + currentPage);
+          if (!el) return;
+          el.classList.remove('deck-drag');
+          el.classList.add('deck-moving');
+          el.style.transform = '';
+          setTimeout(function () { el.classList.remove('deck-moving'); }, 300);
+        }
         document.addEventListener('touchstart', function (ev) {
-          if (ev.touches.length !== 1) { swipeStart = null; return; }
+          if (ev.touches.length !== 1) { swipeStart = null; clearSwipeTilt(); return; }
           var t = ev.touches[0];
           var onChart = !!(ev.target && ev.target.closest && ev.target.closest('#chart'));
           swipeStart = { x: t.clientX, y: t.clientY, chart: onChart };
         }, { passive: true });
         document.addEventListener('touchmove', function (ev) {
-          if (swipeStart && ev.touches.length !== 1) swipeStart = null;
-        }, { passive: true });
-        document.addEventListener('touchcancel', function () { swipeStart = null; }, { passive: true });
-        document.addEventListener('touchend', function (ev) {
           if (!swipeStart) return;
+          if (ev.touches.length !== 1) { swipeStart = null; clearSwipeTilt(); return; }
+          if (swipeStart.chart || deckAnimating || reduceMotion) return;
+          var t = ev.touches[0];
+          var dx = t.clientX - swipeStart.x, dy = t.clientY - swipeStart.y;
+          if (Math.abs(dx) < 14 || Math.abs(dx) < Math.abs(dy) * 1.5) {
+            if (swipeTilted) snapBackTilt();
+            return;
+          }
+          var i = PAGES.indexOf(currentPage);
+          if ((dx < 0 && i >= PAGES.length - 1) || (dx > 0 && i <= 0)) {
+            if (swipeTilted) snapBackTilt();
+            return;
+          }
+          var el = document.getElementById('page-' + currentPage);
+          if (!el) return;
+          var tx = Math.max(-38, Math.min(38, dx * 0.22));
+          var rot = Math.max(-7, Math.min(7, -dx * 0.05));
+          el.classList.add('deck-drag');
+          el.style.transform = 'translateX(' + tx.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
+          swipeTilted = true;
+        }, { passive: true });
+        document.addEventListener('touchcancel', function () { swipeStart = null; clearSwipeTilt(); }, { passive: true });
+        document.addEventListener('touchend', function (ev) {
+          if (!swipeStart) { clearSwipeTilt(); return; }
           var start = swipeStart; swipeStart = null;
-          if (start.chart) return;
+          if (start.chart) { clearSwipeTilt(); return; }
           var t = ev.changedTouches && ev.changedTouches[0];
-          if (!t) return;
+          if (!t) { clearSwipeTilt(); return; }
           var dx = t.clientX - start.x, dy = t.clientY - start.y;
-          if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+          if (Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 1.6) { snapBackTilt(); return; }
           swipeDoneAt = Date.now();
+          clearSwipeTilt();
           var i = PAGES.indexOf(currentPage);
           var next = dx < 0 ? i + 1 : i - 1;
-          if (next >= 0 && next < PAGES.length) showPage(PAGES[next]);
+          if (next >= 0 && next < PAGES.length) showPage(PAGES[next], { dir: dx < 0 ? 1 : -1 });
         }, { passive: true });
         document.addEventListener('click', function (ev) {
           if (swipeDoneAt && Date.now() - swipeDoneAt < 400) {
@@ -1916,7 +2043,7 @@
         wireGestures();
         wireTools();
         var startPage = (location.hash || '').replace('#', '');
-        showPage(PAGES.indexOf(startPage) >= 0 ? startPage : 'home');
+        showPage(PAGES.indexOf(startPage) >= 0 ? startPage : 'home', { animate: false });
         var savedLang = null;
         try { savedLang = localStorage.getItem('syfe-hub-lang'); } catch (e) {}
         setLang(savedLang === 'en' || savedLang === 'my' ? savedLang : 'my');
