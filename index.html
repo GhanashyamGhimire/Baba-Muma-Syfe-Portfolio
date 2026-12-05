@@ -491,6 +491,7 @@
   /* contract-line expiry in Burmese, e.g. "၄ ဒီဇင်ဘာအထိ စာချုပ်" */
   function fmtContractExpiryMy(iso){ var dt=parseISO(iso); return myDigits(dt.getDate())+' '+MONTHS_MY[dt.getMonth()]+'အထိ စာချုပ်'; }
   function fmtDateDowMy(iso){ var dt=parseISO(iso); return DOW_MY[dt.getDay()]+' '+myDigits(dt.getDate())+' '+MONTHS_MY[dt.getMonth()]; }
+  function fmtNextExpiryMy(iso){ var dt=parseISO(iso); return DOW_MY[dt.getDay()]+' ('+myDigits(dt.getDate())+' '+MONTHS_MY[dt.getMonth()]+')'; }
   function L(en,my){ return curLang==='my' ? my : en; }
   function setText(id,txt){ var el=document.getElementById(id); if(el) el.textContent=txt; }
   function setKey(key,txt){ document.querySelectorAll('[data-i18n="'+key+'"]').forEach(function(el){ el.innerHTML=txt; }); }
@@ -843,7 +844,7 @@
     }
     if(ot){
       setKey('opt_next_v', L(fmtDateDow(ot.expiry)+' · $'+ot.strike+' '+ot.type.toLowerCase()+' · '+ot.lots+' lots',
-                             fmtDateDowMy(ot.expiry)+' · $'+ot.strike+' '+typeMy(ot.type)+' · '+myDigits(ot.lots)+' ခု'));
+                             fmtNextExpiryMy(ot.expiry)+' · '+myDigits(ot.strike)+'$ '+typeMy(ot.type)+' · '+myDigits(ot.lots)+' ခု'));
     }
     setKey('opt_sum', L(TD.trades.length+' trades · '+fmt$(T.net)+' premiums kept',
                         'အရောင်းအဝယ် '+myDigits(TD.trades.length)+' ခု · အာမခံကြေး (ဝင်ငွေ) '+fmt$(T.net)+' ရရှိ'));
@@ -988,7 +989,7 @@
     nav_account:'အကောင့်',
     pill_today:'ယနေ့ သက်တမ်းကုန်',
     pill_ready:'$500 အဆင်သင့်',
-    opt_next:'နောက်သက်တမ်းကုန်', opt_next_v:'သောကြာ ၄ ဒီဇင်ဘာ · $68 call · ၃ ခု',
+    opt_next:'နောက်ဆုံးအာမခံစာချုပ်ကုန်ဆုံးရက်', opt_next_v:'သောကြာ (၄ ဒီဇင်ဘာ) · ၆၈$ ခေါ်စျေး · ၃ ခု',
     opt_sum:'အရောင်းအဝယ် ၈ ခု · အာမခံကြေး (ဝင်ငွေ) $1,416.79 ရရှိ',
     wd_line:'လစဉ် $500 ငွေလွှဲ · မပေးပို့ရသေး',
     wd_line2:'အာမခံကြေးငွေသား $674.72 သည် ဒီလကို လုံလောက်ပြီး $174.72 ပိုပါသည်',
