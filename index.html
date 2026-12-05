@@ -141,6 +141,19 @@
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);margin-top:10px}
   .legend b{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 
+  /* ---------- infographics ---------- */
+  .chart-wrap{max-width:640px;margin:0 auto}
+  .donut-wrap{max-width:340px;margin:0 auto}
+  .chart-cap{font-size:13.5px;color:var(--ink-2);margin-top:10px}
+  .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .chart-grid .panel{margin-bottom:0}
+  .chart-svg{display:block;width:100%;height:auto}
+  .chart-svg text{font-family:inherit}
+  .lg-row{display:flex;gap:9px;align-items:baseline;padding:5px 0;font-size:14.5px}
+  .lg-dot{flex:none;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
+  .lg-val{margin-left:auto;font-weight:700;text-align:right;white-space:nowrap}
+  @media (max-width:720px){ .chart-grid{grid-template-columns:1fr} }
+
   /* ---------- quotron preview (the preview itself is the button) ---------- */
   .q-preview{display:block;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
   .q-preview:hover{border-color:var(--accent)}
@@ -205,22 +218,11 @@
 
   <!-- ================= HOME / HUB ================= -->
   <main id="view-home">
-    <section class="glance" aria-label="At a glance">
-      <div class="gcard">
-        <div class="lab" data-i18n="st_equity">Total value</div>
-        <div class="big mono" id="g-total">$22,120.86</div>
-        <div class="note"><span data-i18n="glance_note">Shares + cash, as at 4 Dec 2026</span></div>
-      </div>
-      <div class="gcard">
-        <div class="lab">UBER <span data-i18n="q_today">today</span></div>
-        <div class="big mono" id="g-price">$64.21</div>
-        <div class="note"><span class="down mono" id="g-change">−$1.92 · −2.90%</span> · <span data-i18n="q_prev">Prev close</span> <span class="mono" id="g-prev">$66.13</span></div>
-      </div>
-      <div class="gcard">
-        <div class="lab" data-i18n="st_shares">Shares value</div>
-        <div class="big mono" id="g-shares">$21,446.14</div>
-        <div class="note mono" id="g-shares-note">334 × $64.21 · <span class="down">−10.4% vs cost</span></div>
-      </div>
+    <section class="panel" aria-label="Portfolio mix" style="margin-top:10px">
+      <h3 data-i18n="ch_mix">Portfolio mix</h3>
+      <div class="donut-wrap" id="ch-mix"></div>
+      <div id="ch-mix-legend"></div>
+      <div class="chart-cap" id="ch-mix-cap"></div>
     </section>
 
     <section class="vault" aria-label="Cash ready">
@@ -253,7 +255,7 @@
         <div class="v-sub" data-i18n="v_sub">Money ready for the monthly $500 remittance</div>
       </div>
       <div class="v-right">
-        <div class="pbar" id="v-bar" role="img" aria-label="500 dollars ready, goal reached"><i id="v-fill"></i></div>
+        <div id="ch-gauge"></div>
         <div class="pbar-lab"><span class="mono" id="v-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $174.72 spare stays invested</span></div>
       </div>
     </section>
@@ -338,10 +340,28 @@
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_options">Call / put contracts</h2>
     <p class="vsub" data-i18n="opt_sub">Every contract sold, newest first. Premiums are the income behind the $500 remittance.</p>
-    <div class="statgrid">
-      <div class="stat"><div class="lab" data-i18n="opt_trades">Trades</div><div class="val mono" id="o-count">8</div><div class="sub2" data-i18n="opt_split">6 expired · 1 assigned</div></div>
-      <div class="stat"><div class="lab" data-i18n="opt_kept">Premiums kept</div><div class="val mono" id="o-kept">$1,416.79</div><div class="sub2 mono" data-i18n="opt_gross">Gross $1,418.00 · fees $1.21</div></div>
-      <div class="stat"><div class="lab" data-i18n="opt_open">Open now</div><div class="val mono" id="o-open">$68 Call</div><div class="sub2" data-i18n="opt_open_sub">3 lots · expires today, Fri 4 Dec</div></div>
+    <div class="panel">
+      <h3 data-i18n="ch_monthly">Premium income by month</h3>
+      <div class="chart-wrap" id="ch-monthly"></div>
+    </div>
+    <div class="chart-grid">
+      <div class="panel">
+        <h3 data-i18n="ch_outcomes">Trade outcomes</h3>
+        <div class="donut-wrap" id="ch-outcomes"></div>
+        <div id="ch-outcomes-legend"></div>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="ch_callput">Calls vs puts</h3>
+        <div class="chart-wrap" id="ch-callput"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="ch_pertrade">Premium per trade</h3>
+      <div class="chart-wrap" id="ch-pertrade"></div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="ch_timeline">Expiry timeline</h3>
+      <div class="chart-wrap" id="ch-timeline"></div>
     </div>
     <div class="panel">
       <table class="log" id="trade-table">
@@ -379,13 +399,13 @@
     <h2 class="vtitle" data-i18n="nav_account">Account</h2>
     <p class="vsub">Syfe Brokerage · 551775158</p>
     <div class="panel">
-      <h3 data-i18n="acct_holding">Holding</h3>
-      <div class="kv"><span class="k"><strong>Uber Technologies (UBER)</strong></span><span class="v mono" id="a-value">$21,446.14</span></div>
-      <div class="kv"><span class="k" data-i18n="h_shares">Shares</span><span class="v mono" id="a-shares">334</span></div>
-      <div class="kv"><span class="k" data-i18n="h_avg">Average cost</span><span class="v mono" id="a-avg">$71.64</span></div>
-      <div class="kv"><span class="k" data-i18n="h_cost">Total cost</span><span class="v mono" id="a-cost">$23,929.00</span></div>
-      <div class="kv"><span class="k" data-i18n="h_adj">Adjusted cost (after premiums)</span><span class="v mono" id="a-adj">$67.40</span></div>
-      <div class="kv"><span class="k" data-i18n="h_unreal">Unrealised</span><span class="v mono down" id="a-unreal">−$2,482.86 · −10.4%</span></div>
+      <h3 data-i18n="ch_cost">Cost vs price</h3>
+      <div class="chart-wrap" id="ch-cost"></div>
+      <div class="chart-cap" id="ch-cost-cap"></div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="ch_waterfall">Profit &amp; loss</h3>
+      <div class="chart-wrap" id="ch-waterfall"></div>
     </div>
     <div class="panel">
       <h3 data-i18n="acct_how">How the shares were bought</h3>
@@ -453,7 +473,7 @@
   /* baked-in trades / holdings / cash, in the data:application/json;base64,ewogInRyYWRlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNjkuMCwKICAgImV4cGlyeSI6ICIyMDI2LTEwLTA5IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuOTEsCiAgICJncm9zcyI6IDI3My4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTEyIiwKICAgInR5cGUiOiAiUHV0IiwKICAgInN0cmlrZSI6IDcyLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0xNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAxLjcsCiAgICJncm9zcyI6IDUxMC4wLAogICAiZmVlcyI6IDAuMTYsCiAgICJvdXRjb21lIjogIkFzc2lnbmVkIOKAlCAzMDAgc2hhcmVzIEAgJDcyIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTIyIiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3MC4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTAtMjMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC4xOCwKICAgImdyb3NzIjogNTQuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yNiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzIuMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTA2IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuODcsCiAgICJncm9zcyI6IDI2MS4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTExLTA5IiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3Mi4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTEtMTMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC40NSwKICAgImdyb3NzIjogMTM1LjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTEtMTYiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDczLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0yMCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjM1LAogICAiZ3Jvc3MiOiAxMDUuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNjguMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTI3IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuMDcsCiAgICJncm9zcyI6IDIwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTItMDEiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDY4LjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMi0wNCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjIsCiAgICJncm9zcyI6IDYwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiIgogIH0KIF0sCiAic2hhcmVzIjogWwogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0xNiIsCiAgICJ0eXBlIjogIlB1dCIsCiAgICJzaGFyZXMiOiAzMDAsCiAgICJwcmljZSI6IDcyLjAsCiAgICJhbW91bnQiOiAyMTYwMC4wLAogICAibm90ZSI6ICJQdXQgYXNzaWduZWQgQCAkNzIiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMjEiLAogICAidHlwZSI6ICJCdXkiLAogICAic2hhcmVzIjogMzQsCiAgICJwcmljZSI6IDY4LjUsCiAgICJhbW91bnQiOiAyMzI5LjAsCiAgICJub3RlIjogIkJvdWdodCBAICQ2OC41MCIKICB9CiBdLAogImNhc2giOiBbCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTA3IiwKICAgInR5cGUiOiAiRGVwb3NpdCIsCiAgICJhbW91bnQiOiAyMzE4Ni45MywKICAgIm5vdGUiOiAiSW5pdGlhbCBmdW5kaW5nIOKAlCBzaW5nbGUgZGVwb3NpdCIKICB9CiBdLAogInRvdGFscyI6IHsKICAiZ3Jvc3MiOiAxNDE4LjAsCiAgImZlZXMiOiAxLjIxLAogICJuZXQiOiAxNDE2Ljc5LAogICJ0cmFkZUNvdW50IjogOCwKICAic2hhcmVzIjogMzM0LAogICJzaGFyZXNDb3N0IjogMjM5MjkuMCwKICAiZGVwb3NpdHMiOiAyMzE4Ni45MywKICAid2l0aGRyYXdhbHMiOiAwLAogICJjYXNoRGVyaXZlZCI6IDY3NC43MiwKICAicmVhbGlzZWQiOiAwLjAsCiAgInByZW1pdW1DYXNoIjogNjc0LjcyCiB9LAogInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTAyVDA3OjI4OjI1LjU4Njg4N1oiCn0K shape */
   var TD = {
     trades:[
-      {date:'2026-12-01',type:'Call',strike:68,expiry:'2026-12-04',lots:3,gross:20,fees:0.15,outcome:''},
+      {date:'2026-12-01',type:'Call',strike:68,expiry:'2026-12-04',lots:3,gross:60,fees:0.15,outcome:'Expired worthless'},
       {date:'2026-11-27',type:'Call',strike:68,expiry:'2026-11-27',lots:3,gross:20,fees:0.15,outcome:'Expired worthless'},
       {date:'2026-11-16',type:'Call',strike:73,expiry:'2026-11-20',lots:3,gross:105,fees:0.15,outcome:'Expired worthless'},
       {date:'2026-11-09',type:'Call',strike:72,expiry:'2026-11-13',lots:3,gross:135,fees:0.15,outcome:'Expired worthless'},
@@ -469,7 +489,7 @@
     fundedDate:'2026-10-07',
     totals:{gross:1418,fees:1.21,net:1416.79,shares:334,sharesCost:23929,deposits:23186.93,withdrawals:0,cash:674.72,premiumCash:674.72}
   };
-  var OUT_MY = {'Open':'ဖွင့်ထားဆဲ','Expired worthless':'စာချုပ်သက်တမ်းကုန်','Assigned — 300 shares @ $72':'ပစ်စျေးအဝယ်မိ · ရှယ်ယာ ၃၀၀ @ $72'};
+  var OUT_MY = {'Open':'ဖွင့်ထားဆဲ','Expired worthless':'စာချုပ်သက်တမ်းကုန်','Outcome pending':'အပြီးသတ်ရလဒ် စောင့်နေဆဲ','Assigned — 300 shares @ $72':'ပစ်စျေးအဝယ်မိ · ရှယ်ယာ ၃၀၀ @ $72'};
   function typeMy(t){ return t==='Put' ? 'ပစ်စျေး' : 'ခေါ်စျေး'; }
 
   /* ---------- formatting helpers ---------- */
@@ -780,6 +800,297 @@
     if(ov && !ov.hidden) setTimeout(function(){ fsApplyRotation(); drawFsChart(); }, 120);
   });
 
+  /* ---------- infographics: inline SVG built from live TD + PRICE ---------- */
+  function tr(key,en){ return (curLang==='my' && DICT.my[key]) ? DICT.my[key] : en; }
+  function setHTML(id,html){ var el=document.getElementById(id); if(el) el.innerHTML=html; }
+  function round2(x){ return Math.round(x*100)/100; }
+  function netOf(t){ return round2(t.gross-(t.fees||0)); }
+  function fmtInt$(v){ return '$'+commas(String(Math.round(v))); }
+  function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function countTxt(n){ return curLang==='my' ? myDigits(n)+' ခု' : n+(n===1?' trade':' trades'); }
+  var COL={gold:'#b97f16',amber:'#8a5d0d',green:'#5d7a1e',red:'#b3402a',blue:'#2b5f8a',ink:'#3d2c14',ink2:'#7a6742',line:'#e2d0a4'};
+  /* the trade line as shown in the log table, reused for chart labels */
+  function tradeLine(t){
+    var lots = curLang==='my' ? myDigits(t.lots)+' ခု' : t.lots+' lots';
+    var contract = curLang==='my'
+      ? typeMy(t.type)+' '+myDigits(t.strike)+'$ - '+fmtContractExpiryMy(t.expiry)
+      : t.type+' $'+t.strike+' · exp '+fmtDateShort(t.expiry);
+    return contract+' · '+lots;
+  }
+  function donutSVG(slices, centerTop, centerBottom){
+    var total=0,i; for(i=0;i<slices.length;i++) total+=slices[i].value;
+    var cx=100, cy=100, r=86, ri=56;
+    function xy(a,rad){ return [cx+rad*Math.cos(a), cy+rad*Math.sin(a)]; }
+    function seg(a0,a1,rad,sweep){ var p=xy(a1,rad); var large=(a1-a0)>Math.PI?1:0; return 'A '+rad+' '+rad+' 0 '+large+' '+sweep+' '+p[0].toFixed(2)+' '+p[1].toFixed(2); }
+    var s='<svg class="chart-svg" viewBox="0 0 200 200" role="img">';
+    if(total<=0){
+      s+='<circle cx="100" cy="100" r="'+((r+ri)/2)+'" fill="none" stroke="'+COL.line+'" stroke-width="'+(r-ri)+'"/>';
+    } else {
+      var a=-Math.PI/2;
+      for(i=0;i<slices.length;i++){
+        var frac=slices[i].value/total; if(frac<=0) continue;
+        var a1=a+frac*Math.PI*2;
+        if(frac>=0.999){
+          s+='<circle cx="100" cy="100" r="'+((r+ri)/2)+'" fill="none" stroke="'+slices[i].color+'" stroke-width="'+(r-ri)+'"/>';
+        } else {
+          var p0=xy(a,r), p1=xy(a1,ri);
+          s+='<path d="M '+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' '+seg(a,a1,r,1)+' L '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' '+seg(a1,a,ri,0)+' Z" fill="'+slices[i].color+'"/>';
+        }
+        a=a1;
+      }
+    }
+    var fs = String(centerBottom).length>10 ? 16 : 19;
+    s+='<text x="100" y="94" text-anchor="middle" font-size="12" fill="'+COL.ink2+'">'+escHtml(centerTop)+'</text>';
+    s+='<text x="100" y="116" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="'+COL.ink+'">'+escHtml(centerBottom)+'</text>';
+    s+='</svg>';
+    return s;
+  }
+  function legendHTML(items){
+    return items.map(function(it){
+      return '<div class="lg-row"><span class="lg-dot" style="background:'+it.color+'"></span><span>'+escHtml(it.label)+'</span><span class="lg-val mono">'+escHtml(it.value)+'</span></div>';
+    }).join('');
+  }
+  function monthlyNet(){
+    var byKey={}, order=[];
+    TD.trades.forEach(function(t){
+      var key=t.date.slice(0,7);
+      if(!byKey[key]){ byKey[key]={key:key,net:0}; order.push(byKey[key]); }
+      byKey[key].net=round2(byKey[key].net+netOf(t));
+    });
+    order.sort(function(a,b){ return a.key<b.key?-1:1; });
+    return order;
+  }
+  function monthLabel(key, line){
+    var y=+key.slice(0,4), m=+key.slice(5,7)-1;
+    if(curLang==='my') return line===0 ? MONTHS_MY[m] : myDigits(y);
+    return line===0 ? MONTHS[m] : String(y);
+  }
+  /* vertical bars: bars = [{label:[line1,line2], value, color}] */
+  function vbarsSVG(bars, opts){
+    opts=opts||{};
+    var W=360, H=230, top=26, base=H-46, left=48, right=W-8;
+    var max=0; bars.forEach(function(b){ if(b.value>max) max=b.value; });
+    if(max<=0) max=1;
+    var step = max>1000?500 : max>500?250 : max>200?100 : max>100?50 : 25;
+    var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
+    var g;
+    for(g=0; g*step<=max; g++){
+      var gv=g*step, y=base-(gv/max)*(base-top);
+      s+='<line x1="'+left+'" x2="'+right+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="'+COL.line+'" stroke-width="1"/>';
+      s+='<text x="'+(left-6)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10" fill="'+COL.ink2+'">'+fmtInt$(gv)+'</text>';
+    }
+    var slot=(right-left)/bars.length, bw=Math.min(56, slot*0.55);
+    bars.forEach(function(b,i){
+      var cx=left+slot*i+slot/2, bh=(b.value/max)*(base-top), x=cx-bw/2, y=base-bh;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,bh).toFixed(1)+'" rx="3" fill="'+b.color+'"/>';
+      s+='<text x="'+cx.toFixed(1)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="'+COL.ink+'">'+escHtml(fmt$(b.value))+'</text>';
+      var ly=base+14;
+      b.label.forEach(function(ln,li){
+        s+='<text x="'+cx.toFixed(1)+'" y="'+(ly+li*12).toFixed(1)+'" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+escHtml(ln)+'</text>';
+      });
+    });
+    s+='</svg>';
+    return s;
+  }
+  /* horizontal bars: rows = [{label, value, color}] */
+  function hbarsSVG(rows, opts){
+    opts=opts||{};
+    var W=360, rowH=opts.rowH||36, barH=opts.barH||10;
+    var max=0; rows.forEach(function(r){ if(r.value>max) max=r.value; }); if(max<=0) max=1;
+    var H=rows.length*rowH+8;
+    var maxBar=W-72;
+    var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
+    rows.forEach(function(r,i){
+      var y0=8+i*rowH;
+      var bw=Math.max(2,(r.value/max)*maxBar);
+      s+='<text x="8" y="'+(y0+11)+'" font-size="'+(opts.labelSize||11.5)+'" fill="'+COL.ink+'">'+escHtml(r.label)+'</text>';
+      s+='<rect x="8" y="'+(y0+17)+'" width="'+bw.toFixed(1)+'" height="'+barH+'" rx="4" fill="'+r.color+'"/>';
+      s+='<text x="'+(8+bw+6).toFixed(1)+'" y="'+(y0+17+barH-1.5)+'" font-size="11" font-weight="700" fill="'+COL.ink+'">'+escHtml(fmt$(r.value))+'</text>';
+    });
+    s+='</svg>';
+    return s;
+  }
+  /* P&L waterfall: unrealised + premiums = cumulative */
+  function waterfallSVG(U, P){
+    var C=round2(U+P);
+    var vals=[0,U,U+P,C];
+    var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+    var pad=(hi-lo)*0.15||1; lo-=pad; hi+=pad;
+    var W=360, H=240, top=26, base=H-46;
+    function Y(v){ return top+(hi-v)/(hi-lo)*(base-top); }
+    var slots=[10,130,250], bw=64;
+    var bars=[
+      {from:0,to:U,color:U<0?COL.red:COL.green,label:tr('ch_wf_unreal','Unrealised').split('|'),val:U},
+      {from:U,to:U+P,color:P>=0?COL.green:COL.red,label:tr('ch_wf_prem','Premiums|kept').split('|'),val:P},
+      {from:0,to:C,color:COL.gold,label:tr('ch_wf_total','Total').split('|'),val:C}
+    ];
+    var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
+    s+='<line x1="8" x2="352" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" stroke="'+COL.ink2+'" stroke-width="1.5"/>';
+    bars.forEach(function(b,i){
+      var y1=Y(Math.max(b.from,b.to)), y2=Y(Math.min(b.from,b.to));
+      var x=slots[i]+18;
+      s+='<rect x="'+x+'" y="'+y1.toFixed(1)+'" width="'+bw+'" height="'+Math.max(1.5,y2-y1).toFixed(1)+'" rx="3" fill="'+b.color+'"/>';
+      if(i<2){
+        var ny=Y(b.to);
+        s+='<line x1="'+(x+bw)+'" x2="'+(slots[i+1]+18)+'" y1="'+ny.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke="'+COL.ink2+'" stroke-width="1" stroke-dasharray="3 3"/>';
+      }
+      var ly=(b.to>=b.from)?(Y(b.to)-6):(Y(b.to)+14);
+      s+='<text x="'+(x+bw/2)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="'+COL.ink+'">'+escHtml(fmtSign$(b.val))+'</text>';
+      b.label.forEach(function(ln,li){
+        s+='<text x="'+(x+bw/2)+'" y="'+(base+14+li*12)+'" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+escHtml(ln)+'</text>';
+      });
+    });
+    s+='</svg>';
+    return s;
+  }
+  /* expiry timeline: one marker per trade at its expiry date */
+  function timelineSVG(){
+    var trades=TD.trades.slice().sort(function(a,b){ return a.expiry<b.expiry?-1:1; });
+    if(!trades.length) return '';
+    var DAY=86400000;
+    var t0=parseISO(trades[0].expiry).getTime()-4*DAY;
+    var t1=parseISO(trades[trades.length-1].expiry).getTime()+4*DAY;
+    var W=360, H=132, left=14, right=W-14, axisY=72;
+    function X(iso){ var t=parseISO(iso).getTime(); return left+(t-t0)/(t1-t0)*(right-left); }
+    var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
+    s+='<line x1="'+left+'" x2="'+right+'" y1="'+axisY+'" y2="'+axisY+'" stroke="'+COL.line+'" stroke-width="2"/>';
+    var m=new Date(t0); m=new Date(m.getFullYear(), m.getMonth(), 1);
+    while(m.getTime()<=t1){
+      if(m.getTime()>=t0){
+        var mx=left+(m.getTime()-t0)/(t1-t0)*(right-left);
+        s+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+(axisY-4)+'" y2="'+(axisY+4)+'" stroke="'+COL.ink2+'" stroke-width="1.5"/>';
+        var ml = curLang==='my' ? MONTHS_MY[m.getMonth()] : MONTHS[m.getMonth()];
+        s+='<text x="'+mx.toFixed(1)+'" y="16" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+escHtml(ml)+'</text>';
+      }
+      m=new Date(m.getFullYear(), m.getMonth()+1, 1);
+    }
+    trades.forEach(function(t,i){
+      var x=X(t.expiry), oc=deriveOutcome(t).text;
+      var col = oc.indexOf('Expired')===0 ? COL.green : oc.indexOf('Assigned')===0 ? COL.blue : COL.amber;
+      var above=(i%2===0);
+      var ly=above ? axisY-30 : axisY+34;
+      var sy=above ? axisY-22 : axisY+22;
+      var lab = curLang==='my' ? myDigits(t.strike)+'$'+typeMy(t.type) : '$'+t.strike+' '+t.type;
+      s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+axisY+'" y2="'+sy+'" stroke="'+col+'" stroke-width="1.5"/>';
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+axisY+'" r="5" fill="'+col+'" stroke="#fdf8ec" stroke-width="1.5"/>';
+      s+='<text x="'+x.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="10.5" fill="'+COL.ink+'">'+escHtml(lab)+'</text>';
+    });
+    s+='</svg>';
+    return s;
+  }
+  /* $500 readiness gauge: semicircle, $500 target tick, scale from live premium cash */
+  function gaugeSVG(pc){
+    var target=500;
+    var scale=Math.ceil(Math.max(pc,target)/100)*100;
+    var cx=170, cy=168, R=138;
+    function pt(frac, rad){ var a=Math.PI*(1-frac); return [cx+rad*Math.cos(a), cy-rad*Math.sin(a)]; }
+    function arcPath(f0,f1,rad){
+      var p0=pt(f0,rad), p1=pt(f1,rad);
+      return 'M '+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A '+rad+' '+rad+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);
+    }
+    var s='<svg class="chart-svg" viewBox="0 0 340 196" role="img">';
+    s+='<path d="'+arcPath(0,1,R)+'" fill="none" stroke="'+COL.line+'" stroke-width="20" stroke-linecap="round"/>';
+    var f=Math.min(1, pc/scale);
+    if(f>0) s+='<path d="'+arcPath(0,f,R)+'" fill="none" stroke="'+COL.gold+'" stroke-width="20" stroke-linecap="round"/>';
+    var tf=target/scale;
+    var pIn=pt(tf,R-14), pOut=pt(tf,R+14);
+    s+='<line x1="'+pIn[0].toFixed(1)+'" y1="'+pIn[1].toFixed(1)+'" x2="'+pOut[0].toFixed(1)+'" y2="'+pOut[1].toFixed(1)+'" stroke="'+COL.ink+'" stroke-width="2.5" stroke-linecap="round"/>';
+    var pLab=pt(tf,R+32);
+    var lx=Math.max(36, Math.min(304, pLab[0]));
+    s+='<text x="'+lx.toFixed(1)+'" y="'+(pLab[1]+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+COL.ink+'">$500</text>';
+    s+='<text x="32" y="192" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">$0</text>';
+    s+='<text x="308" y="192" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+fmtInt$(scale)+'</text>';
+    s+='</svg>';
+    return s;
+  }
+  function renderCharts(){
+    var T=TD.totals, price=PRICE.price;
+    if(!T || !T.shares) return;
+    var sharesVal=round2(T.shares*price);
+    var avg=T.sharesCost/T.shares, adj=(T.sharesCost-T.net)/T.shares;
+    var unreal=round2(sharesVal-T.sharesCost);
+    var pc=T.premiumCash;
+    var chg=price-PRICE.prevClose, chgPct=PRICE.prevClose?chg/PRICE.prevClose*100:0;
+
+    /* 1. portfolio mix donut (Home) — cash IS the premium cash here, so two
+       slices; a third slice would double-count the same $674.72 */
+    var mixTotal=round2(sharesVal+T.cash);
+    setHTML('ch-mix', donutSVG([
+      {value:sharesVal,color:COL.gold},
+      {value:T.cash,color:COL.blue}
+    ], tr('ch_mix_total','Total'), fmt$(mixTotal)));
+    setHTML('ch-mix-legend', legendHTML([
+      {color:COL.gold, label:tr('h_shares','Shares'), value:fmt$(sharesVal)+' · '+Math.round(sharesVal/mixTotal*100)+'%'},
+      {color:COL.blue, label:tr('wd_premcash','Premium cash'), value:fmt$(T.cash)+' · '+Math.round(T.cash/mixTotal*100)+'%'}
+    ]));
+    setHTML('ch-mix-cap', 'UBER '+fmt$(price)+' · <span class="'+(chg<0?'down':'up')+' mono">'+fmtSign$(chg)+' · '+fmtPct(chgPct,2)+'</span> · '+tr('q_prev','Prev close')+' '+fmt$(PRICE.prevClose));
+
+    /* 2. premium income by month (Options) */
+    var months=monthlyNet();
+    setHTML('ch-monthly', vbarsSVG(months.map(function(m){
+      return {label:[monthLabel(m.key,0), monthLabel(m.key,1)], value:m.net, color:COL.gold};
+    }), {}));
+
+    /* 3. trade outcomes donut (Options) */
+    var expired=0, assigned=0, openN=0, pendN=0;
+    TD.trades.forEach(function(t){ var o=deriveOutcome(t).text;
+      if(o.indexOf('Expired')===0) expired++;
+      else if(o.indexOf('Assigned')===0) assigned++;
+      else if(o==='Open') openN++;
+      else pendN++;
+    });
+    var outSlices=[{value:expired,color:COL.green},{value:assigned,color:COL.blue}];
+    var outLegend=[
+      {color:COL.green,label:tr('ch_out_exp','Expired worthless'),value:countTxt(expired)},
+      {color:COL.blue,label:tr('ch_out_asg','Assigned'),value:countTxt(assigned)}
+    ];
+    if(openN>0){ outSlices.push({value:openN,color:COL.amber}); outLegend.push({color:COL.amber,label:tr('ch_out_open','Open'),value:countTxt(openN)}); }
+    if(pendN>0){ outSlices.push({value:pendN,color:'#c98f2e'}); outLegend.push({color:'#c98f2e',label:tr('ch_out_pend','Outcome pending'),value:countTxt(pendN)}); }
+    setHTML('ch-outcomes', donutSVG(outSlices, tr('opt_trades','Trades'), curLang==='my'?myDigits(TD.trades.length):String(TD.trades.length)));
+    setHTML('ch-outcomes-legend', legendHTML(outLegend));
+
+    /* 5. calls vs puts (Options) */
+    var putN=0, callN=0, putNet=0, callNet=0;
+    TD.trades.forEach(function(t){ var n=netOf(t);
+      if(t.type==='Put'){ putN++; putNet=round2(putNet+n); } else { callN++; callNet=round2(callNet+n); }
+    });
+    function cpLabel(type,n,net){
+      var nm = curLang==='my' ? typeMy(type) : type;
+      return nm+' · '+countTxt(n)+' · '+fmt$(net);
+    }
+    setHTML('ch-callput', hbarsSVG([
+      {label:cpLabel('Put',putN,putNet), value:putNet, color:COL.blue},
+      {label:cpLabel('Call',callN,callNet), value:callNet, color:COL.gold}
+    ], {rowH:40}));
+
+    /* 4. premium per trade (Options), oldest first */
+    var chrono=TD.trades.slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+    setHTML('ch-pertrade', hbarsSVG(chrono.map(function(t){
+      var oc=deriveOutcome(t).text;
+      var col = oc.indexOf('Expired')===0 ? COL.green : oc.indexOf('Assigned')===0 ? COL.blue : COL.amber;
+      return {label:tradeLine(t), value:netOf(t), color:col};
+    }), {rowH:36}));
+
+    /* 8. expiry timeline (Options) */
+    setHTML('ch-timeline', timelineSVG());
+
+    /* 9. $500 readiness gauge (Home CashVault) */
+    setHTML('ch-gauge', gaugeSVG(pc));
+
+    /* 6. cost vs price bars (Account) */
+    setHTML('ch-cost', vbarsSVG([
+      {label:tr('ch_cost_avg','Avg|cost').split('|'), value:round2(avg), color:COL.amber},
+      {label:tr('ch_cost_adj','Adjusted|cost').split('|'), value:round2(adj), color:COL.blue},
+      {label:tr('ch_cost_now','Price|now').split('|'), value:round2(price), color:price>=adj?COL.green:COL.red}
+    ], {}));
+    setHTML('ch-cost-cap', L(
+      T.shares+' shares · total cost '+fmt$(T.sharesCost)+' · value '+fmt$(sharesVal),
+      'ရှယ်ယာ '+myDigits(T.shares)+' · စုစုပေါင်း စားရိတ် '+fmt$(T.sharesCost)+' · တန်ဖိုး '+fmt$(sharesVal)));
+
+    /* 7. P&L waterfall (Account) */
+    setHTML('ch-waterfall', waterfallSVG(unreal, T.net));
+  }
+
   /* ---------- render every figure from PRICE + TD ---------- */
   function drawSpark(){
     var poly=document.getElementById('d-spark'); if(!poly) return;
@@ -809,21 +1120,10 @@
     var expired=0, assigned=0;
     TD.trades.forEach(function(t){ var o=deriveOutcome(t).text; if(o.indexOf('Expired')===0) expired++; if(o.indexOf('Assigned')===0) assigned++; });
 
-    /* home glance */
-    setText('g-total', fmt$(sharesVal+T.cash));
-    setKey('glance_note', L('Shares + cash, as at '+fmtDate(PRICE.asOf), 'ရှယ်ယာ + ငွေသား · '+fmtDateMy(PRICE.asOf)+' အထိ'));
-    setText('g-price', fmt$(price));
-    var gc=document.getElementById('g-change');
-    if(gc){ gc.textContent=fmtSign$(chg)+' · '+fmtPct(chgPct,2); gc.className=(chg<0?'down':'up')+' mono'; }
-    setText('g-prev', fmt$(prev));
-    setText('g-shares', fmt$(sharesVal));
-    var gsn=document.getElementById('g-shares-note');
-    if(gsn){ gsn.innerHTML=T.shares+' × '+fmt$(price)+' · <span class="'+(vsCost<0?'down':'up')+'">'+fmtPct(vsCost,1)+' '+L('vs cost','ပျမ်းမျှဝယ်စျေးနှင့်လက်ရှိပေါက်စျေးကွာဟချက်')+'</span>'; }
+    /* home glance is now the portfolio mix donut, drawn by renderCharts() */
 
     /* cash vault */
     setText('v-amt', fmt$(pc));
-    var vf=document.getElementById('v-fill'); if(vf) vf.style.width=Math.min(100,pc/500*100)+'%';
-    var vb=document.getElementById('v-bar'); if(vb) vb.setAttribute('aria-label', Math.round(Math.min(pc,500))+' of 500 dollars ready');
     setText('v-bar-amt', barAmt+' / $500');
     setKey('vault_ready', ready
       ? L('Ready ✓ · '+fmt$(spare)+' spare stays invested','အဆင်သင့် ✓ · ပိုငွေ '+fmt$(spare)+' ကို ရင်းနှီးမြှုပ်နှံထားဆဲ')
@@ -870,22 +1170,7 @@
     setText('q-high52', fmt$(PRICE.week52High));
     setText('q-now', fmt$(price));
 
-    /* options view */
-    setText('o-count', TD.trades.length);
-    setKey('opt_split', L(expired+' expired · '+assigned+' assigned',
-                          myDigits(expired)+' ခု စာချုပ်သက်တမ်းကုန် · '+myDigits(assigned)+' ခု လွှဲအပ်ခံရ'));
-    setText('o-kept', fmt$(T.net));
-    setKey('opt_gross', L('Gross '+fmt$(T.gross)+' · fees '+fmt$(T.fees),
-                          'စုစုပေါင်းရငွေ '+fmt$(T.gross)+' · အခ '+fmt$(T.fees)));
-    if(ot){
-      setText('o-open', curLang==='my' ? '$'+ot.strike+' '+typeMy(ot.type) : '$'+ot.strike+' '+ot.type);
-      setKey('opt_open_sub', L(
-        ot.lots+' lots · expires '+(ot.expiry===todayISO?'today, ':'')+fmtDateDow(ot.expiry),
-        myDigits(ot.lots)+' ခု · '+(ot.expiry===todayISO?'ယနေ့ ':'')+fmtDateDowMy(ot.expiry)+' သက်တမ်းကုန်'));
-    } else {
-      setText('o-open', '—');
-      setKey('opt_open_sub', 'No open contracts');
-    }
+    /* options view — figures are now charts, drawn by renderCharts() */
 
     /* withdrawals view */
     setText('w-premcash', fmt$(pc));
@@ -893,14 +1178,7 @@
     var wf=document.getElementById('w-fill'); if(wf) wf.style.width=Math.min(100,pc/500*100)+'%';
     setText('w-bar-amt', barAmt+' / $500');
 
-    /* account view */
-    setText('a-value', fmt$(sharesVal));
-    setText('a-shares', T.shares);
-    setText('a-avg', fmt$(avg));
-    setText('a-cost', fmt$(T.sharesCost));
-    setText('a-adj', fmt$(adj));
-    var au=document.getElementById('a-unreal');
-    if(au){ au.textContent=fmt$(unreal)+' · '+fmtPct(vsCost,1); au.className='v mono '+(unreal<0?'down':'up'); }
+    /* account view — holding figures are now charts, drawn by renderCharts() */
     TD.shareBuys.forEach(function(b,i){
       var key='buy'+(i+1);
       if(b.type==='Put'){
@@ -916,6 +1194,7 @@
     setText('a-cash', fmt$(T.cash));
 
     renderTrades();
+    renderCharts();
     fsSyncOnData();
     var fsOv=document.getElementById('fs-chart-overlay');
     if(fsOv && !fsOv.hidden) drawFsChart();
@@ -1019,7 +1298,18 @@
     buy1:'ရှယ်ယာ ၃၀၀ · ၁၆ အောက်တိုဘာ ၂၀၂၆ · $72 ပစ်စျေးအဝယ်မိ',
     buy2:'ရှယ်ယာ ၃၄ · ၂၁ အောက်တိုဘာ ၂၀၂၆ · @ $68.50 ဝယ်ယူ',
     funded:'ကနဦးဖြည့်သွင်းငွေ · ၇ အောက်တိုဘာ ၂၀၂၆',
-    st_cash:'ငွေသား'
+    st_cash:'ငွေသား',
+    ch_mix:'ပိုင်ဆိုင်မှု အချိုး', ch_mix_total:'စုစုပေါင်း',
+    ch_monthly:'လအလိုက် အာမခံကြေး (ဝင်ငွေ)',
+    ch_outcomes:'အရောင်းအဝယ် အပြီးသတ်ရလဒ်များ',
+    ch_pertrade:'ခေါ်စျေး/ပစ်စျေး အာမခံကြေး ရရှိမှုများ',
+    ch_callput:'ခေါ်စျေး နှင့် ပစ်စျေး',
+    ch_cost:'ဝယ်စျေး နှင့် လက်ရှိပေါက်စျေး',
+    ch_waterfall:'အရှုံး/အမြတ်',
+    ch_timeline:'စာချုပ်သက်တမ်းကုန် အချိန်ဇယား',
+    ch_cost_avg:'သင်၏|ပျမ်းမျှဝယ်စျေး', ch_cost_adj:'ညှိနှိုင်းပြင်ဆင်ထားသော|စားရိတ်', ch_cost_now:'လက်ရှိဈေး',
+    ch_wf_unreal:'စာရင်းပေါ်|ရှိအရှုံး/အမြတ်', ch_wf_prem:'ရရှိထားသော|အာမခံကြေး', ch_wf_total:'စုစုပေါင်း|အရှုံး/အမြတ်',
+    ch_out_exp:'စာချုပ်သက်တမ်းကုန်', ch_out_asg:'လွှဲအပ်ခံရ', ch_out_open:'ဖွင့်ထားဆဲ', ch_out_pend:'အပြီးသတ်ရလဒ် စောင့်နေဆဲ'
   }};
   var ORIG = {};
   document.querySelectorAll('[data-i18n]').forEach(function(el){
