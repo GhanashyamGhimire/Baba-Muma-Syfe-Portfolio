@@ -310,6 +310,16 @@
         </span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
+
+      <button class="door" data-open="remittance">
+        <span class="ic green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+        <span class="d-body">
+          <span class="d-title" data-i18n="nav_remittance">Remittance</span>
+          <span class="d-line" style="display:block"><span data-i18n="rm_line1">Gem cash $3,759.26 · 15.6 months left</span></span>
+          <span class="d-line" style="display:block"><span data-i18n="rm_line2">Dec: WU $259.26 · Yangon $240.74 · invested $240.74</span></span>
+        </span>
+        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
     </nav>
 
     <p class="foot" data-i18n="foot"><span class="disc">This page is not the real account — it's a page Shyam chora made for Baba and Muma. The real account is in the Syfe app. Buying and selling stocks, and selling call and put option contracts, can only be done in the Syfe app. Here you can simply check prices and money in &amp; out at ease on demand. May you prosper through stocks, and may it be a support pillar in your Dhamma journey 🙏🙏🙏</span>Prices: Yahoo Finance · All figures USD</p>
@@ -422,6 +432,40 @@
     </div>
   </section>
 
+  <!-- ================= REMITTANCE ================= -->
+  <section class="view" id="view-remittance" hidden>
+    <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
+    <h2 class="vtitle" data-i18n="nav_remittance">Remittance</h2>
+    <p class="vsub" data-i18n="rm_sub">Gem cash in Yangon, the $500 monthly allowance and Shyam's top-ups — newest first.</p>
+    <div class="panel">
+      <h3 data-i18n="rm_this_h">This month</h3>
+      <div class="kv"><span class="k" data-i18n="rm_prem">Premium income this month</span><span class="v mono" id="rm-prem">$59.85</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_wu">Sent by Western Union</span><span class="v mono" id="rm-wu">SGD 350 · $259.26</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_yangon">Spent from Yangon cash</span><span class="v mono" id="rm-yangon">$240.74</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_invested">Invested in Singapore</span><span class="v mono" id="rm-invested">$240.74</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_topup">Topped up by Shyam</span><span class="v mono" id="rm-topup">$440.15</span></div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="rm_bal_h">Balance</h3>
+      <div class="kv"><span class="k" data-i18n="rm_gem">Gem cash left in Yangon</span><span class="v mono" id="rm-gem">$3,759.26</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_months">Months of gem cash left</span><span class="v mono" id="rm-months">15.6</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_owed">Total topped up by Shyam</span><span class="v mono" id="rm-owed">$440.15</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_shortfall">WU rate shortfall absorbed</span><span class="v mono" id="rm-shortfall">$0.00</span></div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="rm_ledger_h">Monthly record</h3>
+      <table class="log" id="rm-table">
+        <thead><tr>
+          <th data-i18n="rm_th_month">Month</th><th data-i18n="th_premium">Premium</th>
+          <th data-i18n="rm_th_wu">Western Union</th><th data-i18n="rm_th_invested">Invested</th>
+          <th data-i18n="rm_th_topup">Top-up</th><th data-i18n="rm_th_owed">Total topped up</th>
+          <th data-i18n="rm_th_gem">Yangon left</th>
+        </tr></thead>
+        <tbody id="rm-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
 </div>
 
 <!-- ================= FULL-SCREEN CHART ================= -->
@@ -457,6 +501,10 @@
 
   /* ---------- live data state (baked-in snapshot below is the last fallback) ---------- */
   var FEED_URL = 'https://script.google.com/macros/s/AKfycbzS2gg4fMn9mK9rkNUAe9UVouML1NR0Pg2mVuHfEJmJD5j3NaEKvOtpCxYeHsq5nIL0cA/exec';
+  /* remittance feed: Apps Script reading the Hub Log sheet's Remittance tab.
+     Empty = use the baked-in snapshot below (correct as of Dec 2026). When the
+     feed is deployed, paste its /exec URL here. */
+  var REMIT_FEED_URL = 'https://script.google.com/macros/s/AKfycbzq4wIDlo8cWYvxbr812RwwT0OtqOX9AkpK4FL12LiDKi445D7sEuU_OZ0IR76LYrZCmg/exec';
   var REFRESH_MS = 15*60*1000;
   var curLang = 'my';
 
@@ -494,6 +542,22 @@
     ],
     fundedDate:'2026-10-07',
     totals:{gross:1418,fees:1.21,net:1416.79,shares:334,sharesCost:23929,deposits:23186.93,withdrawals:0,cash:674.72,premiumCash:674.72}
+  };
+  /* baked-in remittance snapshot (Dec 2026, from the Hub Log sheet's Remittance
+     tab) — replaced by the remittance feed once REMIT_FEED_URL is set.
+     Future months show the sheet's projections; premium null = not yet entered. */
+  var RM = {
+    setup:{gemProceeds:4000, allowance:500, wuSgd:350, sgdPerUsd:1.35, wuUntil:'2027-04'},
+    summary:{gemBalance:3759.26, monthsLeft:15.6, owedToHim:440.15, totalWuShortfall:0, latestPremium:59.85, latestTopup:440.15},
+    ledger:[
+      {month:'2026-12', premium:59.85, wuSgd:350, wuUsd:259.26, invested:240.74, topup:440.15, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3759.26, monthsLeft:15.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-01', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3518.52, monthsLeft:14.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-02', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3277.78, monthsLeft:13.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-03', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3037.04, monthsLeft:12.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-04', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:2796.30, monthsLeft:11.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-05', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:2296.30, monthsLeft:4.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-06', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:1796.30, monthsLeft:3.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0}
+    ]
   };
   var OUT_MY = {'Open':'ဖွင့်ထားဆဲ','Expired worthless':'စာချုပ်သက်တမ်းကုန်','Outcome pending':'အပြီးသတ်ရလဒ် စောင့်နေဆဲ','Assigned — 300 shares @ $72':'ပစ်စျေးအဝယ်မိ · ရှယ်ယာ ၃၀၀ @ $72'};
   function typeMy(t){ return t==='Put' ? 'ပစ်စျေး' : 'ခေါ်စျေး'; }
@@ -568,8 +632,65 @@
     }).join('');
   }
 
+  /* ---------- remittance: gem cash in Yangon + $500 allowance, newest first ---------- */
+  function fmtMonthLabel(ym){
+    var p=String(ym).split('-'); if(p.length<2) return String(ym);
+    var y=+p[0], m=+p[1]-1;
+    if(m<0||m>11) return String(ym);
+    if(curLang==='my') return MONTHS_MY[m]+' '+myDigits(y);
+    return MONTHS[m]+' '+y;
+  }
+  function fmtMonthShort(ym){
+    var p=String(ym).split('-'); if(p.length<2) return String(ym);
+    var m=+p[1]-1;
+    if(m<0||m>11) return String(ym);
+    return curLang==='my' ? MONTHS_MY[m] : MONTHS[m];
+  }
+  /* latest month with premium entered (ledger is oldest first, so scan back) */
+  function rmLatest(){
+    var rows=RM.ledger||[];
+    for(var i=rows.length-1;i>=0;i--){ if(rows[i].premium!=null) return rows[i]; }
+    return rows[0]||null;
+  }
+  function renderRemittance(){
+    var latest=rmLatest(); if(!latest) return;
+    var S=RM.summary||{};
+    var gem=(S.gemBalance!=null?S.gemBalance:latest.gemBalance);
+    var months=(S.monthsLeft!=null?S.monthsLeft:latest.monthsLeft);
+    var owed=(S.owedToHim!=null?S.owedToHim:latest.owed);
+    var short=(S.totalWuShortfall!=null?S.totalWuShortfall:latest.cumWuShortfall);
+    setText('rm-gem', fmt$(gem));
+    setText('rm-months', curLang==='my'?myDigits(months):String(months));
+    setText('rm-prem', latest.premium!=null?fmt$(latest.premium):'—');
+    setText('rm-wu', (latest.wuSgd?('SGD '+latest.wuSgd+' · '):'')+fmt$(latest.wuUsd));
+    setText('rm-yangon', fmt$(latest.yangonSpent));
+    setText('rm-invested', fmt$(latest.invested));
+    setText('rm-topup', latest.premium!=null?fmt$(latest.topup):'—');
+    setText('rm-owed', fmt$(owed));
+    setText('rm-shortfall', fmt$(short||0));
+    /* door lines on Home */
+    setKey('rm_line1', L('Gem cash '+fmt$(gem)+' · '+months+' months left',
+                         'ကျောက်မျက်ရတနာငွေ '+fmt$(gem)+' · '+myDigits(months)+' လ ကျန်'));
+    setKey('rm_line2', L(fmtMonthShort(latest.month)+': WU '+fmt$(latest.wuUsd)+' · Yangon '+fmt$(latest.yangonSpent)+' · invested '+fmt$(latest.invested),
+                         'ဒီလ: Western Union '+fmt$(latest.wuUsd)+' · ရန်ကုန် '+fmt$(latest.yangonSpent)+' · ရင်းနှီးမြှုပ်နှံ '+fmt$(latest.invested)));
+    /* ledger, newest first */
+    var tb=document.getElementById('rm-tbody');
+    if(tb){
+      var rows=(RM.ledger||[]).slice().sort(function(a,b){ return a.month<b.month?1:(a.month>b.month?-1:0); });
+      tb.innerHTML=rows.map(function(r){
+        return '<tr><td data-k="'+th('rm_th_month')+'">'+fmtMonthLabel(r.month)+'</td>'+
+          '<td data-k="'+th('th_premium')+'" class="mono">'+(r.premium!=null?fmt$(r.premium):'—')+'</td>'+
+          '<td data-k="'+th('rm_th_wu')+'" class="mono">'+fmt$(r.wuUsd)+'</td>'+
+          '<td data-k="'+th('rm_th_invested')+'" class="mono">'+fmt$(r.invested)+'</td>'+
+          '<td data-k="'+th('rm_th_topup')+'" class="mono">'+(r.premium!=null?fmt$(r.topup):'—')+'</td>'+
+          '<td data-k="'+th('rm_th_owed')+'" class="mono">'+fmt$(r.owed)+'</td>'+
+          '<td data-k="'+th('rm_th_gem')+'" class="mono">'+fmt$(r.gemBalance)+'</td></tr>';
+      }).join('');
+    }
+  }
+
   /* ---------- navigation: doors + one back button, no tabs ---------- */
-  var views = ['home','quotron','options','withdrawals','account'];
+  var views = ['home','quotron','options','withdrawals','account','remittance'];
   function show(name){
     views.forEach(function(v){
       var el = document.getElementById('view-'+v);
@@ -1184,6 +1305,9 @@
     var wf=document.getElementById('w-fill'); if(wf) wf.style.width=Math.min(100,pc/500*100)+'%';
     setText('w-bar-amt', barAmt+' / $500');
 
+    /* remittance view */
+    renderRemittance();
+
     /* account view — holding figures are now charts, drawn by renderCharts() */
     TD.shareBuys.forEach(function(b,i){
       var key='buy'+(i+1);
@@ -1249,8 +1373,26 @@
   function loadTrades(){
     return fetchJSON('assets/trades.json').then(setTrades).catch(function(){ /* keep baked-in trades */ });
   }
+  function numOrNull(x){ return (typeof x==='number' && isFinite(x)) ? x : null; }
+  function setRemittance(j){
+    if(!j || !j.summary || !j.ledger || !j.ledger.length) return;
+    if(j.setup) RM.setup=j.setup;
+    RM.summary=j.summary;
+    RM.ledger=j.ledger.map(function(r){
+      return {month:r.month, premium:numOrNull(r.premium), wuSgd:numOrNull(r.wuSgd), wuUsd:numOrNull(r.wuUsd),
+        invested:numOrNull(r.invested), topup:numOrNull(r.topup), excess:numOrNull(r.excess),
+        owed:numOrNull(r.owedToHim), yangonSpent:numOrNull(r.yangonSpent), gemBalance:numOrNull(r.gemBalance),
+        monthsLeft:numOrNull(r.monthsLeft), wuRate:numOrNull(r.wuRate), marketRate:numOrNull(r.marketRate),
+        wuShortfall:numOrNull(r.wuShortfall), cumWuShortfall:numOrNull(r.cumWuShortfall)};
+    });
+    applyData();
+  }
+  function loadRemittance(){
+    if(!REMIT_FEED_URL) return; /* baked-in snapshot until the feed URL is set */
+    fetchJSON(REMIT_FEED_URL).then(setRemittance).catch(function(){ /* keep baked-in snapshot */ });
+  }
   var lastLoad=0;
-  function loadAll(){ lastLoad=Date.now(); loadPrices(); loadTrades(); }
+  function loadAll(){ lastLoad=Date.now(); loadPrices(); loadTrades(); loadRemittance(); }
   setInterval(loadAll, REFRESH_MS);
   document.addEventListener('visibilitychange', function(){
     if(!document.hidden && Date.now()-lastLoad>REFRESH_MS) loadAll();
@@ -1315,7 +1457,28 @@
     ch_timeline:'စာချုပ်သက်တမ်းကုန် အချိန်ဇယား',
     ch_cost_avg:'သင်၏|ပျမ်းမျှဝယ်စျေး', ch_cost_adj:'ညှိနှိုင်းပြင်ဆင်ထားသော|စားရိတ်', ch_cost_now:'လက်ရှိဈေး',
     ch_wf_unreal:'စာရင်းပေါ်|ရှိအရှုံး/အမြတ်', ch_wf_prem:'ရရှိထားသော|အာမခံကြေး', ch_wf_total:'စုစုပေါင်း|အရှုံး/အမြတ်',
-    ch_out_exp:'စာချုပ်သက်တမ်းကုန်', ch_out_asg:'လွှဲအပ်ခံရ', ch_out_open:'ဖွင့်ထားဆဲ', ch_out_pend:'အပြီးသတ်ရလဒ် စောင့်နေဆဲ'
+    ch_out_exp:'စာချုပ်သက်တမ်းကုန်', ch_out_asg:'လွှဲအပ်ခံရ', ch_out_open:'ဖွင့်ထားဆဲ', ch_out_pend:'အပြီးသတ်ရလဒ် စောင့်နေဆဲ',
+    /* --- Remittance (DRAFT Burmese — user to correct; see foot_note) --- */
+    nav_remittance:'ငွေလွှဲ',
+    rm_sub:'ရန်ကုန်ငွေသား၊ လစဉ် $500 ထောက်ပံ့ငွေနှင့် ရှမ်းချိုရား ဖြည့်စွက်ငွေ — အသစ်မှ အဟောင်းသို့။',
+    rm_this_h:'ဒီလ',
+    rm_bal_h:'လက်ကျန်',
+    rm_prem:'ဒီလ အာမခံကြေး (ဝင်ငွေ)',
+    rm_wu:'Western Union ဖြင့် ပေးပို့ငွေ',
+    rm_yangon:'ရန်ကုန်မှ သုံးစွဲငွေ',
+    rm_invested:'စင်ကာပူတွင် ရင်းနှီးမြှုပ်နှံငွေ',
+    rm_topup:'ရှမ်းချိုရား ဖြည့်စွက်ငွေ',
+    rm_owed:'ရှမ်းချိုရား ဖြည့်စွက်ထားသော စုစုပေါင်း',
+    rm_gem:'ရန်ကုန်တွင် ကျန်ရှိသော ကျောက်မျက်ရတနာငွေ',
+    rm_months:'ကျန်ရှိသော လ အရေအတွက်',
+    rm_shortfall:'Western Union ဈေးနှုန်းကွာဟမှု ဖြည့်စွက်ငွေ',
+    rm_ledger_h:'လစဉ် မှတ်တမ်း',
+    rm_th_month:'လ',
+    rm_th_wu:'Western Union',
+    rm_th_invested:'ရင်းနှီးမြှုပ်နှံငွေ',
+    rm_th_topup:'ဖြည့်စွက်ငွေ',
+    rm_th_owed:'ဖြည့်စွက်ထားသော စုစုပေါင်း',
+    rm_th_gem:'ရန်ကုန် လက်ကျန်'
   }};
   var ORIG = {};
   document.querySelectorAll('[data-i18n]').forEach(function(el){
