@@ -120,6 +120,8 @@
     border:0;border-radius:999px;padding:12px 22px 12px 16px;font-weight:800;font-size:16px;min-height:52px;box-shadow:var(--shadow)}
   .view h2.vtitle{font-size:27px;margin:6px 0 2px;font-weight:800;letter-spacing:-.02em}
   .view .vsub{color:var(--ink-2);margin:0 0 18px;font-size:15px}
+  .wip-banner{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--ink)}
+  .wip-banner b{font-weight:800}
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
   .panel h3{margin:0 0 12px;font-size:17px;font-weight:800}
   .kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -436,6 +438,7 @@
   <section class="view" id="view-remittance" hidden>
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_remittance">Remittance</h2>
+    <div class="wip-banner" data-i18n="rm_wip"><b>Work in progress.</b> The figures on this page are not final — the exact calculations, conversion rates and other details will be refined after I return from Dhamma Malaya. It does not yet include the $674.72 of premium cash already accumulated, which can be used for the remittance. The layout is also not yet simplified, so it may be confusing for now.</div>
     <p class="vsub" data-i18n="rm_sub">Gem cash in Yangon, the $500 monthly allowance and Shyam's top-ups — newest first.</p>
     <div class="panel">
       <h3 data-i18n="rm_this_h">This month</h3>
@@ -1461,6 +1464,7 @@
     /* --- Remittance (DRAFT Burmese — user to correct; see foot_note) --- */
     nav_remittance:'ငွေလွှဲ',
     rm_sub:'ရန်ကုန်ငွေသား၊ လစဉ် $500 ထောက်ပံ့ငွေနှင့် ရှမ်းချိုရား ဖြည့်စွက်ငွေ — အသစ်မှ အဟောင်းသို့။',
+    rm_wip:'<b>ပြုလုပ်ဆဲဖြစ်ပါသည်။</b> ဤစာမျက်နှာရှိ ဂဏန်းများသည် အပြီးသတ် မဟုတ်သေးပါ — တွက်ချက်မှုများ၊ ငွေလဲနှုန်းများနှင့် အခြားအသေးစိတ်များကို ဓမ္မမလယာမှ ပြန်လာပြီးနောက် ပြင်ဆင်ပါမည်။ စုဆောင်းပြီးသား အာမခံကြေး $674.72 ကို ဤနေရာတွင် ထည့်သွင်းမထားသေးပါ — ထိုငွေကို ငွေလွှဲအတွက် သုံးနိုင်ပါသည်။ ပြသပုံမှာ ရိုးရှင်းမှု မရှိသေးသဖြင့် နားလည်ရန် ခက်ခဲနိုင်ပါသည်။',
     rm_this_h:'ဒီလ',
     rm_bal_h:'လက်ကျန်',
     rm_prem:'ဒီလ အာမခံကြေး (ဝင်ငွေ)',
