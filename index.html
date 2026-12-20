@@ -519,7 +519,7 @@
       </div>
     </div>
     <div class="panel rm-ear">
-      <h3 data-i18n="rm_ear_h">Earmarked for Shyam</h3>
+      <h3 data-i18n="rm_ear_h">Earmarked for investment fund (due to cash withdrawal in Yangon)</h3>
       <div class="kv"><span class="k" data-i18n="rm_ear_amt">Yangon withdrawals, earmarked</span><span class="v mono" id="rm-ear-amt">$0.00</span></div>
       <div class="kv"><span class="k" data-i18n="rm_ear_inv">Invested in Syfe</span><span class="v mono" id="rm-ear-inv">$0.00</span></div>
       <div class="kv"><span class="k" data-i18n="rm_ear_rem">Remainder, not yet invested</span><span class="v mono" id="rm-ear-rem">$0.00</span></div>
@@ -549,7 +549,7 @@
     </details>
     <details class="panel logdetails">
       <summary data-i18n="rm_log_acct">Remittance accounting</summary>
-      <div class="kv"><span class="k" data-i18n="rm_acct_credit">Total topped up by Shyam</span><span class="v mono" id="rm-acct-credit">$440.15</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_acct_credit">Total topped up by Shyam</span><span class="v mono" id="rm-acct-credit">$259.26</span></div>
       <div class="empty" id="rm-acct-empty"><strong data-i18n="rm_acct_empty_h">No remittance logged yet</strong><span data-i18n="rm_acct_empty">When a remittance is logged, it will be recorded here with its date.</span></div>
       <table class="log" id="rm-acct-table" hidden>
         <thead><tr>
@@ -672,8 +672,10 @@
      is set. Future months show the sheet's projections; premium null = not
      yet entered. Gem proceeds are $4,300 in the sheet ("exact figure to
      confirm — north of $4,000"), so gemConfirmed is false until the user
-     confirms it. yangonWithdrawals / remitLog are empty: no Yangon
-     withdrawal and no RemitLog row exists in the sheet yet. */
+     confirms it. yangonWithdrawals is empty (no Yangon withdrawal yet);
+     remitLog holds only the actual WU seed — the December matching
+     investment has not happened yet, so the accounting total tallies
+     with the log actuals ($259.26), not the ledger plan ($440.15). */
   var RM = {
     setup:{gemProceeds:4300, allowance:500, wuSgd:350, sgdPerUsd:1.35, wuUntil:'2027-04'},
     summary:{gemBalance:4059.26, monthsLeft:16.9, owedToHim:440.15, totalWuShortfall:0, latestPremium:59.85, latestTopup:440.15},
@@ -690,7 +692,7 @@
     premiumCash:null,
     withdrawals:0,
     yangonWithdrawals:[],
-    remitLog:[],
+    remitLog:[{ref:'seed-wu-20261203', date:'2026-12-03', month:'2026-12', kind:'credit', amount:259.26, note:'WU SGD 350 sent from own savings', balance:259.26}],
     suggested:null
   };
   var OUT_MY = {'Open':'ဖွင့်ထားဆဲ','Expired worthless':'စာချုပ်သက်တမ်းကုန်','Outcome pending':'အပြီးသတ်ရလဒ် စောင့်နေဆဲ','Assigned — 300 shares @ $72':'ပစ်စျေးအဝယ်မိ · ရှယ်ယာ ၃၀၀ @ $72'};
@@ -839,13 +841,15 @@
     }).join('');
   }
   function renderAcctLog(){
-    var S=RM.summary||{};
-    setText('rm-acct-credit', fmt$(S.owedToHim!=null?S.owedToHim:0));
     var tb=document.getElementById('rm-acct-tbody');
     var empty=document.getElementById('rm-acct-empty');
     var table=document.getElementById('rm-acct-table');
-    if(!tb) return;
     var rows=(RM.remitLog||[]).slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+    /* Headline tallies with the log entries beneath it: last row's balance,
+       $0.00 when the log is empty — never the ledger plan figure. */
+    var lastRow=rows[rows.length-1]||null;
+    setText('rm-acct-credit', fmt$(lastRow&&lastRow.balance!=null?lastRow.balance:0));
+    if(!tb) return;
     if(!rows.length){
       if(empty) empty.hidden=false;
       if(table) table.hidden=true;
@@ -1806,17 +1810,17 @@
     rm_c3_h:'သံရုံးသို့ပြရန်ပို့ငွေ',
     rm_c4_h:'ဒီလ ရန်ကုန်မှ ထုတ်ယူရမည့်ငွေ',
     rm_toconfirm:'အတည်ပြုရန် စောင့်နေပါသည်',
-    rm_ear_h:'ရှမ်းချိုရားအတွက် ချန်ထားသောငွေ',
-    rm_ear_amt:'ရန်ကုန်မှ ထုတ်ယူပြီး ချန်ထားသောငွေ',
-    rm_ear_inv:'စင်ကာပူတွင် ရင်းနှီးမြှုပ်နှံပြီးငွေ',
-    rm_ear_rem:'မရင်းနှီးရသေးသော ကျန်ငွေ',
+    rm_ear_h:'အရံငွေ ဖယ်ထားမှု (ရန်ကုန်တွင် ကျောက်ရောင်းရငွေမှထုတ်ယူသုံးစွဲမှုများကို စတော့ရင်းနှီးမြှပ်နှံပေးရန်ဖယ်ထားသောအရံငွေပမာဏ)',
+    rm_ear_amt:'ရင်းနှီးမြှပ်နှံပေးရန် အရံဖယ်ထားသောငွေ',
+    rm_ear_inv:'အရံငွေမှ နှုတ်ယူပြီး ရင်းနှီးပြီးသော ပမာဏ',
+    rm_ear_rem:'လက်ကျန်ရှိသော အရံငွေ',
     rm_ear_note:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းမရှိသေးပါ — ချန်ထားသောငွေ မရှိပါ။',
     rm_log_yw:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်း',
-    rm_log_sug:'အကြံပြုထုတ်ယူငွေ မှတ်တမ်း',
+    rm_log_sug:'အဆိုပါလစဉ်အတွက်ထုတ်ယူသုံးစွဲနိုင်သော ပမာဏ',
     rm_log_acct:'ငွေလွှဲ စာရင်းမှတ်တမ်း',
     rm_none_yw_h:'ရန်ကုန် ငွေထုတ်ယူမှု မရှိသေးပါ',
     rm_none_yw:'ရန်ကုန် ကျောက်မျက်ရတနာငွေမှ ထုတ်ယူသောအခါ ရက်စွဲနှင့်တကွ ဤနေရာတွင် မှတ်တမ်းတင်ပါမည်။',
-    rm_sug_note:'အကိုးအကားသာ — အကြံပြုချက်များ ဖြစ်ပြီး၊ ထုတ်ယူမှုများ မဟုတ်ပါ။',
+    rm_sug_note:'အကိုးအကားသာ - ထုတ်ယူသုံးစွဲနိုင်သော ပမာဏအား ရှေ့လအနည်းငယ်စာ ဇယားချ၍ ခန့်မှန်းထားခြင်းသာဖြစ်သည်။ အမှန်တကယ်ထုတ်ယူသုံးစွဲငွေ နည်းခြင်း/များခြင်း ရှိပါက ခန့်မှန်းခြေပြောင်းလဲမည်။',
     rm_acct_credit:'ရှမ်းချိုရား ဖြည့်စွက်ထားသော စုစုပေါင်း',
     rm_acct_empty_h:'ငွေလွှဲ မှတ်တမ်း မရှိသေးပါ',
     rm_acct_empty:'မှတ်တမ်းတင်ထားသော ငွေလွှဲ မရှိသေးပါ။',
