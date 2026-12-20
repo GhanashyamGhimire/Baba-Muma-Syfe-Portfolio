@@ -20,7 +20,7 @@
    "premium": 1.7,
    "gross": 510.0,
    "fees": 0.16,
-   "outcome": "Assigned — 300 shares @ $72"
+   "outcome": "Assigned \u2014 300 shares @ $72"
   },
   {
    "date": "2026-10-22",
@@ -87,6 +87,17 @@
    "gross": 60.0,
    "fees": 0.15,
    "outcome": "Expired worthless"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "Call",
+   "strike": 69.0,
+   "expiry": "2026-12-18",
+   "lots": 3,
+   "premium": 0.67,
+   "gross": 201.0,
+   "fees": 0.15,
+   "outcome": ""
   }
  ],
  "shares": [
@@ -112,21 +123,21 @@
    "date": "2026-10-07",
    "type": "Deposit",
    "amount": 23186.93,
-   "note": "Initial funding — single deposit"
+   "note": "Initial funding \u2014 single deposit"
   }
  ],
  "totals": {
-  "gross": 1418.0,
-  "fees": 1.21,
-  "net": 1416.79,
-  "tradeCount": 8,
+  "gross": 1619.0,
+  "fees": 1.36,
+  "net": 1617.64,
+  "tradeCount": 9,
   "shares": 334,
   "sharesCost": 23929.0,
   "deposits": 23186.93,
   "withdrawals": 0,
-  "cashDerived": 674.72,
+  "cashDerived": 875.57,
   "realised": 0.0,
-  "premiumCash": 674.72
+  "premiumCash": 875.57
  },
- "updatedAt": "2026-12-05T06:56:00.269Z"
+ "updatedAt": "2026-12-09T08:10:00.000Z"
 }

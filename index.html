@@ -203,6 +203,59 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto} .door{transition:none} .door:hover{transform:none}
   }
+
+  /* ---------- visual overhaul: Harvest Gold, deeper + warmer ---------- */
+  .goldrule{max-width:1060px;margin:0 auto;padding:0 20px}
+  .goldrule i{display:block;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--accent) 18%,#d9a441 50%,var(--accent) 82%,transparent)}
+  .brand h1{font-size:32px}
+  .panel{border-top:3px solid #d9ba6d}
+  .gcard{border-top:3px solid #d9ba6d}
+  .stat{border-top:3px solid #e2d0a4}
+  .door{position:relative;overflow:hidden}
+  .door::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),#d9a441);opacity:0;transition:opacity .15s ease}
+  .door:hover::after{opacity:1}
+  .door:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(90,64,20,.08),0 14px 32px rgba(90,64,20,.14)}
+  .ic.green{background:linear-gradient(145deg,#f6e7bd,#ecd28f);color:var(--accent)}
+  .ic.amber{background:linear-gradient(145deg,#f6e3bd,#eed3a0);color:var(--amber)}
+  .ic.blue{background:linear-gradient(145deg,#dfe9f0,#c4d6e4);color:var(--blue)}
+  .ic.plain{background:linear-gradient(145deg,#f3e8cf,#e7d6ae);color:var(--ink)}
+  .vault{background:linear-gradient(150deg,#fdf6dd,#f6e3b4 55%,#eecf8d);border-color:#c9a24d;box-shadow:0 2px 4px rgba(90,64,20,.08),0 16px 36px rgba(90,64,20,.14)}
+  .backbtn{transition:transform .15s ease,box-shadow .15s ease}
+  .backbtn:hover{transform:translateY(-1px)}
+  .wip-banner{box-shadow:var(--shadow)}
+
+  /* ---------- remittance: four cards ---------- */
+  .rm-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .rm-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .rm-card::before{content:"";display:block;height:4px;border-radius:99px;margin-bottom:14px}
+  .rm-c1::before{background:linear-gradient(90deg,var(--accent),#d9a441)}
+  .rm-c2::before{background:linear-gradient(90deg,var(--blue),#6b9bbd)}
+  .rm-c3::before{background:linear-gradient(90deg,var(--amber),#c98f2e)}
+  .rm-c4::before{background:linear-gradient(90deg,var(--up),#8ba63f)}
+  .rm-lab{font-size:13px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
+  html[lang="my"] .rm-lab{text-transform:none;letter-spacing:0;font-size:14px}
+  .rm-val{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+  .rm-sub{font-size:14.5px;color:var(--ink-2);margin-top:4px}
+  .tag-wip{background:var(--amber-soft);color:var(--amber);margin-top:10px}
+  .rm-ear{border-top:3px solid var(--blue)}
+  details.logdetails summary{cursor:pointer;font-size:17px;font-weight:800}
+  details.logdetails summary .tag{vertical-align:1px}
+  details.logdetails .empty{margin-top:14px}
+  details.logdetails table.log{margin-top:14px}
+  .rm-form{display:grid;gap:12px;margin-top:16px}
+  .rm-form h3{margin:0}
+  .rm-form label{display:grid;gap:5px;font-size:14px;font-weight:700;color:var(--ink-2)}
+  .rm-form input,.rm-form select{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;width:100%}
+  .rm-form input:focus,.rm-form select:focus{outline:3px solid var(--accent);outline-offset:1px}
+  .btn-gold{border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:16px;min-height:52px;color:#fffaf0;background:linear-gradient(160deg,#c08a1b,#a86f10);box-shadow:var(--shadow)}
+  .btn-gold:hover{filter:brightness(1.06)}
+  .form-status{font-size:14.5px;font-weight:700;margin:4px 0 0;min-height:22px}
+  .rm-form-sep{border-top:1px solid var(--line);margin:20px 0 4px;padding-top:16px}
+  @media (max-width:720px){
+    .rm-cards{grid-template-columns:1fr}
+    .rm-val{font-size:29px}
+  }
+
 </style>
 </head>
 <body>
@@ -221,6 +274,8 @@
     <button id="lang-en" aria-pressed="false">English</button>
   </div>
 </header>
+
+<div class="goldrule"><i></i></div>
 
 <div class="wrap">
 
@@ -259,12 +314,12 @@
       </svg>
       <div>
         <div class="v-lab" data-i18n="v_lab">Cash balance</div>
-        <div class="v-amt mono" id="v-amt">$674.72</div>
+        <div class="v-amt mono" id="v-amt">$875.57</div>
         <div class="v-sub" data-i18n="v_sub">Money ready for the monthly $500 remittance</div>
       </div>
       <div class="v-right">
         <div id="ch-gauge"></div>
-        <div class="pbar-lab"><span class="mono" id="v-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $174.72 spare stays invested</span></div>
+        <div class="pbar-lab"><span class="mono" id="v-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $375.57 spare stays invested</span></div>
       </div>
     </section>
 
@@ -287,8 +342,8 @@
         <span class="ic amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg></span>
         <span class="d-body">
           <span class="d-title" data-i18n="nav_options">Call / put contracts</span><span class="pill today" id="opt-pill" data-i18n="pill_today">Expires today</span>
-          <span class="d-line" style="display:block"><strong data-i18n="opt_next">Next expiry</strong> · <span data-i18n="opt_next_v">Fri 4 Dec · $68 call · 3 lots</span></span>
-          <span class="d-line" style="display:block"><span data-i18n="opt_sum">8 trades · $1,416.79 premiums kept</span></span>
+          <span class="d-line" style="display:block"><strong data-i18n="opt_next">Next expiry</strong> · <span data-i18n="opt_next_v">Fri 18 Dec · $69 call · 3 lots</span></span>
+          <span class="d-line" style="display:block"><span data-i18n="opt_sum">9 trades · $1,617.64 premiums kept</span></span>
         </span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
@@ -298,7 +353,7 @@
         <span class="d-body">
           <span class="d-title" data-i18n="nav_withdrawals">Withdrawals</span><span class="pill ready" data-i18n="pill_ready">$500 ready</span>
           <span class="d-line" style="display:block"><span data-i18n="wd_line">Monthly $500 remittance · none sent yet</span></span>
-          <span class="d-line" style="display:block"><span data-i18n="wd_line2">Premium cash $674.72 covers this month, with $174.72 to spare</span></span>
+          <span class="d-line" style="display:block"><span data-i18n="wd_line2">Premium cash $875.57 covers this month, with $375.57 to spare</span></span>
         </span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </button>
@@ -307,7 +362,7 @@
         <span class="ic plain"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.5 8-5.5s6.5 1.9 8 5.5"/></svg></span>
         <span class="d-body">
           <span class="d-title" data-i18n="nav_account">Account</span>
-          <span class="d-line" style="display:block"><strong>334 UBER</strong> · <span data-i18n="acct_line">avg cost $71.64 · adjusted $67.40 after premiums</span></span>
+          <span class="d-line" style="display:block"><strong>334 UBER</strong> · <span data-i18n="acct_line">avg cost $71.64 · adjusted $66.80 after premiums</span></span>
           <span class="d-line" style="display:block"><span data-i18n="acct_line2">Funded $23,186.93 on 7 Oct 2026</span></span>
         </span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -317,7 +372,7 @@
         <span class="ic green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
         <span class="d-body">
           <span class="d-title" data-i18n="nav_remittance">Remittance</span>
-          <span class="d-line" style="display:block"><span data-i18n="rm_line1">Gem cash $3,759.26 · 15.6 months left</span></span>
+          <span class="d-line" style="display:block"><span data-i18n="rm_line1">Gem cash $4,059.26 · 16.9 months left</span></span>
           <span class="d-line" style="display:block"><span data-i18n="rm_line2">Dec: WU $259.26 · Yangon $240.74 · invested $240.74</span></span>
         </span>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -336,7 +391,7 @@
     <div class="statgrid">
       <div class="stat"><div class="lab" data-i18n="q_today">Today</div><div class="val mono" id="q-price">$64.21</div><div class="sub2 down mono" id="q-change">−$1.92 · −2.90%</div></div>
       <div class="stat"><div class="lab" data-i18n="q_prev">Prev close</div><div class="val mono" id="q-prev">$66.13</div><div class="sub2">&nbsp;</div></div>
-      <div class="stat"><div class="lab" data-i18n="q_cost">Your avg cost</div><div class="val mono" id="q-avg">$71.64</div><div class="sub2" data-i18n="q_adj">Adjusted $67.40</div></div>
+      <div class="stat"><div class="lab" data-i18n="q_cost">Your avg cost</div><div class="val mono" id="q-avg">$71.64</div><div class="sub2" data-i18n="q_adj">Adjusted $66.80</div></div>
     </div>
     <div class="panel">
       <h3 data-i18n="q_chart_title">Candlestick chart</h3>
@@ -399,11 +454,11 @@
     <p class="vsub" data-i18n="wd_sub">The $500 monthly remittance to Baba &amp; Muma, paid from option premiums.</p>
     <div class="panel">
       <h3 data-i18n="wd_ready_h">Ready for this month</h3>
-      <div class="kv"><span class="k" data-i18n="wd_premcash">Premium cash</span><span class="v mono" id="w-premcash">$674.72</span></div>
+      <div class="kv"><span class="k" data-i18n="wd_premcash">Premium cash</span><span class="v mono" id="w-premcash">$875.57</span></div>
       <div class="kv"><span class="k" data-i18n="wd_monthly">Monthly remittance</span><span class="v mono">$500.00</span></div>
-      <div class="kv"><span class="k" data-i18n="wd_spare">Spare after this month</span><span class="v mono" id="w-spare">$174.72</span></div>
+      <div class="kv"><span class="k" data-i18n="wd_spare">Spare after this month</span><span class="v mono" id="w-spare">$375.57</span></div>
       <div class="pbar" id="w-bar" style="background:var(--surface-2);margin-top:16px" role="img" aria-label="500 of 500 dollars ready"><i id="w-fill" style="background:var(--accent)"></i></div>
-      <div class="pbar-lab" style="color:var(--ink-2)"><span class="mono" id="w-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $174.72 spare stays invested</span></div>
+      <div class="pbar-lab" style="color:var(--ink-2)"><span class="mono" id="w-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $375.57 spare stays invested</span></div>
     </div>
     <div class="panel">
       <h3 data-i18n="wd_history">History</h3>
@@ -430,7 +485,7 @@
       <div class="kv"><span class="k" data-i18n="buy1">300 shares · 16 Oct 2026 · put assigned @ $72</span><span class="v mono">$21,600.00</span></div>
       <div class="kv"><span class="k" data-i18n="buy2">34 shares · 21 Oct 2026 · bought @ $68.50</span><span class="v mono">$2,329.00</span></div>
       <div class="kv"><span class="k" data-i18n="funded">Initial funding · 7 Oct 2026</span><span class="v mono" id="a-funded">$23,186.93</span></div>
-      <div class="kv"><span class="k" data-i18n="st_cash">Cash</span><span class="v mono" id="a-cash">$674.72</span></div>
+      <div class="kv"><span class="k" data-i18n="st_cash">Cash</span><span class="v mono" id="a-cash">$875.57</span></div>
     </div>
   </section>
 
@@ -438,35 +493,98 @@
   <section class="view" id="view-remittance" hidden>
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_remittance">Remittance</h2>
-    <div class="wip-banner" data-i18n="rm_wip"><b>Work in progress.</b> The figures on this page are not final — the exact calculations, conversion rates and other details will be refined after I return from Dhamma Malaya. It does not yet include the $674.72 of premium cash already accumulated, which can be used for the remittance. The layout is also not yet simplified, so it may be confusing for now.</div>
-    <p class="vsub" data-i18n="rm_sub">Gem cash in Yangon, the $500 monthly allowance and Shyam's top-ups — newest first.</p>
-    <div class="panel">
-      <h3 data-i18n="rm_this_h">This month</h3>
-      <div class="kv"><span class="k" data-i18n="rm_prem">Premium income this month</span><span class="v mono" id="rm-prem">$59.85</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_wu">Sent by Western Union</span><span class="v mono" id="rm-wu">SGD 350 · $259.26</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_yangon">Spent from Yangon cash</span><span class="v mono" id="rm-yangon">$240.74</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_invested">Invested in Singapore</span><span class="v mono" id="rm-invested">$240.74</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_topup">Topped up by Shyam</span><span class="v mono" id="rm-topup">$440.15</span></div>
+    <div class="wip-banner" data-i18n="rm_wip"><b>Work in progress.</b> The figures on this page are not final — the exact calculations, conversion rates and other details will be refined after I return from Dhamma Malaya. The premium cash is now shown below, but the amount topped up by Shyam is not yet netted against it.</div>
+    <div class="rm-cards">
+      <div class="rm-card rm-c1">
+        <div class="rm-lab" data-i18n="rm_c1_h">Cash from option premiums</div>
+        <div class="rm-val mono" id="rm-c1-val">$875.57</div>
+        <div class="rm-sub" id="rm-c1-sub">9 trades · net $1,617.64 kept · withdrawals $0.00</div>
+      </div>
+      <div class="rm-card rm-c2">
+        <div class="rm-lab" data-i18n="rm_c2_h">Gem cash left in Yangon</div>
+        <div class="rm-val mono" id="rm-c2-val">$4,059.26</div>
+        <div class="rm-sub" id="rm-c2-sub">Last withdrawal: none logged yet</div>
+        <div class="rm-sub" id="rm-c2-months">16.9 months left</div>
+        <span class="tag tag-wip" id="rm-c2-tag" data-i18n="rm_toconfirm">To confirm</span>
+      </div>
+      <div class="rm-card rm-c3">
+        <div class="rm-lab" data-i18n="rm_c3_h">Embassy remittance</div>
+        <div class="rm-val mono" id="rm-c3-val">SGD 350</div>
+        <div class="rm-sub" id="rm-c3-sub">$259.26 · Dec 2026</div>
+      </div>
+      <div class="rm-card rm-c4">
+        <div class="rm-lab" data-i18n="rm_c4_h">Withdraw from Yangon this month</div>
+        <div class="rm-val mono" id="rm-c4-val">$240.74</div>
+        <div class="rm-sub" id="rm-c4-sub">Dec 2026 · $500 allowance − $259.26 Western Union</div>
+      </div>
     </div>
-    <div class="panel">
-      <h3 data-i18n="rm_bal_h">Balance</h3>
-      <div class="kv"><span class="k" data-i18n="rm_gem">Gem cash left in Yangon</span><span class="v mono" id="rm-gem">$3,759.26</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_months">Months of gem cash left</span><span class="v mono" id="rm-months">15.6</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_owed">Total topped up by Shyam</span><span class="v mono" id="rm-owed">$440.15</span></div>
-      <div class="kv"><span class="k" data-i18n="rm_shortfall">WU rate shortfall absorbed</span><span class="v mono" id="rm-shortfall">$0.00</span></div>
+    <div class="panel rm-ear">
+      <h3 data-i18n="rm_ear_h">Earmarked for Shyam</h3>
+      <div class="kv"><span class="k" data-i18n="rm_ear_amt">Yangon withdrawals, earmarked</span><span class="v mono" id="rm-ear-amt">$0.00</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_ear_inv">Invested in Syfe</span><span class="v mono" id="rm-ear-inv">$0.00</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_ear_rem">Remainder, not yet invested</span><span class="v mono" id="rm-ear-rem">$0.00</span></div>
+      <div class="chart-cap" data-i18n="rm_ear_note">No Yangon withdrawal logged yet — nothing earmarked.</div>
     </div>
-    <div class="panel">
-      <h3 data-i18n="rm_ledger_h">Monthly record</h3>
-      <table class="log" id="rm-table">
+    <details class="panel logdetails">
+      <summary data-i18n="rm_log_yw">Yangon withdrawals</summary>
+      <div class="empty" id="rm-yw-empty"><strong data-i18n="rm_none_yw_h">No Yangon withdrawal yet</strong><span data-i18n="rm_none_yw">When money is taken from the Yangon gem cash, it will be recorded here with its date.</span></div>
+      <table class="log" id="rm-yw-table" hidden>
         <thead><tr>
-          <th data-i18n="rm_th_month">Month</th><th data-i18n="th_premium">Premium</th>
-          <th data-i18n="rm_th_wu">Western Union</th><th data-i18n="rm_th_invested">Invested</th>
-          <th data-i18n="rm_th_topup">Top-up</th><th data-i18n="rm_th_owed">Total topped up</th>
-          <th data-i18n="rm_th_gem">Yangon left</th>
+          <th data-i18n="rm_th_date">Date</th><th data-i18n="rm_th_amount">Amount</th>
+          <th data-i18n="rm_th_invested">Invested</th><th data-i18n="rm_th_rem">Remainder</th>
+          <th data-i18n="rm_th_note">Note</th>
         </tr></thead>
-        <tbody id="rm-tbody"></tbody>
+        <tbody id="rm-yw-tbody"></tbody>
       </table>
-    </div>
+    </details>
+    <details class="panel logdetails">
+      <summary data-i18n="rm_log_sug">Suggested withdrawals</summary>
+      <p class="chart-cap" data-i18n="rm_sug_note">Reference only — suggestions, not withdrawals.</p>
+      <table class="log" id="rm-sug-table">
+        <thead><tr>
+          <th data-i18n="rm_th_month">Month</th><th data-i18n="rm_th_sug">Suggested</th>
+        </tr></thead>
+        <tbody id="rm-sug-tbody"></tbody>
+      </table>
+    </details>
+    <details class="panel logdetails">
+      <summary data-i18n="rm_log_acct">Remittance accounting</summary>
+      <div class="kv"><span class="k" data-i18n="rm_acct_credit">Total topped up by Shyam</span><span class="v mono" id="rm-acct-credit">$440.15</span></div>
+      <div class="empty" id="rm-acct-empty"><strong data-i18n="rm_acct_empty_h">No remittance logged yet</strong><span data-i18n="rm_acct_empty">When a remittance is logged, it will be recorded here with its date.</span></div>
+      <table class="log" id="rm-acct-table" hidden>
+        <thead><tr>
+          <th data-i18n="rm_th_date">Date</th><th data-i18n="rm_th_kind">Type</th>
+          <th data-i18n="rm_th_amount">Amount</th><th data-i18n="rm_th_balance">Balance</th>
+          <th data-i18n="rm_th_note">Note</th>
+        </tr></thead>
+        <tbody id="rm-acct-tbody"></tbody>
+      </table>
+    </details>
+    <details class="panel logdetails">
+      <summary><span data-i18n="rm_form_h">Log a record</span> <span class="tag tag-wip" data-i18n="rm_test_tag">Needs live test</span></summary>
+      <form class="rm-form" id="form-yw">
+        <h3 data-i18n="rm_f_yw_h">Log a Yangon withdrawal</h3>
+        <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
+        <label><span data-i18n="rm_f_date">Date</span><input name="date" type="date" required></label>
+        <label><span data-i18n="rm_f_note">Note</span><input name="note" type="text" autocomplete="off"></label>
+        <div><button class="btn-gold" type="submit" data-i18n="rm_f_submit">Record</button></div>
+        <p class="form-status" id="form-yw-status" role="status"></p>
+      </form>
+      <div class="rm-form-sep"></div>
+      <form class="rm-form" id="form-rl">
+        <h3 data-i18n="rm_f_rl_h">Log a remittance</h3>
+        <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
+        <label><span data-i18n="rm_f_date">Date</span><input name="date" type="date" required></label>
+        <label><span data-i18n="rm_f_kind">Type</span><select name="kind">
+          <option value="credit" data-i18n="rm_kind_credit">Sent from Shyam's own pocket</option>
+          <option value="debit" data-i18n="rm_kind_debit">Withdrawn from Syfe cash</option>
+          <option value="repayment" data-i18n="rm_kind_repay">Repayment to Shyam</option>
+        </select></label>
+        <label><span data-i18n="rm_f_note">Note</span><input name="note" type="text" autocomplete="off"></label>
+        <div><button class="btn-gold" type="submit" data-i18n="rm_f_submit">Record</button></div>
+        <p class="form-status" id="form-rl-status" role="status"></p>
+      </form>
+    </details>
   </section>
 
 </div>
@@ -527,9 +645,10 @@
   var PRICE = { price:64.21, prevClose:66.13, week52High:92.78, week52Low:63.29, asOf:'2026-12-04',
     candles:BAKED_CANDLES, closes:BAKED_CANDLES.map(function(c){ return c[3]; }), dates:[] };
 
-  /* baked-in trades / holdings / cash, in the data:application/json;base64,ewogInRyYWRlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNjkuMCwKICAgImV4cGlyeSI6ICIyMDI2LTEwLTA5IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuOTEsCiAgICJncm9zcyI6IDI3My4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTEyIiwKICAgInR5cGUiOiAiUHV0IiwKICAgInN0cmlrZSI6IDcyLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0xNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAxLjcsCiAgICJncm9zcyI6IDUxMC4wLAogICAiZmVlcyI6IDAuMTYsCiAgICJvdXRjb21lIjogIkFzc2lnbmVkIOKAlCAzMDAgc2hhcmVzIEAgJDcyIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTIyIiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3MC4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTAtMjMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC4xOCwKICAgImdyb3NzIjogNTQuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yNiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzIuMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTA2IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuODcsCiAgICJncm9zcyI6IDI2MS4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTExLTA5IiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3Mi4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTEtMTMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC40NSwKICAgImdyb3NzIjogMTM1LjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTEtMTYiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDczLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0yMCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjM1LAogICAiZ3Jvc3MiOiAxMDUuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNjguMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTI3IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuMDcsCiAgICJncm9zcyI6IDIwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTItMDEiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDY4LjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMi0wNCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjIsCiAgICJncm9zcyI6IDYwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiIgogIH0KIF0sCiAic2hhcmVzIjogWwogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0xNiIsCiAgICJ0eXBlIjogIlB1dCIsCiAgICJzaGFyZXMiOiAzMDAsCiAgICJwcmljZSI6IDcyLjAsCiAgICJhbW91bnQiOiAyMTYwMC4wLAogICAibm90ZSI6ICJQdXQgYXNzaWduZWQgQCAkNzIiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMjEiLAogICAidHlwZSI6ICJCdXkiLAogICAic2hhcmVzIjogMzQsCiAgICJwcmljZSI6IDY4LjUsCiAgICJhbW91bnQiOiAyMzI5LjAsCiAgICJub3RlIjogIkJvdWdodCBAICQ2OC41MCIKICB9CiBdLAogImNhc2giOiBbCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTA3IiwKICAgInR5cGUiOiAiRGVwb3NpdCIsCiAgICJhbW91bnQiOiAyMzE4Ni45MywKICAgIm5vdGUiOiAiSW5pdGlhbCBmdW5kaW5nIOKAlCBzaW5nbGUgZGVwb3NpdCIKICB9CiBdLAogInRvdGFscyI6IHsKICAiZ3Jvc3MiOiAxNDE4LjAsCiAgImZlZXMiOiAxLjIxLAogICJuZXQiOiAxNDE2Ljc5LAogICJ0cmFkZUNvdW50IjogOCwKICAic2hhcmVzIjogMzM0LAogICJzaGFyZXNDb3N0IjogMjM5MjkuMCwKICAiZGVwb3NpdHMiOiAyMzE4Ni45MywKICAid2l0aGRyYXdhbHMiOiAwLAogICJjYXNoRGVyaXZlZCI6IDY3NC43MiwKICAicmVhbGlzZWQiOiAwLjAsCiAgInByZW1pdW1DYXNoIjogNjc0LjcyCiB9LAogInVwZGF0ZWRBdCI6ICIyMDI2LTEyLTAyVDA3OjI4OjI1LjU4Njg4N1oiCn0K shape */
+  /* baked-in trades / holdings / cash, in the data:application/json;base64,ewogInRyYWRlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNjkuMCwKICAgImV4cGlyeSI6ICIyMDI2LTEwLTA5IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuOTEsCiAgICJncm9zcyI6IDI3My4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTEyIiwKICAgInR5cGUiOiAiUHV0IiwKICAgInN0cmlrZSI6IDcyLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0xNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAxLjcsCiAgICJncm9zcyI6IDUxMC4wLAogICAiZmVlcyI6IDAuMTYsCiAgICJvdXRjb21lIjogIkFzc2lnbmVkIFx1MjAxNCAzMDAgc2hhcmVzIEAgJDcyIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTIyIiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3MC4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTAtMjMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC4xOCwKICAgImdyb3NzIjogNTQuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yNiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzIuMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTA2IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuODcsCiAgICJncm9zcyI6IDI2MS4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTExLTA5IiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3Mi4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTEtMTMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC40NSwKICAgImdyb3NzIjogMTM1LjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTEtMTYiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDczLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0yMCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjM1LAogICAiZ3Jvc3MiOiAxMDUuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNjguMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTI3IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuMDcsCiAgICJncm9zcyI6IDIwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTItMDEiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDY4LjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMi0wNCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjIsCiAgICJncm9zcyI6IDYwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTItMDgiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDY5LjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMi0xOCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjY3LAogICAiZ3Jvc3MiOiAyMDEuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICIiCiAgfQogXSwKICJzaGFyZXMiOiBbCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTE2IiwKICAgInR5cGUiOiAiUHV0IiwKICAgInNoYXJlcyI6IDMwMCwKICAgInByaWNlIjogNzIuMCwKICAgImFtb3VudCI6IDIxNjAwLjAsCiAgICJub3RlIjogIlB1dCBhc3NpZ25lZCBAICQ3MiIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yMSIsCiAgICJ0eXBlIjogIkJ1eSIsCiAgICJzaGFyZXMiOiAzNCwKICAgInByaWNlIjogNjguNSwKICAgImFtb3VudCI6IDIzMjkuMCwKICAgIm5vdGUiOiAiQm91Z2h0IEAgJDY4LjUwIgogIH0KIF0sCiAiY2FzaCI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJEZXBvc2l0IiwKICAgImFtb3VudCI6IDIzMTg2LjkzLAogICAibm90ZSI6ICJJbml0aWFsIGZ1bmRpbmcgXHUyMDE0IHNpbmdsZSBkZXBvc2l0IgogIH0KIF0sCiAidG90YWxzIjogewogICJncm9zcyI6IDE2MTkuMCwKICAiZmVlcyI6IDEuMzYsCiAgIm5ldCI6IDE2MTcuNjQsCiAgInRyYWRlQ291bnQiOiA5LAogICJzaGFyZXMiOiAzMzQsCiAgInNoYXJlc0Nvc3QiOiAyMzkyOS4wLAogICJkZXBvc2l0cyI6IDIzMTg2LjkzLAogICJ3aXRoZHJhd2FscyI6IDAsCiAgImNhc2hEZXJpdmVkIjogODc1LjU3LAogICJyZWFsaXNlZCI6IDAuMCwKICAicHJlbWl1bUNhc2giOiA4NzUuNTcKIH0sCiAidXBkYXRlZEF0IjogIjIwMjYtMTItMDlUMDg6MTA6MDAuMDAwWiIKfQ== shape */
   var TD = {
     trades:[
+      {date:'2026-12-08',type:'Call',strike:69,expiry:'2026-12-18',lots:3,gross:201,fees:0.15,outcome:''},
       {date:'2026-12-01',type:'Call',strike:68,expiry:'2026-12-04',lots:3,gross:60,fees:0.15,outcome:'Expired worthless'},
       {date:'2026-11-27',type:'Call',strike:68,expiry:'2026-11-27',lots:3,gross:20,fees:0.15,outcome:'Expired worthless'},
       {date:'2026-11-16',type:'Call',strike:73,expiry:'2026-11-20',lots:3,gross:105,fees:0.15,outcome:'Expired worthless'},
@@ -544,23 +663,36 @@
       {date:'2026-10-21',type:'Buy',shares:34,price:68.5,amount:2329}
     ],
     fundedDate:'2026-10-07',
-    totals:{gross:1418,fees:1.21,net:1416.79,shares:334,sharesCost:23929,deposits:23186.93,withdrawals:0,cash:674.72,premiumCash:674.72}
+    totals:{gross:1619,fees:1.36,net:1617.64,shares:334,sharesCost:23929,deposits:23186.93,withdrawals:0,cash:875.57,premiumCash:875.57}
   };
   /* baked-in remittance snapshot (Dec 2026, from the Hub Log sheet's Remittance
      tab) — replaced by the remittance feed once REMIT_FEED_URL is set.
      Future months show the sheet's projections; premium null = not yet entered. */
+  /* baked-in remittance snapshot (Dec 2026, from the Hub Log sheet's Remittance
+     tab, read 9 Dec 2026) — replaced by the remittance feed once REMIT_FEED_URL
+     is set. Future months show the sheet's projections; premium null = not
+     yet entered. Gem proceeds are $4,300 in the sheet ("exact figure to
+     confirm — north of $4,000"), so gemConfirmed is false until the user
+     confirms it. yangonWithdrawals / remitLog are empty: no Yangon
+     withdrawal and no RemitLog row exists in the sheet yet. */
   var RM = {
-    setup:{gemProceeds:4000, allowance:500, wuSgd:350, sgdPerUsd:1.35, wuUntil:'2027-04'},
-    summary:{gemBalance:3759.26, monthsLeft:15.6, owedToHim:440.15, totalWuShortfall:0, latestPremium:59.85, latestTopup:440.15},
+    setup:{gemProceeds:4300, allowance:500, wuSgd:350, sgdPerUsd:1.35, wuUntil:'2027-04'},
+    summary:{gemBalance:4059.26, monthsLeft:16.9, owedToHim:440.15, totalWuShortfall:0, latestPremium:59.85, latestTopup:440.15},
     ledger:[
-      {month:'2026-12', premium:59.85, wuSgd:350, wuUsd:259.26, invested:240.74, topup:440.15, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3759.26, monthsLeft:15.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-01', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3518.52, monthsLeft:14.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-02', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3277.78, monthsLeft:13.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-03', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3037.04, monthsLeft:12.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-04', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:2796.30, monthsLeft:11.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-05', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:2296.30, monthsLeft:4.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-06', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:1796.30, monthsLeft:3.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0}
-    ]
+      {month:'2026-12', premium:59.85, wuSgd:350, wuUsd:259.26, invested:240.74, topup:440.15, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:4059.26, monthsLeft:16.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-01', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3818.52, monthsLeft:15.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-02', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3577.78, monthsLeft:14.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-03', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3337.04, monthsLeft:13.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-04', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3096.30, monthsLeft:12.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-05', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:2596.30, monthsLeft:5.2, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-06', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:2096.30, monthsLeft:4.2, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0}
+    ],
+    gemConfirmed:false,
+    premiumCash:null,
+    withdrawals:0,
+    yangonWithdrawals:[],
+    remitLog:[],
+    suggested:null
   };
   var OUT_MY = {'Open':'ဖွင့်ထားဆဲ','Expired worthless':'စာချုပ်သက်တမ်းကုန်','Outcome pending':'အပြီးသတ်ရလဒ် စောင့်နေဆဲ','Assigned — 300 shares @ $72':'ပစ်စျေးအဝယ်မိ · ရှယ်ယာ ၃၀၀ @ $72'};
   function typeMy(t){ return t==='Put' ? 'ပစ်စျေး' : 'ခေါ်စျေး'; }
@@ -635,7 +767,16 @@
     }).join('');
   }
 
-  /* ---------- remittance: gem cash in Yangon + $500 allowance, newest first ---------- */
+  /* ---------- remittance: four cards + earmarked funds + on-demand logs ----------
+     Card 1 — premium cash, from the options log (trades) minus withdrawals.
+     Card 2 — Yangon gem cash, from the sheet's Remittance summary; the log
+       underneath lists ACTUAL Yangon withdrawals only, so the suggested
+       amount on Card 4 is never counted twice.
+     Card 3 — the SGD 350 embassy remittance (WU), USD figure from the sheet.
+     Card 4 — this month's suggested Yangon withdrawal: allowance minus the
+       WU USD figure. Its log is suggestions only, never withdrawals.
+     The earmark strip totals the Yangon withdrawal log: earmarked, invested
+     in Syfe (whole shares only), and the remainder not yet invested. */
   function fmtMonthLabel(ym){
     var p=String(ym).split('-'); if(p.length<2) return String(ym);
     var y=+p[0], m=+p[1]-1;
@@ -649,46 +790,233 @@
     if(m<0||m>11) return String(ym);
     return curLang==='my' ? MONTHS_MY[m] : MONTHS[m];
   }
-  /* latest month with premium entered (ledger is oldest first, so scan back) */
+  function fmtDM(iso){
+    var p=String(iso||'').split('-');
+    if(p.length<3) return String(iso||'');
+    return p[2]+'/'+p[1];
+  }
   function rmLatest(){
     var rows=RM.ledger||[];
     for(var i=rows.length-1;i>=0;i--){ if(rows[i].premium!=null) return rows[i]; }
     return rows[0]||null;
   }
+  /* suggested withdrawal per ledger month: allowance minus that month's WU USD.
+     Derived from the ledger (or sent by the feed); never counted as spent. */
+  function rmSuggested(){
+    if(RM.suggested && RM.suggested.length) return RM.suggested;
+    var allow=(RM.setup&&RM.setup.allowance!=null)?RM.setup.allowance:500;
+    return (RM.ledger||[]).map(function(r){
+      return {month:r.month, suggested:(r.wuUsd!=null)?round2(allow-r.wuUsd):null};
+    });
+  }
+  function renderYwLog(yw){
+    var tb=document.getElementById('rm-yw-tbody');
+    var empty=document.getElementById('rm-yw-empty');
+    var table=document.getElementById('rm-yw-table');
+    if(!tb) return;
+    if(!yw.length){
+      if(empty) empty.hidden=false;
+      if(table) table.hidden=true;
+      tb.innerHTML='';
+      return;
+    }
+    if(empty) empty.hidden=true;
+    if(table) table.hidden=false;
+    tb.innerHTML=yw.slice().sort(function(a,b){ return a.date<b.date?1:-1; }).map(function(r){
+      var inv=(+r.invested||0);
+      return '<tr><td data-k="'+th('rm_th_date')+'">'+fmtDM(r.date)+'</td>'+
+        '<td data-k="'+th('rm_th_amount')+'" class="mono">'+fmt$(r.amount)+'</td>'+
+        '<td data-k="'+th('rm_th_invested')+'" class="mono">'+fmt$(inv)+'</td>'+
+        '<td data-k="'+th('rm_th_rem')+'" class="mono">'+fmt$(round2((+r.amount||0)-inv))+'</td>'+
+        '<td data-k="'+th('rm_th_note')+'">'+escHtml(r.note||'')+'</td></tr>';
+    }).join('');
+  }
+  function renderSugLog(){
+    var tb=document.getElementById('rm-sug-tbody');
+    if(!tb) return;
+    tb.innerHTML=rmSuggested().map(function(r){
+      return '<tr><td data-k="'+th('rm_th_month')+'">'+fmtMonthLabel(r.month)+'</td>'+
+        '<td data-k="'+th('rm_th_sug')+'" class="mono">'+(r.suggested!=null?fmt$(r.suggested):'—')+'</td></tr>';
+    }).join('');
+  }
+  function renderAcctLog(){
+    var S=RM.summary||{};
+    setText('rm-acct-credit', fmt$(S.owedToHim!=null?S.owedToHim:0));
+    var tb=document.getElementById('rm-acct-tbody');
+    var empty=document.getElementById('rm-acct-empty');
+    var table=document.getElementById('rm-acct-table');
+    if(!tb) return;
+    var rows=(RM.remitLog||[]).slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+    if(!rows.length){
+      if(empty) empty.hidden=false;
+      if(table) table.hidden=true;
+      tb.innerHTML='';
+      return;
+    }
+    if(empty) empty.hidden=true;
+    if(table) table.hidden=false;
+    tb.innerHTML=rows.map(function(r){
+      var kind = r.kind==='credit' ? tr('rm_kind_credit','Credit to Shyam')
+        : r.kind==='debit' ? tr('rm_kind_debit','Debit from Syfe')
+        : tr('rm_kind_repay','Repayment to Shyam');
+      return '<tr><td data-k="'+th('rm_th_date')+'">'+fmtDM(r.date)+'</td>'+
+        '<td data-k="'+th('rm_th_kind')+'">'+escHtml(kind)+'</td>'+
+        '<td data-k="'+th('rm_th_amount')+'" class="mono">'+fmt$(r.amount)+'</td>'+
+        '<td data-k="'+th('rm_th_balance')+'" class="mono">'+(r.balance!=null?fmt$(r.balance):'—')+'</td>'+
+        '<td data-k="'+th('rm_th_note')+'">'+escHtml(r.note||'')+'</td></tr>';
+    }).join('');
+  }
   function renderRemittance(){
     var latest=rmLatest(); if(!latest) return;
     var S=RM.summary||{};
+    var allow=(RM.setup&&RM.setup.allowance!=null)?RM.setup.allowance:500;
+    /* Card 1 — premium cash (feed value when the feed sends it, else the Hub's own trades figure) */
+    var pc=(RM.premiumCash!=null)?RM.premiumCash:TD.totals.premiumCash;
+    var wd=(RM.withdrawals!=null)?RM.withdrawals:TD.totals.withdrawals;
+    setText('rm-c1-val', fmt$(pc));
+    setText('rm-c1-sub', L(TD.trades.length+' trades · net '+fmt$(TD.totals.net)+' kept · withdrawals '+fmt$(wd),
+      'အရောင်းအဝယ် '+myDigits(TD.trades.length)+' ခု · အာမခံကြေး (ဝင်ငွေ) '+fmt$(TD.totals.net)+' ရရှိ · ငွေထုတ်ယူမှု '+fmt$(wd)));
+    /* Card 2 — Yangon gem cash; subtext is the LAST ACTUAL withdrawal, never the suggestion */
     var gem=(S.gemBalance!=null?S.gemBalance:latest.gemBalance);
     var months=(S.monthsLeft!=null?S.monthsLeft:latest.monthsLeft);
-    var owed=(S.owedToHim!=null?S.owedToHim:latest.owed);
-    var short=(S.totalWuShortfall!=null?S.totalWuShortfall:latest.cumWuShortfall);
-    setText('rm-gem', fmt$(gem));
-    setText('rm-months', curLang==='my'?myDigits(months):String(months));
-    setText('rm-prem', latest.premium!=null?fmt$(latest.premium):'—');
-    setText('rm-wu', (latest.wuSgd?('SGD '+latest.wuSgd+' · '):'')+fmt$(latest.wuUsd));
-    setText('rm-yangon', fmt$(latest.yangonSpent));
-    setText('rm-invested', fmt$(latest.invested));
-    setText('rm-topup', latest.premium!=null?fmt$(latest.topup):'—');
-    setText('rm-owed', fmt$(owed));
-    setText('rm-shortfall', fmt$(short||0));
+    setText('rm-c2-val', fmt$(gem));
+    var yw=(RM.yangonWithdrawals||[]).slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+    var lastYw=yw[yw.length-1]||null;
+    setText('rm-c2-sub', lastYw
+      ? L('Last withdrawal: '+fmt$(lastYw.amount)+' · '+fmtDM(lastYw.date),
+          'နောက်ဆုံး ထုတ်ယူမှု: '+fmt$(lastYw.amount)+' · '+fmtDM(lastYw.date))
+      : L('Last withdrawal: none logged yet','နောက်ဆုံး ထုတ်ယူမှု: မှတ်တမ်းမရှိသေးပါ'));
+    setText('rm-c2-months', L(months+' months left', myDigits(months)+' လ ကျန်'));
+    var tag=document.getElementById('rm-c2-tag');
+    if(tag) tag.style.display = RM.gemConfirmed ? 'none' : '';
+    /* Card 3 — SGD 350 embassy remittance, USD figure from the sheet */
+    setText('rm-c3-val', 'SGD '+((RM.setup&&RM.setup.wuSgd!=null)?RM.setup.wuSgd:350));
+    setText('rm-c3-sub', L(fmt$(latest.wuUsd)+' · '+fmtMonthLabel(latest.month),
+      fmt$(latest.wuUsd)+' · '+fmtMonthLabel(latest.month)));
+    /* Card 4 — suggested Yangon withdrawal for the latest month */
+    var sug=(latest.wuUsd!=null)?round2(allow-latest.wuUsd):null;
+    setText('rm-c4-val', sug!=null?fmt$(sug):'—');
+    setText('rm-c4-sub', L(fmtMonthLabel(latest.month)+' · $'+allow+' allowance − '+fmt$(latest.wuUsd)+' Western Union',
+      fmtMonthLabel(latest.month)+' · လစဉ် $'+allow+' ထောက်ပံ့ငွေ − '+fmt$(latest.wuUsd)+' Western Union'));
+    /* Earmarked strip — totals from the Yangon withdrawal log */
+    var earAmt=0, earInv=0;
+    yw.forEach(function(r){ earAmt=round2(earAmt+(+r.amount||0)); earInv=round2(earInv+(+r.invested||0)); });
+    setText('rm-ear-amt', fmt$(earAmt));
+    setText('rm-ear-inv', fmt$(earInv));
+    setText('rm-ear-rem', fmt$(round2(earAmt-earInv)));
     /* door lines on Home */
     setKey('rm_line1', L('Gem cash '+fmt$(gem)+' · '+months+' months left',
                          'ကျောက်မျက်ရတနာငွေ '+fmt$(gem)+' · '+myDigits(months)+' လ ကျန်'));
     setKey('rm_line2', L(fmtMonthShort(latest.month)+': WU '+fmt$(latest.wuUsd)+' · Yangon '+fmt$(latest.yangonSpent)+' · invested '+fmt$(latest.invested),
                          'ဒီလ: Western Union '+fmt$(latest.wuUsd)+' · ရန်ကုန် '+fmt$(latest.yangonSpent)+' · ရင်းနှီးမြှုပ်နှံ '+fmt$(latest.invested)));
-    /* ledger, newest first */
-    var tb=document.getElementById('rm-tbody');
-    if(tb){
-      var rows=(RM.ledger||[]).slice().sort(function(a,b){ return a.month<b.month?1:(a.month>b.month?-1:0); });
-      tb.innerHTML=rows.map(function(r){
-        return '<tr><td data-k="'+th('rm_th_month')+'">'+fmtMonthLabel(r.month)+'</td>'+
-          '<td data-k="'+th('th_premium')+'" class="mono">'+(r.premium!=null?fmt$(r.premium):'—')+'</td>'+
-          '<td data-k="'+th('rm_th_wu')+'" class="mono">'+fmt$(r.wuUsd)+'</td>'+
-          '<td data-k="'+th('rm_th_invested')+'" class="mono">'+fmt$(r.invested)+'</td>'+
-          '<td data-k="'+th('rm_th_topup')+'" class="mono">'+(r.premium!=null?fmt$(r.topup):'—')+'</td>'+
-          '<td data-k="'+th('rm_th_owed')+'" class="mono">'+fmt$(r.owed)+'</td>'+
-          '<td data-k="'+th('rm_th_gem')+'" class="mono">'+fmt$(r.gemBalance)+'</td></tr>';
-      }).join('');
+    /* on-demand logs */
+    renderYwLog(yw);
+    renderSugLog();
+    renderAcctLog();
+  }
+
+  /* ---------- remittance writes: POST, then poll until the feed shows it ----------
+     Same pattern as the BGSS portal: a no-cors POST (the reply is opaque and
+     unread), then poll the feed until the new row's ref appears there. Nothing
+     is ever shown as recorded until the feed itself shows it. Until the v2
+     feed is deployed, the poll never confirms and the forms say so honestly. */
+  function rmPost(payload){
+    if(!REMIT_FEED_URL) return Promise.resolve('skipped');
+    var opts={method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload)};
+    return fetch(REMIT_FEED_URL, opts).then(function(){ return 'sent'; })
+      .catch(function(){ return 'failed'; });
+  }
+  function rmPoll(check, attempts){
+    return new Promise(function(resolve){
+      var left=attempts||16;
+      (function attempt(){
+        if(!REMIT_FEED_URL){ resolve(false); return; }
+        fetchJSON(REMIT_FEED_URL).then(function(j){
+          if(j && check(j)){ resolve(true); return; }
+          throw new Error('not yet');
+        }).catch(function(){
+          left--;
+          if(left<=0){ resolve(false); return; }
+          setTimeout(attempt, 3500);
+        });
+      })();
+    });
+  }
+  function rmRef(){ return 'rm-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1296).toString(36); }
+  function todayISO(){
+    var d=new Date();
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+  function rmHasRef(rows, ref){
+    rows=rows||[];
+    for(var i=0;i<rows.length;i++){ if(rows[i].ref===ref) return true; }
+    return false;
+  }
+  function bindRmForms(){
+    var fyw=document.getElementById('form-yw');
+    if(fyw){
+      var dIn=fyw.querySelector('[name="date"]');
+      if(dIn && !dIn.value) dIn.value=todayISO();
+      fyw.addEventListener('submit', function(e){
+        e.preventDefault();
+        var amt=parseFloat(fyw.querySelector('[name="amount"]').value);
+        var date=(fyw.querySelector('[name="date"]').value||'').trim();
+        var note=(fyw.querySelector('[name="note"]').value||'').trim();
+        var st=document.getElementById('form-yw-status');
+        if(!(amt>0) || !/^\d{4}-\d{2}-\d{2}$/.test(date)){
+          if(st) st.textContent=tr('rm_f_bad','Enter an amount and a date.');
+          return;
+        }
+        var ref=rmRef();
+        if(st) st.textContent=tr('rm_f_saving','Saving…');
+        rmPost({type:'yangonWithdrawal', ref:ref, date:date, amount:amt, note:note}).then(function(){
+          return rmPoll(function(j){ return rmHasRef(j.yangonWithdrawals, ref); }, 16);
+        }).then(function(ok){
+          if(ok){
+            if(st) st.textContent=tr('rm_f_ok','Recorded ✓');
+            loadRemittance();
+            fyw.reset();
+            var d2=fyw.querySelector('[name="date"]');
+            if(d2) d2.value=todayISO();
+          } else if(st){
+            st.textContent=tr('rm_f_fail','Could not confirm in the sheet — check the sheet before trying again.');
+          }
+        });
+      });
+    }
+    var frl=document.getElementById('form-rl');
+    if(frl){
+      var dIn2=frl.querySelector('[name="date"]');
+      if(dIn2 && !dIn2.value) dIn2.value=todayISO();
+      frl.addEventListener('submit', function(e){
+        e.preventDefault();
+        var amt=parseFloat(frl.querySelector('[name="amount"]').value);
+        var date=(frl.querySelector('[name="date"]').value||'').trim();
+        var kind=(frl.querySelector('[name="kind"]').value||'').trim();
+        var note=(frl.querySelector('[name="note"]').value||'').trim();
+        var st=document.getElementById('form-rl-status');
+        if(!(amt>0) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || ['credit','debit','repayment'].indexOf(kind)<0){
+          if(st) st.textContent=tr('rm_f_bad','Enter an amount, a date and a type.');
+          return;
+        }
+        var ref=rmRef();
+        if(st) st.textContent=tr('rm_f_saving','Saving…');
+        rmPost({type:'remittanceLog', ref:ref, date:date, kind:kind, amount:amt, note:note}).then(function(){
+          return rmPoll(function(j){ return rmHasRef(j.remitLog, ref); }, 16);
+        }).then(function(ok){
+          if(ok){
+            if(st) st.textContent=tr('rm_f_ok','Recorded ✓');
+            loadRemittance();
+            frl.reset();
+            var d2=frl.querySelector('[name="date"]');
+            if(d2) d2.value=todayISO();
+          } else if(st){
+            st.textContent=tr('rm_f_fail','Could not confirm in the sheet — check the sheet before trying again.');
+          }
+        });
+      });
     }
   }
 
@@ -1143,7 +1471,7 @@
     var chg=price-PRICE.prevClose, chgPct=PRICE.prevClose?chg/PRICE.prevClose*100:0;
 
     /* 1. portfolio mix donut (Home) — cash IS the premium cash here, so two
-       slices; a third slice would double-count the same $674.72 */
+       slices; a third slice would double-count the same $875.57 */
     var mixTotal=round2(sharesVal+T.cash);
     setHTML('ch-mix', donutSVG([
       {value:sharesVal,color:COL.gold},
@@ -1381,6 +1709,12 @@
     if(!j || !j.summary || !j.ledger || !j.ledger.length) return;
     if(j.setup) RM.setup=j.setup;
     RM.summary=j.summary;
+    if(typeof j.gemConfirmed==='boolean') RM.gemConfirmed=j.gemConfirmed;
+    if(typeof j.premiumCash==='number') RM.premiumCash=j.premiumCash;
+    if(typeof j.withdrawals==='number') RM.withdrawals=j.withdrawals;
+    if(j.yangonWithdrawals) RM.yangonWithdrawals=j.yangonWithdrawals;
+    if(j.remitLog) RM.remitLog=j.remitLog;
+    if(j.suggested) RM.suggested=j.suggested;
     RM.ledger=j.ledger.map(function(r){
       return {month:r.month, premium:numOrNull(r.premium), wuSgd:numOrNull(r.wuSgd), wuUsd:numOrNull(r.wuUsd),
         invested:numOrNull(r.invested), topup:numOrNull(r.topup), excess:numOrNull(r.excess),
@@ -1408,10 +1742,10 @@
     st_equity:'စုစုပေါင်း တန်ဖိုး',
     st_shares:'ရှယ်ယာ တန်ဖိုး',
     glance_note:'ရှယ်ယာ + ငွေသား · ၄ ဒီဇင်ဘာ ၂၀၂၆ အထိ',
-    q_today:'ယနေ့', q_today2:'ယနေ့', q_prev:'ယခင် ပိတ်ဈေး', q_cost:'သင်၏ပျမ်းမျှဝယ်စျေး', q_adj:'ညှိထားသော $67.40',
+    q_today:'ယနေ့', q_today2:'ယနေ့', q_prev:'ယခင် ပိတ်ဈေး', q_cost:'သင်၏ပျမ်းမျှဝယ်စျေး', q_adj:'ညှိထားသော $66.80',
     v_lab:'ငွေသား လက်ကျန်',
     v_sub:'လစဉ် $500 ငွေလွှဲအတွက် အဆင်သင့်ရှိသော ငွေ',
-    vault_ready:'အဆင်သင့် ✓ · ပိုငွေ $174.72 ကို ရင်းနှီးမြှုပ်နှံထားဆဲ',
+    vault_ready:'အဆင်သင့် ✓ · ပိုငွေ $375.57 ကို ရင်းနှီးမြှုပ်နှံထားဆဲ',
     doors_h:'အသေးစိတ်ဝင်ကြည့်ရန်',
     nav_quotron:'နေ့စဉ်စျေးဇယား',
     nav_options:'ခေါ်စျေး/ပစ်စျေးစာချုပ်များ',
@@ -1419,11 +1753,11 @@
     nav_account:'အကောင့်',
     pill_today:'ယနေ့ သက်တမ်းကုန်',
     pill_ready:'$500 အဆင်သင့်',
-    opt_next:'နောက်ဆုံးအာမခံစာချုပ်ကုန်ဆုံးရက်', opt_next_v:'သောကြာ (၄ ဒီဇင်ဘာ) · ၆၈$ ခေါ်စျေး · ၃ ခု',
-    opt_sum:'အရောင်းအဝယ် ၈ ခု · အာမခံကြေး (ဝင်ငွေ) $1,416.79 ရရှိ',
+    opt_next:'နောက်ဆုံးအာမခံစာချုပ်ကုန်ဆုံးရက်', opt_next_v:'သောကြာ (၁၈ ဒီဇင်ဘာ) · ၆၉$ ခေါ်စျေး · ၃ ခု',
+    opt_sum:'အရောင်းအဝယ် ၉ ခု · အာမခံကြေး (ဝင်ငွေ) $1,617.64 ရရှိ',
     wd_line:'လစဉ် $500 ငွေလွှဲ · မပေးပို့ရသေး',
-    wd_line2:'အာမခံကြေးငွေသား $674.72 သည် ဒီလကို လုံလောက်ပြီး $174.72 ပိုပါသည်',
-    acct_line:'သင်၏ပျမ်းမျှဝယ်စျေး $71.64 · အာမခံကြေးပြီးနောက် ညှိထားသော $67.40',
+    wd_line2:'အာမခံကြေးငွေသား $875.57 သည် ဒီလကို လုံလောက်ပြီး $375.57 ပိုပါသည်',
+    acct_line:'သင်၏ပျမ်းမျှဝယ်စျေး $71.64 · အာမခံကြေးပြီးနောက် ညှိထားသော $66.80',
     acct_line2:'၇ အောက်တိုဘာ ၂၀၂၆ တွင် $23,186.93 ဖြည့်သွင်းခဲ့',
     foot:"<span class='disc'>ဒီစာမျက်နှာက အစစ်အမှန် အကောင့် မဟုတ်ပါဘူး။ ဘာဘား မူမားတို့အတွက် ရှမ်းချိုရား ဖန်တီးပေးထားတဲ့ စာမျက်နှာပါ။ အစစ်အမှန် အကောင့်ကတော့ Syfe app မှာရှိပါတယ်။ စတော့ရောင်းတာဝယ်တာ ခေါ်စျေး/ပြစ်စျေးစာချုပ်ရောင်းတာတွေကိုတော့ Syfe app သုံးပြီးပဲ လုပ်နိုင်မှာပါ။ ဒီမှာတော့ အချိန်မရွေး စျေးအတက်အကျ ပိုက်ဆံအဝင်အထွက် စသည်တို့ကို အလွယ်တကူ ကြည့်နိုင်ရုံသက်သက်တာ အသုံးပြုနိုင်ပါတယ်။ စတော့နဲ့ကြီးပွါးချမ်းသာပြီး ဓမ္မဓါနများစွာလုပ်ဆောင်နိုင်ပါစေ 🙏🙏🙏</span>ဈေးနှုန်းများ — Yahoo Finance · ကိန်းဂဏန်းအားလုံး အမေရိကန်ဒေါ်လာ",
     foot_note:'ဤစာမျက်နှာရှိ မြန်မာအမည်အသစ်များသည် မူကြမ်းဖြစ်ပြီး သင့်စကားလုံးဖြင့် အစားထိုးရန် စောင့်နေပါသည်။',
@@ -1431,7 +1765,7 @@
     q_chart_title:'ဖယောင်းတိုင်ဇယား', q_full:'စျေးဇယားအပြည့်စုံကြည့်ရန်',
     lg_close:'နေ့စဉ် ဈေးနှုန်း မီးခွက်ပုံ',
     lg_cost:'သင်၏ပျမ်းမျှဝယ်စျေး $71.64',
-    lg_adjcost:'ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $67.40',
+    lg_adjcost:'ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $66.80',
     q_52:'52 ပတ် အကွာအဝေး', q_low52:'52 ပတ် အနိမ့်ဆုံး', q_high52:'52 ပတ် အမြင့်ဆုံး', q_now:'လက်ရှိဈေး',
     opt_sub:'ရောင်းချခဲ့သော စာချုပ်အားလုံး၊ အသစ်မှ အဟောင်းသို့။ အာမခံကြေး (ဝင်ငွေ)များသည် $500 ငွေလွှဲ၏ အရင်းအမြစ်ဖြစ်သည်။',
     opt_trades:'အရောင်းအဝယ်', opt_split:'၆ ခု စာချုပ်သက်တမ်းကုန် · ၁ ခု လွှဲအပ်ခံရ',
@@ -1463,26 +1797,52 @@
     ch_out_exp:'စာချုပ်သက်တမ်းကုန်', ch_out_asg:'လွှဲအပ်ခံရ', ch_out_open:'ဖွင့်ထားဆဲ', ch_out_pend:'အပြီးသတ်ရလဒ် စောင့်နေဆဲ',
     /* --- Remittance (DRAFT Burmese — user to correct; see foot_note) --- */
     nav_remittance:'ငွေလွှဲ',
-    rm_sub:'ရန်ကုန်ငွေသား၊ လစဉ် $500 ထောက်ပံ့ငွေနှင့် ရှမ်းချိုရား ဖြည့်စွက်ငွေ — အသစ်မှ အဟောင်းသို့။',
-    rm_wip:'<b>ပြုလုပ်ဆဲဖြစ်ပါသည်။</b> ဤစာမျက်နှာရှိ ဂဏန်းများသည် အပြီးသတ် မဟုတ်သေးပါ — တွက်ချက်မှုများ၊ ငွေလဲနှုန်းများနှင့် အခြားအသေးစိတ်များကို ဓမ္မမလယာမှ ပြန်လာပြီးနောက် ပြင်ဆင်ပါမည်။ စုဆောင်းပြီးသား အာမခံကြေး $674.72 ကို ဤနေရာတွင် ထည့်သွင်းမထားသေးပါ — ထိုငွေကို ငွေလွှဲအတွက် သုံးနိုင်ပါသည်။ ပြသပုံမှာ ရိုးရှင်းမှု မရှိသေးသဖြင့် နားလည်ရန် ခက်ခဲနိုင်ပါသည်။',
-    rm_this_h:'ဒီလ',
-    rm_bal_h:'လက်ကျန်',
-    rm_prem:'ဒီလ အာမခံကြေး (ဝင်ငွေ)',
-    rm_wu:'Western Union ဖြင့် ပေးပို့ငွေ',
-    rm_yangon:'ရန်ကုန်မှ သုံးစွဲငွေ',
-    rm_invested:'စင်ကာပူတွင် ရင်းနှီးမြှုပ်နှံငွေ',
-    rm_topup:'ရှမ်းချိုရား ဖြည့်စွက်ငွေ',
-    rm_owed:'ရှမ်းချိုရား ဖြည့်စွက်ထားသော စုစုပေါင်း',
-    rm_gem:'ရန်ကုန်တွင် ကျန်ရှိသော ကျောက်မျက်ရတနာငွေ',
-    rm_months:'ကျန်ရှိသော လ အရေအတွက်',
-    rm_shortfall:'Western Union ဈေးနှုန်းကွာဟမှု ဖြည့်စွက်ငွေ',
-    rm_ledger_h:'လစဉ် မှတ်တမ်း',
+    rm_wip:'<b>ပြုလုပ်ဆဲဖြစ်ပါသည်။</b> ဤစာမျက်နှာရှိ ဂဏန်းများသည် အပြီးသတ် မဟုတ်သေးပါ — တွက်ချက်မှုများ၊ ငွေလဲနှုန်းများနှင့် အခြားအသေးစိတ်များကို ဓမ္မမလယာမှ ပြန်လာပြီးနောက် ပြင်ဆင်ပါမည်။ အာမခံကြေး ငွေသားကို အောက်တွင် ပြသထားပြီးဖြစ်သော်လည်း၊ ရှမ်းချိုရား ဖြည့်စွက်ထားသော ငွေကို ထိုငွေနှင့် နှုတ်ယူတွက်ချက်ခြင်း မပြုရသေးပါ။',
+    rm_c1_h:'အာမခံကြေးမှ ရရှိသော ငွေသား',
+    rm_c2_h:'ရန်ကုန်တွင် ကျန်ရှိသော ကျောက်မျက်ရတနာငွေ',
+    rm_c3_h:'သံရုံးသို့ပြရန်ပို့ငွေ',
+    rm_c4_h:'ဒီလ ရန်ကုန်မှ ထုတ်ယူရမည့်ငွေ',
+    rm_toconfirm:'အတည်ပြုရန် စောင့်နေပါသည်',
+    rm_ear_h:'ရှမ်းချိုရားအတွက် ချန်ထားသောငွေ',
+    rm_ear_amt:'ရန်ကုန်မှ ထုတ်ယူပြီး ချန်ထားသောငွေ',
+    rm_ear_inv:'စင်ကာပူတွင် ရင်းနှီးမြှုပ်နှံပြီးငွေ',
+    rm_ear_rem:'မရင်းနှီးရသေးသော ကျန်ငွေ',
+    rm_ear_note:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းမရှိသေးပါ — ချန်ထားသောငွေ မရှိပါ။',
+    rm_log_yw:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်း',
+    rm_log_sug:'အကြံပြုထုတ်ယူငွေ မှတ်တမ်း',
+    rm_log_acct:'ငွေလွှဲ စာရင်းမှတ်တမ်း',
+    rm_none_yw_h:'ရန်ကုန် ငွေထုတ်ယူမှု မရှိသေးပါ',
+    rm_none_yw:'ရန်ကုန် ကျောက်မျက်ရတနာငွေမှ ထုတ်ယူသောအခါ ရက်စွဲနှင့်တကွ ဤနေရာတွင် မှတ်တမ်းတင်ပါမည်။',
+    rm_sug_note:'အကိုးအကားသာ — အကြံပြုချက်များ ဖြစ်ပြီး၊ ထုတ်ယူမှုများ မဟုတ်ပါ။',
+    rm_acct_credit:'ရှမ်းချိုရား ဖြည့်စွက်ထားသော စုစုပေါင်း',
+    rm_acct_empty_h:'ငွေလွှဲ မှတ်တမ်း မရှိသေးပါ',
+    rm_acct_empty:'မှတ်တမ်းတင်ထားသော ငွေလွှဲ မရှိသေးပါ။',
+    rm_form_h:'မှတ်တမ်းတင်ရန်',
+    rm_test_tag:'စမ်းသပ်ရန် လိုအပ်ပါသည်',
+    rm_f_yw_h:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းတင်ရန်',
+    rm_f_rl_h:'ငွေလွှဲ မှတ်တမ်းတင်ရန်',
+    rm_f_amt:'ပမာဏ (USD)',
+    rm_f_date:'ရက်စွဲ',
+    rm_f_note:'မှတ်ချက်',
+    rm_f_kind:'အမျိုးအစား',
+    rm_f_submit:'မှတ်တမ်းတင်မည်',
+    rm_kind_credit:'ရှမ်းချိုရား ကိုယ်ပိုင်ငွေဖြင့် ပေးပို့ခြင်း',
+    rm_kind_debit:'Syfe ငွေသားမှ ထုတ်ယူခြင်း',
+    rm_kind_repay:'ရှမ်းချိုရားအား ပြန်လည်ပေးဆပ်ခြင်း',
+    rm_th_date:'ရက်စွဲ',
+    rm_th_amount:'ပမာဏ',
+    rm_th_note:'မှတ်ချက်',
+    rm_th_kind:'အမျိုးအစား',
+    rm_th_balance:'လက်ကျန်',
     rm_th_month:'လ',
-    rm_th_wu:'Western Union',
+    rm_th_sug:'အကြံပြုငွေ',
     rm_th_invested:'ရင်းနှီးမြှုပ်နှံငွေ',
-    rm_th_topup:'ဖြည့်စွက်ငွေ',
-    rm_th_owed:'ဖြည့်စွက်ထားသော စုစုပေါင်း',
-    rm_th_gem:'ရန်ကုန် လက်ကျန်'
+    rm_th_rem:'ကျန်ငွေ',
+    rm_f_bad:'ပမာဏနှင့် ရက်စွဲကို ထည့်သွင်းပါ။',
+    rm_f_saving:'သိမ်းဆည်းနေပါသည်…',
+    rm_f_ok:'မှတ်တမ်းတင်ပြီး ✓',
+    rm_f_fail:'စာရင်းဇယားတွင် အတည်ပြုမရသေးပါ — ထပ်ကြိုးစားမည့်အစား စာရင်းဇယားကို စစ်ဆေးပါ။'
+
   }};
   var ORIG = {};
   document.querySelectorAll('[data-i18n]').forEach(function(el){
@@ -1509,6 +1869,7 @@
   }
   bEn.addEventListener('click', function(){ setLang('en'); });
   bMy.addEventListener('click', function(){ setLang('my'); });
+  bindRmForms();
   setLang('my');
   loadAll();
 })();
