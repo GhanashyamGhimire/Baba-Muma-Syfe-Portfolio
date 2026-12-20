@@ -87,17 +87,6 @@
    "gross": 60.0,
    "fees": 0.15,
    "outcome": "Expired worthless"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "Call",
-   "strike": 69.0,
-   "expiry": "2026-12-18",
-   "lots": 3,
-   "premium": 0.67,
-   "gross": 201.0,
-   "fees": 0.15,
-   "outcome": ""
   }
  ],
  "shares": [
@@ -127,17 +116,17 @@
   }
  ],
  "totals": {
-  "gross": 1619.0,
-  "fees": 1.36,
-  "net": 1617.64,
-  "tradeCount": 9,
+  "gross": 1418.0,
+  "fees": 1.21,
+  "net": 1416.79,
+  "tradeCount": 8,
   "shares": 334,
   "sharesCost": 23929.0,
   "deposits": 23186.93,
   "withdrawals": 0,
-  "cashDerived": 875.57,
+  "cashDerived": 674.72,
   "realised": 0.0,
-  "premiumCash": 875.57
+  "premiumCash": 674.72
  },
- "updatedAt": "2026-12-09T08:10:00.000Z"
+ "updatedAt": "2026-12-20T11:11:34.000Z"
 }
