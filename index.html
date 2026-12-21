@@ -120,8 +120,6 @@
     border:0;border-radius:999px;padding:12px 22px 12px 16px;font-weight:800;font-size:16px;min-height:52px;box-shadow:var(--shadow)}
   .view h2.vtitle{font-size:27px;margin:6px 0 2px;font-weight:800;letter-spacing:-.02em}
   .view .vsub{color:var(--ink-2);margin:0 0 18px;font-size:15px}
-  .wip-banner{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--ink)}
-  .wip-banner b{font-weight:800}
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:14px}
   .panel h3{margin:0 0 12px;font-size:17px;font-weight:800}
   .kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -222,7 +220,6 @@
   .vault{background:linear-gradient(150deg,#fdf6dd,#f6e3b4 55%,#eecf8d);border-color:#c9a24d;box-shadow:0 2px 4px rgba(90,64,20,.08),0 16px 36px rgba(90,64,20,.14)}
   .backbtn{transition:transform .15s ease,box-shadow .15s ease}
   .backbtn:hover{transform:translateY(-1px)}
-  .wip-banner{box-shadow:var(--shadow)}
 
   /* ---------- remittance: four cards ---------- */
   .rm-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
@@ -319,7 +316,7 @@
       </div>
       <div class="v-right">
         <div id="ch-gauge"></div>
-        <div class="pbar-lab"><span class="mono" id="v-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $174.72 spare stays invested</span></div>
+        <div class="pbar-lab"><span class="mono" id="v-bar-amt">$500 / $500</span><span data-i18n="vault_ready">$500 ready to send ✓</span></div>
       </div>
     </section>
 
@@ -458,7 +455,7 @@
       <div class="kv"><span class="k" data-i18n="wd_monthly">Monthly remittance</span><span class="v mono">$500.00</span></div>
       <div class="kv"><span class="k" data-i18n="wd_spare">Spare after this month</span><span class="v mono" id="w-spare">$174.72</span></div>
       <div class="pbar" id="w-bar" style="background:var(--surface-2);margin-top:16px" role="img" aria-label="500 of 500 dollars ready"><i id="w-fill" style="background:var(--accent)"></i></div>
-      <div class="pbar-lab" style="color:var(--ink-2)"><span class="mono" id="w-bar-amt">$500 / $500</span><span data-i18n="vault_ready">Ready ✓ · $174.72 spare stays invested</span></div>
+      <div class="pbar-lab" style="color:var(--ink-2)"><span class="mono" id="w-bar-amt">$500 / $500</span><span data-i18n="vault_ready">$500 ready to send ✓</span></div>
     </div>
     <div class="panel">
       <h3 data-i18n="wd_history">History</h3>
@@ -493,7 +490,6 @@
   <section class="view" id="view-remittance" hidden>
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_remittance">Remittance</h2>
-    <div class="wip-banner" data-i18n="rm_wip"><b>Work in progress.</b> The figures on this page are not final — the exact calculations, conversion rates and other details will be refined after I return from Dhamma Malaya. The premium cash is now shown below, but the amount topped up by Shyam is not yet netted against it.</div>
     <div class="rm-cards">
       <div class="rm-card rm-c1">
         <div class="rm-lab" data-i18n="rm_c1_h">Cash from option premiums</div>
@@ -561,7 +557,7 @@
       </table>
     </details>
     <details class="panel logdetails">
-      <summary><span data-i18n="rm_form_h">Log a record</span> <span class="tag tag-wip" data-i18n="rm_test_tag">Needs live test</span></summary>
+      <summary><span data-i18n="rm_form_h">Log a record</span></summary>
       <form class="rm-form" id="form-yw">
         <h3 data-i18n="rm_f_yw_h">Log a Yangon withdrawal</h3>
         <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
@@ -576,7 +572,7 @@
         <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
         <label><span data-i18n="rm_f_date">Date</span><input name="date" type="date" required></label>
         <label><span data-i18n="rm_f_kind">Type</span><select name="kind">
-          <option value="credit" data-i18n="rm_kind_credit">Sent from Shyam's own pocket</option>
+          <option value="credit" data-i18n="rm_kind_credit">Remittance sent from Shyam chora's salary</option>
           <option value="debit" data-i18n="rm_kind_debit">Withdrawn from Syfe cash</option>
           <option value="repayment" data-i18n="rm_kind_repay">Repayment to Shyam</option>
         </select></label>
@@ -594,9 +590,9 @@
   <div class="fs-top">
     <button class="backbtn" id="fs-back" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button>
     <div class="rangebtns" role="group" aria-label="Range" id="fs-ranges">
-      <button data-fsrange="1m" aria-pressed="true">1M</button>
+      <button data-fsrange="1m" aria-pressed="false">1M</button>
       <button data-fsrange="3m" aria-pressed="false">3M</button>
-      <button data-fsrange="6m" aria-pressed="false">6M</button>
+      <button data-fsrange="6m" aria-pressed="true">6M</button>
       <button data-fsrange="ytd" aria-pressed="false">YTD</button>
       <button data-fsrange="1y" aria-pressed="false">1Y</button>
     </div>
@@ -859,7 +855,7 @@
     if(empty) empty.hidden=true;
     if(table) table.hidden=false;
     tb.innerHTML=rows.map(function(r){
-      var kind = r.kind==='credit' ? tr('rm_kind_credit','Credit to Shyam')
+      var kind = r.kind==='credit' ? tr('rm_kind_credit','Remittance sent from Shyam chora\'s salary')
         : r.kind==='debit' ? tr('rm_kind_debit','Debit from Syfe')
         : tr('rm_kind_repay','Repayment to Shyam');
       return '<tr><td data-k="'+th('rm_th_date')+'">'+fmtDM(r.date)+'</td>'+
@@ -1177,7 +1173,7 @@
     var ov=document.getElementById('fs-chart-overlay'); if(!ov) return;
     ov.hidden=false;
     fsApplyRotation();
-    if(FS.end===0) fsSetRange('1m'); else drawFsChart();
+    if(FS.end===0) fsSetRange('6m'); else drawFsChart();
     requestAnimationFrame(function(){ drawFsChart(); });
     var bb=document.getElementById('fs-back'); if(bb) bb.focus({preventScroll:true});
   }
@@ -1298,6 +1294,35 @@
           s+='<path d="M '+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' '+seg(a,a1,r,1)+' L '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+' '+seg(a1,a,ri,0)+' Z" fill="'+slices[i].color+'"/>';
         }
         a=a1;
+      }
+    }
+    var fs = String(centerBottom).length>10 ? 16 : 19;
+    s+='<text x="100" y="94" text-anchor="middle" font-size="12" fill="'+COL.ink2+'">'+escHtml(centerTop)+'</text>';
+    s+='<text x="100" y="116" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="'+COL.ink+'">'+escHtml(centerBottom)+'</text>';
+    s+='</svg>';
+    return s;
+  }
+  function ringSVG(slices, centerTop, centerBottom){
+    var total=0,i; for(i=0;i<slices.length;i++) total+=slices[i].value;
+    var cx=100, cy=100, rad=71, w=26, gap=0.035;
+    function xy(a){ return [cx+rad*Math.cos(a), cy+rad*Math.sin(a)]; }
+    var s='<svg class="chart-svg" viewBox="0 0 200 200" role="img">';
+    s+='<circle cx="100" cy="100" r="'+rad+'" fill="none" stroke="'+COL.line+'" stroke-width="'+w+'"/>';
+    if(total>0){
+      var live=slices.filter(function(x){return x.value>0;});
+      if(live.length===1){
+        s+='<circle cx="100" cy="100" r="'+rad+'" fill="none" stroke="'+live[0].color+'" stroke-width="'+w+'"/>';
+      } else {
+        var a=-Math.PI/2;
+        for(i=0;i<slices.length;i++){
+          var frac=slices[i].value/total; if(frac<=0) continue;
+          var a1=a+frac*Math.PI*2;
+          var p0=xy(a+gap), p1=xy(a1-gap);
+          var large=((a1-gap)-(a+gap))>Math.PI?1:0;
+          var caps=(i===slices.length-1)?'round':'butt';
+          s+='<path d="M '+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' A '+rad+' '+rad+' 0 '+large+' 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+'" fill="none" stroke="'+slices[i].color+'" stroke-width="'+w+'" stroke-linecap="'+caps+'"/>';
+          a=a1;
+        }
       }
     }
     var fs = String(centerBottom).length>10 ? 16 : 19;
@@ -1476,7 +1501,7 @@
     /* 1. portfolio mix donut (Home) — cash IS the premium cash here, so two
        slices; a third slice would double-count the same $674.72 */
     var mixTotal=round2(sharesVal+T.cash);
-    setHTML('ch-mix', donutSVG([
+    setHTML('ch-mix', ringSVG([
       {value:sharesVal,color:COL.gold},
       {value:T.cash,color:COL.blue}
     ], tr('ch_mix_total','Total'), fmt$(mixTotal)));
@@ -1587,7 +1612,7 @@
     setText('v-amt', fmt$(pc));
     setText('v-bar-amt', barAmt+' / $500');
     setKey('vault_ready', ready
-      ? L('Ready ✓ · '+fmt$(spare)+' spare stays invested','အဆင်သင့် ✓ · ပိုငွေ '+fmt$(spare)+' ကို ရင်းနှီးမြှုပ်နှံထားဆဲ')
+      ? L('$500 ready to send ✓','ငွေလွှဲပို့ရန် ၅၀၀$ အဆင်သင့်ရှိ ✓')
       : 'Not yet · '+fmt$(500-pc)+' to go');
 
     /* doors */
@@ -1804,7 +1829,6 @@
     ch_out_exp:'စာချုပ်သက်တမ်းကုန်', ch_out_asg:'လွှဲအပ်ခံရ', ch_out_open:'ဖွင့်ထားဆဲ', ch_out_pend:'အပြီးသတ်ရလဒ် စောင့်နေဆဲ',
     /* --- Remittance (DRAFT Burmese — user to correct; see foot_note) --- */
     nav_remittance:'ငွေလွှဲ',
-    rm_wip:'<b>ပြုလုပ်ဆဲဖြစ်ပါသည်။</b> ဤစာမျက်နှာရှိ ဂဏန်းများသည် အပြီးသတ် မဟုတ်သေးပါ — တွက်ချက်မှုများ၊ ငွေလဲနှုန်းများနှင့် အခြားအသေးစိတ်များကို ဓမ္မမလယာမှ ပြန်လာပြီးနောက် ပြင်ဆင်ပါမည်။ အာမခံကြေး ငွေသားကို အောက်တွင် ပြသထားပြီးဖြစ်သော်လည်း၊ ရှမ်းချိုရား ဖြည့်စွက်ထားသော ငွေကို ထိုငွေနှင့် နှုတ်ယူတွက်ချက်ခြင်း မပြုရသေးပါ။',
     rm_c1_h:'အာမခံကြေးမှ ရရှိသော ငွေသား',
     rm_c2_h:'ရန်ကုန်တွင် ကျန်ရှိသော ကျောက်မျက်ရတနာငွေ',
     rm_c3_h:'သံရုံးသို့ပြရန်ပို့ငွေ',
@@ -1825,7 +1849,6 @@
     rm_acct_empty_h:'ငွေလွှဲ မှတ်တမ်း မရှိသေးပါ',
     rm_acct_empty:'မှတ်တမ်းတင်ထားသော ငွေလွှဲ မရှိသေးပါ။',
     rm_form_h:'မှတ်တမ်းတင်ရန်',
-    rm_test_tag:'စမ်းသပ်ရန် လိုအပ်ပါသည်',
     rm_f_yw_h:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းတင်ရန်',
     rm_f_rl_h:'ငွေလွှဲ မှတ်တမ်းတင်ရန်',
     rm_f_amt:'ပမာဏ (USD)',
@@ -1833,7 +1856,7 @@
     rm_f_note:'မှတ်ချက်',
     rm_f_kind:'အမျိုးအစား',
     rm_f_submit:'မှတ်တမ်းတင်မည်',
-    rm_kind_credit:'ရှမ်းချိုရား ကိုယ်ပိုင်ငွေဖြင့် ပေးပို့ခြင်း',
+    rm_kind_credit:'ရှမ်းချိုရား လစာငွေဖြင့် ပို့ထားသော ငွေလွှဲ',
     rm_kind_debit:'Syfe ငွေသားမှ ထုတ်ယူခြင်း',
     rm_kind_repay:'ရှမ်းချိုရားအား ပြန်လည်ပေးဆပ်ခြင်း',
     rm_th_date:'ရက်စွဲ',
