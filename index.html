@@ -1040,7 +1040,7 @@
   /* ---------- quotron preview: static image inside #q-open-fs (no live draw) ---------- */
 
   /* ---------- full-screen chart: windowed candles with zoom + pan ---------- */
-  var FS = {start:0, end:0, pinnedRight:true};
+  var FS = {start:0, end:0, pinnedRight:true, initialized:false, range:null};
   var FS_LEN = {'1m':22,'3m':66,'6m':132,'1y':252};
   var FS_DEFAULT_RANGE='6m';
   function fsYtdStart(){
@@ -1055,7 +1055,8 @@
     var start;
     if(kind==='ytd') start=fsYtdStart();
     else start=Math.max(0, n-(FS_LEN[kind]||22));
-    FS.start=start; FS.end=n; FS.pinnedRight=true;
+    FS.start=start; FS.end=n; FS.pinnedRight=true; FS.range=kind;
+    if(kind==='ytd' || n>FS_LEN[kind]) FS.initialized=true;
     document.querySelectorAll('[data-fsrange]').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-fsrange')===kind ? 'true':'false'); });
     drawFsChart();
   }
@@ -1077,7 +1078,16 @@
   }
   function fsSyncOnData(){
     var n=PRICE.candles.length; if(!n) return;
-    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-FS_LEN[FS_DEFAULT_RANGE]); return; }
+    if(!FS.initialized){
+      /* The baked-in snapshot holds only 30 candles; don't let that seed
+         the window length. Keep applying the chosen/default range until
+         the full history arrives, then lock it in. */
+      var kind=FS.range||FS_DEFAULT_RANGE;
+      FS.end=n; FS.pinnedRight=true;
+      FS.start=(kind==='ytd') ? fsYtdStart() : Math.max(0,n-FS_LEN[kind]);
+      if(kind==='ytd' || n>FS_LEN[kind]) FS.initialized=true;
+      return;
+    }
     if(FS.pinnedRight){
       var len=FS.end-FS.start;
       FS.end=n; FS.start=Math.max(0,n-len);
@@ -1091,12 +1101,12 @@
     var af=(anchorFrac==null?0.5:anchorFrac);
     var anchor=FS.start + len*af;
     var newStart=Math.round(anchor - newLen*af);
-    FS.start=newStart; FS.end=newStart+newLen;
+    FS.start=newStart; FS.end=newStart+newLen; FS.initialized=true; FS.range=null;
     fsClamp(); fsClearRangePressed(); drawFsChart();
   }
   function fsPan(dCandles){
     if(!dCandles) return;
-    FS.start+=dCandles; FS.end+=dCandles;
+    FS.start+=dCandles; FS.end+=dCandles; FS.initialized=true; FS.range=null;
     fsClamp(); fsClearRangePressed(); drawFsChart();
   }
   function drawFsChart(){
@@ -1104,7 +1114,7 @@
     var W=svg.clientWidth, H=svg.clientHeight;
     if(!W || !H) return;
     var n=PRICE.candles.length; if(!n) return;
-    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-FS_LEN[FS_DEFAULT_RANGE]); }
+    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-FS_LEN[FS.range||FS_DEFAULT_RANGE]); }
     fsClamp();
     var data=PRICE.candles.slice(FS.start, FS.end);
     var AVG=TD.totals.sharesCost/TD.totals.shares;
@@ -1174,7 +1184,7 @@
     var ov=document.getElementById('fs-chart-overlay'); if(!ov) return;
     ov.hidden=false;
     fsApplyRotation();
-    if(FS.end===0) fsSetRange(FS_DEFAULT_RANGE); else drawFsChart();
+    if(!FS.initialized && PRICE.candles.length>FS_LEN[FS.range||FS_DEFAULT_RANGE]) fsSetRange(FS.range||FS_DEFAULT_RANGE); else drawFsChart();
     requestAnimationFrame(function(){ drawFsChart(); });
     var bb=document.getElementById('fs-back'); if(bb) bb.focus({preventScroll:true});
   }
