@@ -20,7 +20,7 @@
    "premium": 1.7,
    "gross": 510.0,
    "fees": 0.16,
-   "outcome": "Assigned \u2014 300 shares @ $72"
+   "outcome": "Assigned"
   },
   {
    "date": "2026-10-22",
@@ -112,7 +112,7 @@
    "date": "2026-10-07",
    "type": "Deposit",
    "amount": 23186.93,
-   "note": "Initial funding \u2014 single deposit"
+   "note": "Initial funding — single deposit"
   }
  ],
  "totals": {
@@ -128,5 +128,5 @@
   "realised": 0.0,
   "premiumCash": 674.72
  },
- "updatedAt": "2026-12-20T11:11:34.000Z"
+ "updatedAt": "2026-12-21T21:37:56.412511Z"
 }
