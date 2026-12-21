@@ -1042,6 +1042,7 @@
   /* ---------- full-screen chart: windowed candles with zoom + pan ---------- */
   var FS = {start:0, end:0, pinnedRight:true};
   var FS_LEN = {'1m':22,'3m':66,'6m':132,'1y':252};
+  var FS_DEFAULT_RANGE='6m';
   function fsYtdStart(){
     var d=PRICE.dates; if(!d || !d.length) return 0;
     var last=d[d.length-1]; if(!last) return 0;
@@ -1076,7 +1077,7 @@
   }
   function fsSyncOnData(){
     var n=PRICE.candles.length; if(!n) return;
-    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-22); return; }
+    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-FS_LEN[FS_DEFAULT_RANGE]); return; }
     if(FS.pinnedRight){
       var len=FS.end-FS.start;
       FS.end=n; FS.start=Math.max(0,n-len);
@@ -1103,7 +1104,7 @@
     var W=svg.clientWidth, H=svg.clientHeight;
     if(!W || !H) return;
     var n=PRICE.candles.length; if(!n) return;
-    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-22); }
+    if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-FS_LEN[FS_DEFAULT_RANGE]); }
     fsClamp();
     var data=PRICE.candles.slice(FS.start, FS.end);
     var AVG=TD.totals.sharesCost/TD.totals.shares;
@@ -1173,7 +1174,7 @@
     var ov=document.getElementById('fs-chart-overlay'); if(!ov) return;
     ov.hidden=false;
     fsApplyRotation();
-    if(FS.end===0) fsSetRange('6m'); else drawFsChart();
+    if(FS.end===0) fsSetRange(FS_DEFAULT_RANGE); else drawFsChart();
     requestAnimationFrame(function(){ drawFsChart(); });
     var bb=document.getElementById('fs-back'); if(bb) bb.focus({preventScroll:true});
   }
