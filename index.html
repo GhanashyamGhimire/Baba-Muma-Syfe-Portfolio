@@ -3,43 +3,46 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="color-scheme" content="dark" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 <link rel="apple-touch-icon" sizes="152x152" href="assets/apple-touch-icon-152x152.png" />
 <link rel="apple-touch-icon" sizes="120x120" href="assets/apple-touch-icon-120x120.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
 <meta name="apple-mobile-web-app-title" content="Baba Muma Syfe" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#3d2c14" />
+<meta name="theme-color" content="#1d1c23" />
 <title>Baba &amp; Muma Stock Account</title>
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ghanashyamghimire.github.io/Baba-Muma-Syfe-Portfolio/" />
 <meta property="og:title" content="ဘာဘားမူမားပိုင်ဆိုင်မှုများ" />
 <meta property="og:description" content="Family stock account — live prices, options income and withdrawals, at a glance." />
-<meta property="og:image" content="https://ghanashyamghimire.github.io/Baba-Muma-Syfe-Portfolio/assets/preview.png" />
+<meta property="og:image" content="https://ghanashyamghimire.github.io/Baba-Muma-Syfe-Portfolio/assets/preview.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ဘာဘားမူမားပိုင်ဆိုင်မှုများ" />
 <meta name="twitter:description" content="Family stock account — live prices, options income and withdrawals, at a glance." />
-<meta name="twitter:image" content="https://ghanashyamghimire.github.io/Baba-Muma-Syfe-Portfolio/assets/preview.png" />
+<meta name="twitter:image" content="https://ghanashyamghimire.github.io/Baba-Muma-Syfe-Portfolio/assets/preview.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  /* Harvest Gold — the Hub's sole theme in light and dark mode */
+  /* C Dusk */
   :root{
-    --bg:#f3e7cd; --surface:#fdf8ec; --surface-2:#f8eed6; --ink:#3d2c14; --ink-2:#7a6742;
-    --line:#e2d0a4; --accent:#b97f16; --accent-ink:#fffaf0; --accent-soft:#f1dfae;
-    --amber:#8a5d0d; --amber-soft:#f1dfae; --red:#b3402a; --red-soft:#f9e3d6;
-    --blue:#2b5f8a; --blue-soft:#e2ebf1; --up:#5d7a1e; --radius:18px;
-    --shadow:0 1px 2px rgba(90,64,20,.07),0 8px 24px rgba(90,64,20,.09);
+    --bg:#1d1c23; --surface:#2a2933; --surface-2:#34323e; --ink:#f2efe9; --ink-2:#a49f92;
+    --line:#3d3c47; --accent:#d9a441; --accent-ink:#1d1c23; --accent-soft:#3d3626;
+    --amber:#d9a441; --amber-soft:#3d3626; --red:#e07a5f; --red-soft:#3d2a26;
+    --blue:#7fb3d5; --blue-soft:#26333d; --up:#5ea58f; --radius:18px;
+    --shadow:0 1px 2px rgba(0,0,0,.07),0 8px 24px rgba(0,0,0,.09);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:
-    radial-gradient(1000px 480px at 50% 0%, rgba(185,127,22,.20), rgba(185,127,22,0) 70%),
-    radial-gradient(800px 560px at 100% 100%, rgba(122,90,32,.14), rgba(122,90,32,0) 70%),
+    radial-gradient(1000px 480px at 50% 0%, rgba(217,164,65,.20), rgba(217,164,65,0) 70%),
+    radial-gradient(800px 560px at 100% 100%, rgba(217,164,65,.14), rgba(217,164,65,0) 70%),
     var(--bg);color:var(--ink);
     font-family:"Public Sans",system-ui,-apple-system,sans-serif;
     font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -72,7 +75,7 @@
   .up{color:var(--up);font-weight:700}
 
   /* ---------- cash vault ---------- */
-  .vault{margin-top:14px;background:linear-gradient(150deg,#fdf3da,#f3e0b2);border:1.5px solid #d9ba6d;color:var(--ink);border-radius:var(--radius);
+  .vault{margin-top:14px;background:linear-gradient(150deg,#2a2933,#34323e);border:1.5px solid #3d3c47;color:var(--ink);border-radius:var(--radius);
     padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow);
     position:relative;overflow:hidden}
   .vault>div{position:relative;z-index:1}
@@ -125,6 +128,19 @@
   .kv{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
   .kv:last-child{border-bottom:0}
   .kv .k{color:var(--ink-2)} .kv .v{font-weight:700;text-align:right}
+  .kv[hidden]{display:none}
+  .panel[hidden]{display:none}
+  .yangon-feature[hidden]{display:none !important}
+  .home-pl-total{border-top:2px solid var(--line);font-size:17px}
+  .home-pl-total .k{color:var(--ink);font-weight:700}
+  .home-pl-total .v{font-size:19px}
+  .home-pl{cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+  .home-pl:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 2px 4px rgba(0,0,0,.08),0 14px 32px rgba(0,0,0,.14)}
+  .home-pl:active{transform:translateY(0)}
+  .home-pl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .home-pl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .home-pl .chev{flex:none;color:var(--ink-2);margin-top:2px}
+  #account-pl{scroll-margin-top:84px}
   .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
   .stat .lab{font-size:12.5px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
@@ -163,6 +179,7 @@
   /* ---------- quotron preview (the preview itself is the button) ---------- */
   .q-preview{display:block;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px}
   .q-preview:hover{border-color:var(--accent)}
+  .q-preview:disabled{opacity:.55;cursor:default}
   .q-preview img{display:block;width:100%;height:auto;border-radius:8px}
   .q-preview-cap{display:block;margin-top:8px;font-weight:800;font-size:16px}
 
@@ -199,25 +216,25 @@
     .vault .v-right{margin-left:0;max-width:none}
   }
   @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto} .door{transition:none} .door:hover{transform:none}
+    html{scroll-behavior:auto} .door,.home-pl{transition:none} .door:hover,.home-pl:hover{transform:none}
   }
 
-  /* ---------- visual overhaul: Harvest Gold, deeper + warmer ---------- */
+  /* ---------- visual overhaul ---------- */
   .goldrule{max-width:1060px;margin:0 auto;padding:0 20px}
   .goldrule i{display:block;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--accent) 18%,#d9a441 50%,var(--accent) 82%,transparent)}
   .brand h1{font-size:32px}
-  .panel{border-top:3px solid #d9ba6d}
-  .gcard{border-top:3px solid #d9ba6d}
-  .stat{border-top:3px solid #e2d0a4}
+  .panel{border-top:3px solid #3d3c47}
+  .gcard{border-top:3px solid #3d3c47}
+  .stat{border-top:3px solid #3d3c47}
   .door{position:relative;overflow:hidden}
   .door::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),#d9a441);opacity:0;transition:opacity .15s ease}
   .door:hover::after{opacity:1}
-  .door:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(90,64,20,.08),0 14px 32px rgba(90,64,20,.14)}
-  .ic.green{background:linear-gradient(145deg,#f6e7bd,#ecd28f);color:var(--accent)}
-  .ic.amber{background:linear-gradient(145deg,#f6e3bd,#eed3a0);color:var(--amber)}
-  .ic.blue{background:linear-gradient(145deg,#dfe9f0,#c4d6e4);color:var(--blue)}
-  .ic.plain{background:linear-gradient(145deg,#f3e8cf,#e7d6ae);color:var(--ink)}
-  .vault{background:linear-gradient(150deg,#fdf6dd,#f6e3b4 55%,#eecf8d);border-color:#c9a24d;box-shadow:0 2px 4px rgba(90,64,20,.08),0 16px 36px rgba(90,64,20,.14)}
+  .door:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.08),0 14px 32px rgba(0,0,0,.14)}
+  .ic.green{background:linear-gradient(145deg,#3d3626,#3d3626);color:var(--accent)}
+  .ic.amber{background:linear-gradient(145deg,#3d3626,#3d3626);color:var(--amber)}
+  .ic.blue{background:linear-gradient(145deg,#26333d,#26333d);color:var(--blue)}
+  .ic.plain{background:linear-gradient(145deg,#34323e,#34323e);color:var(--ink)}
+  .vault{background:linear-gradient(150deg,#2a2933,#2a2933 55%,#34323e);border-color:#3d3c47;box-shadow:0 2px 4px rgba(0,0,0,.08),0 16px 36px rgba(0,0,0,.14)}
   .backbtn{transition:transform .15s ease,box-shadow .15s ease}
   .backbtn:hover{transform:translateY(-1px)}
 
@@ -226,15 +243,16 @@
   .rm-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
   .rm-card::before{content:"";display:block;height:4px;border-radius:99px;margin-bottom:14px}
   .rm-c1::before{background:linear-gradient(90deg,var(--accent),#d9a441)}
-  .rm-c2::before{background:linear-gradient(90deg,var(--blue),#6b9bbd)}
-  .rm-c3::before{background:linear-gradient(90deg,var(--amber),#c98f2e)}
-  .rm-c4::before{background:linear-gradient(90deg,var(--up),#8ba63f)}
+  .rm-c2::before{background:linear-gradient(90deg,var(--blue),#7fb3d5)}
+  .rm-c3::before{background:linear-gradient(90deg,var(--amber),#d9a441)}
+  .rm-c4::before{background:linear-gradient(90deg,var(--up),#5ea58f)}
   .rm-lab{font-size:13px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
   html[lang="my"] .rm-lab{text-transform:none;letter-spacing:0;font-size:14px}
   .rm-val{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
   .rm-sub{font-size:14.5px;color:var(--ink-2);margin-top:4px}
   .tag-wip{background:var(--amber-soft);color:var(--amber);margin-top:10px}
   .rm-ear{border-top:3px solid var(--blue)}
+  #remittance-withdrawals{scroll-margin-top:84px;margin-top:26px}
   details.logdetails summary{cursor:pointer;font-size:17px;font-weight:800}
   details.logdetails summary .tag{vertical-align:1px}
   details.logdetails .empty{margin-top:14px}
@@ -244,7 +262,7 @@
   .rm-form label{display:grid;gap:5px;font-size:14px;font-weight:700;color:var(--ink-2)}
   .rm-form input,.rm-form select{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;width:100%}
   .rm-form input:focus,.rm-form select:focus{outline:3px solid var(--accent);outline-offset:1px}
-  .btn-gold{border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:16px;min-height:52px;color:#fffaf0;background:linear-gradient(160deg,#c08a1b,#a86f10);box-shadow:var(--shadow)}
+  .btn-gold{border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:16px;min-height:52px;color:#1d1c23;background:linear-gradient(160deg,#d9a441,#c4922f);box-shadow:var(--shadow)}
   .btn-gold:hover{filter:brightness(1.06)}
   .form-status{font-size:14.5px;font-weight:700;margin:4px 0 0;min-height:22px}
   .rm-form-sep{border-top:1px solid var(--line);margin:20px 0 4px;padding-top:16px}
@@ -253,6 +271,50 @@
     .rm-val{font-size:29px}
   }
 
+  /* ---------- multi-holding: ticker selectors + holdings list ---------- */
+  .tickbtns{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap;margin:0 0 14px}
+  .tickbtns button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px;min-height:38px}
+  .tickbtns button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.16)}
+  .hold-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:13px 2px;min-height:56px}
+  .hold-row:last-child{border-bottom:0}
+  .hold-row:hover{background:var(--surface-2)}
+  .hold-dot{flex:none;width:14px;height:14px;border-radius:4px}
+  .hold-main{flex:1;min-width:0}
+  .hold-tick{font-weight:800;font-size:17px}
+  .hold-sub{color:var(--ink-2);font-size:14px;margin-top:1px}
+  .hold-val{text-align:right;flex:none}
+  .hold-val .hv{font-weight:800;font-size:16px}
+  .hold-val .hp{font-size:13.5px;margin-top:1px}
+
+  /* ---------- C Dusk reskin (.19) ---------- */
+  :root{--radius:24px;--shadow:0 2px 6px rgba(0,0,0,.25),0 16px 36px rgba(0,0,0,.28)}
+  body{background:radial-gradient(900px 420px at 50% 0%,rgba(217,164,65,.10),rgba(217,164,65,0) 70%),var(--bg)}
+  .wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+  .panel,.gcard,.stat,.rm-card,.vault{border:1px solid var(--line);border-top:1px solid var(--line);border-radius:24px}
+  .panel{padding:24px;margin-bottom:16px}
+  .vault{background:var(--surface);border-color:var(--line)}
+  .vault-art{opacity:.06}
+  .goldrule i{background:linear-gradient(90deg,transparent,var(--line) 20%,var(--accent) 50%,var(--line) 80%,transparent);height:2px}
+  .rm-card::before{height:3px}
+  .rm-c1::before{background:var(--accent)} .rm-c2::before{background:var(--blue)}
+  .rm-c3::before{background:var(--accent)} .rm-c4::before{background:var(--up)}
+  .chip,.langtoggle,.rangebtns,.tickbtns{background:var(--surface-2)}
+  .langtoggle button[aria-pressed="true"],.rangebtns button[aria-pressed="true"],.tickbtns button[aria-pressed="true"]{background:#f2efe9;color:#1d1c23}
+  .backbar{display:none}
+  .q-preview{background:var(--surface-2);border-radius:18px}
+  .rm-form input,.rm-form select{background:var(--surface-2);border-radius:14px}
+  .btn-gold{background:var(--accent);color:#1d1c23}
+  .empty{border-radius:18px}
+  .bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;
+    display:flex;gap:2px;background:#f2efe9;color:#1d1c23;border-radius:999px;padding:6px;
+    box-shadow:0 10px 34px rgba(0,0,0,.45);max-width:calc(100vw - 20px)}
+  .bottomnav button{border:0;background:transparent;color:#55524a;border-radius:999px;min-height:56px;
+    padding:7px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:11px;font-weight:600;line-height:1.15;flex:1;min-width:0}
+  .bottomnav button span{max-width:76px}
+  .bottomnav button[aria-current="page"]{background:#1d1c23;color:#f2efe9;font-weight:800;box-shadow:inset 0 -3px 0 var(--accent)}
+  .bottomnav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  @media (max-width:720px){.bottomnav{left:10px;right:10px;transform:none}.bottomnav button{padding:7px 3px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -263,7 +325,7 @@
     <div class="sub" data-i18n="brand_sub">Syfe stock account</div>
     <div class="chips">
       <span class="chip syfe">Syfe Brokerage</span>
-      <span class="chip">UBER · NYSE</span>
+      <span class="chip" id="chip-tickers">UBER · NYSE</span>
     </div>
   </div>
   <div class="langtoggle" role="group" aria-label="Language / ဘာသာစကား">
@@ -283,6 +345,11 @@
       <div class="donut-wrap" id="ch-mix"></div>
       <div id="ch-mix-legend"></div>
       <div class="chart-cap" id="ch-mix-cap"></div>
+    </section>
+
+    <section class="panel" id="holdings-panel" aria-label="Holdings" hidden>
+      <h3 data-i18n="hold_h">Holdings</h3>
+      <div id="holdings-list"></div>
     </section>
 
     <section class="vault" aria-label="Cash ready">
@@ -310,9 +377,10 @@
         </g>
       </svg>
       <div>
-        <div class="v-lab" data-i18n="v_lab">Cash balance</div>
-        <div class="v-amt mono" id="v-amt">$674.72</div>
+        <div class="v-lab" data-i18n="v_lab">Premium cash</div>
+        <div class="v-amt mono" id="v-amt">$818.57</div>
         <div class="v-sub" data-i18n="v_sub">Money ready for the monthly $500 remittance</div>
+        <div class="v-sub" id="v-inv" hidden></div>
       </div>
       <div class="v-right">
         <div id="ch-gauge"></div>
@@ -320,61 +388,16 @@
       </div>
     </section>
 
-    <div class="doors-head">
-      <h2 data-i18n="doors_h">Explore more</h2>
-    </div>
-
-    <nav class="doors" aria-label="Sections">
-      <button class="door" data-open="quotron">
-        <span class="ic blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3"/><path d="M7 15v6"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><path d="M17 2v4"/><path d="M17 15v5"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg></span>
-        <span class="d-body">
-          <span class="d-title" data-i18n="nav_quotron">Daily price chart</span>
-          <span class="d-line" style="display:block"><strong class="mono" id="d-price">UBER $64.21</strong> · <span class="down mono" id="d-change">−2.90%</span> <span data-i18n="q_today2">today</span></span>
-          <svg class="spark" width="180" height="36" viewBox="0 0 180 36" aria-hidden="true"><polyline id="d-spark" points="0,10 18,13 36,9 54,15 72,13 90,19 108,17 126,23 144,21 162,27 180,29" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
+    <section class="panel home-pl" id="home-pl" role="button" tabindex="0" aria-labelledby="home-pl-h" style="margin-top:14px">
+      <div class="home-pl-head">
+        <h3 id="home-pl-h">Profit &amp; loss</h3>
         <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-
-      <button class="door" data-open="options">
-        <span class="ic amber"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg></span>
-        <span class="d-body">
-          <span class="d-title" data-i18n="nav_options">Call / put contracts</span><span class="pill today" id="opt-pill" data-i18n="pill_today" style="display:none">Expires today</span>
-          <span class="d-line" style="display:block"><strong data-i18n="opt_next">Next expiry</strong> · <span data-i18n="opt_next_v">No open contracts</span></span>
-          <span class="d-line" style="display:block"><span data-i18n="opt_sum">8 trades · $1,416.79 premiums kept</span></span>
-        </span>
-        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-
-      <button class="door" data-open="withdrawals">
-        <span class="ic green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6 15h4"/></svg></span>
-        <span class="d-body">
-          <span class="d-title" data-i18n="nav_withdrawals">Withdrawals</span><span class="pill ready" data-i18n="pill_ready">$500 ready</span>
-          <span class="d-line" style="display:block"><span data-i18n="wd_line">Monthly $500 remittance · none sent yet</span></span>
-          <span class="d-line" style="display:block"><span data-i18n="wd_line2">Premium cash $674.72 covers this month, with $174.72 to spare</span></span>
-        </span>
-        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-
-      <button class="door" data-open="account">
-        <span class="ic plain"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.5 8-5.5s6.5 1.9 8 5.5"/></svg></span>
-        <span class="d-body">
-          <span class="d-title" data-i18n="nav_account">Account</span>
-          <span class="d-line" style="display:block"><strong>334 UBER</strong> · <span data-i18n="acct_line">avg cost $71.64 · adjusted $67.40 after premiums</span></span>
-          <span class="d-line" style="display:block"><span data-i18n="acct_line2">Funded $23,186.93 on 7 Oct 2026</span></span>
-        </span>
-        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-
-      <button class="door" data-open="remittance">
-        <span class="ic green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
-        <span class="d-body">
-          <span class="d-title" data-i18n="nav_remittance">Remittance</span>
-          <span class="d-line" style="display:block"><span data-i18n="rm_line1">Gem cash $4,059.26 · 16.9 months left</span></span>
-          <span class="d-line" style="display:block"><span data-i18n="rm_line2">Dec: WU $259.26 · Yangon $240.74 · invested $240.74</span></span>
-        </span>
-        <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </button>
-    </nav>
+      </div>
+      <div class="kv"><span class="k" id="home-pl-unreal-lab">Loss on paper</span><span class="v mono down" id="home-pl-unreal">−$2,482.86</span></div>
+      <div class="kv"><span class="k" id="home-pl-prem-lab">Option premiums kept</span><span class="v mono up" id="home-pl-prem">+$1,560.64</span></div>
+      <div class="kv" id="home-pl-real-row" hidden><span class="k" id="home-pl-real-lab">Realised gain</span><span class="v mono" id="home-pl-real">$0.00</span></div>
+      <div class="kv home-pl-total"><span class="k" id="home-pl-total-lab">Total</span><span class="v mono down" id="home-pl-total">−$922.22</span></div>
+    </section>
 
     <p class="foot" data-i18n="foot"><span class="disc">This page is not the real account — it's a page Shyam chora made for Baba and Muma. The real account is in the Syfe app. Buying and selling stocks, and selling call and put option contracts, can only be done in the Syfe app. Here you can simply check prices and money in &amp; out at ease on demand. May you prosper through stocks, and may it be a support pillar in your Dhamma journey 🙏🙏🙏</span>Prices: Yahoo Finance · All figures USD</p>
     <p class="foot-note" data-i18n="foot_note">New Burmese labels are drafts, pending your wording.</p>
@@ -384,11 +407,12 @@
   <section class="view" id="view-quotron" hidden>
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_quotron">Daily price chart</h2>
-    <p class="vsub">UBER · Uber Technologies, Inc. · NYSE</p>
+    <p class="vsub" id="q-sub">UBER · Uber Technologies, Inc. · NYSE</p>
+    <div class="tickbtns" id="q-tickers" role="group" aria-label="Holding" hidden></div>
     <div class="statgrid">
       <div class="stat"><div class="lab" data-i18n="q_today">Today</div><div class="val mono" id="q-price">$64.21</div><div class="sub2 down mono" id="q-change">−$1.92 · −2.90%</div></div>
       <div class="stat"><div class="lab" data-i18n="q_prev">Prev close</div><div class="val mono" id="q-prev">$66.13</div><div class="sub2">&nbsp;</div></div>
-      <div class="stat"><div class="lab" data-i18n="q_cost">Your avg cost</div><div class="val mono" id="q-avg">$71.64</div><div class="sub2" data-i18n="q_adj">Adjusted $67.40</div></div>
+      <div class="stat"><div class="lab" data-i18n="q_cost">Your avg cost</div><div class="val mono" id="q-avg">$71.64</div><div class="sub2" data-i18n="q_adj">Adjusted $66.97</div></div>
     </div>
     <div class="panel">
       <h3 data-i18n="q_chart_title">Candlestick chart</h3>
@@ -410,6 +434,7 @@
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_options">Call / put contracts</h2>
     <p class="vsub" data-i18n="opt_sub">Every contract sold, newest first. Premiums are the income behind the $500 remittance.</p>
+    <div class="tickbtns" id="opt-filter" role="group" aria-label="Holding" hidden></div>
     <div class="panel">
       <h3 data-i18n="ch_monthly">Premium income by month</h3>
       <div class="chart-wrap" id="ch-monthly"></div>
@@ -444,45 +469,26 @@
     </div>
   </section>
 
-  <!-- ================= WITHDRAWALS ================= -->
-  <section class="view" id="view-withdrawals" hidden>
-    <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
-    <h2 class="vtitle" data-i18n="nav_withdrawals">Withdrawals</h2>
-    <p class="vsub" data-i18n="wd_sub">The $500 monthly remittance to Baba &amp; Muma, paid from option premiums.</p>
-    <div class="panel">
-      <h3 data-i18n="wd_ready_h">Ready for this month</h3>
-      <div class="kv"><span class="k" data-i18n="wd_premcash">Premium cash</span><span class="v mono" id="w-premcash">$674.72</span></div>
-      <div class="kv"><span class="k" data-i18n="wd_monthly">Monthly remittance</span><span class="v mono">$500.00</span></div>
-      <div class="kv"><span class="k" data-i18n="wd_spare">Spare after this month</span><span class="v mono" id="w-spare">$174.72</span></div>
-      <div class="pbar" id="w-bar" style="background:var(--surface-2);margin-top:16px" role="img" aria-label="500 of 500 dollars ready"><i id="w-fill" style="background:var(--accent)"></i></div>
-      <div class="pbar-lab" style="color:var(--ink-2)"><span class="mono" id="w-bar-amt">$500 / $500</span><span data-i18n="vault_ready">$500 ready to send ✓</span></div>
-    </div>
-    <div class="panel">
-      <h3 data-i18n="wd_history">History</h3>
-      <div class="empty"><strong data-i18n="wd_empty_h">No withdrawals yet</strong><span data-i18n="wd_empty">When the first $500 is sent, it will be recorded here with its date.</span></div>
-    </div>
-  </section>
-
   <!-- ================= ACCOUNT ================= -->
   <section class="view" id="view-account" hidden>
     <div class="backbar"><button class="backbtn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button></div>
     <h2 class="vtitle" data-i18n="nav_account">Account</h2>
     <p class="vsub">Syfe Brokerage · 551775158</p>
-    <div class="panel">
-      <h3 data-i18n="ch_cost">Cost vs price</h3>
-      <div class="chart-wrap" id="ch-cost"></div>
-      <div class="chart-cap" id="ch-cost-cap"></div>
-    </div>
-    <div class="panel">
-      <h3 data-i18n="ch_waterfall">Profit &amp; loss</h3>
+    <div id="acct-cost-panels"></div>
+    <div class="panel" id="account-pl">
+      <h3 id="acct-pl-h">Profit &amp; loss</h3>
       <div class="chart-wrap" id="ch-waterfall"></div>
+      <div class="chart-cap" id="ch-waterfall-cap"></div>
     </div>
     <div class="panel">
       <h3 data-i18n="acct_how">How the shares were bought</h3>
-      <div class="kv"><span class="k" data-i18n="buy1">300 shares · 16 Oct 2026 · put assigned @ $72</span><span class="v mono">$21,600.00</span></div>
-      <div class="kv"><span class="k" data-i18n="buy2">34 shares · 21 Oct 2026 · bought @ $68.50</span><span class="v mono">$2,329.00</span></div>
-      <div class="kv"><span class="k" data-i18n="funded">Initial funding · 7 Oct 2026</span><span class="v mono" id="a-funded">$23,186.93</span></div>
-      <div class="kv"><span class="k" data-i18n="st_cash">Cash</span><span class="v mono" id="a-cash">$674.72</span></div>
+      <div id="acct-buys"></div>
+      <div class="kv"><span class="k" data-i18n="funded">Total funded</span><span class="v mono" id="a-funded">$23,186.93</span></div>
+      <div class="kv"><span class="k" data-i18n="wd_premcash">Premium cash</span><span class="v mono" id="a-premcash">$818.57</span></div>
+      <div class="kv" id="a-invcash-row" hidden><span class="k" data-i18n="inv_cash">Investment cash (waiting to invest)</span><span class="v mono" id="a-invcash">$0.00</span></div>
+      <div class="kv"><span class="k" data-i18n="st_cash">Total cash</span><span class="v mono" id="a-cash">$818.57</span></div>
+      <div class="kv" id="a-realised-row" hidden><span class="k" data-i18n="realised_gain">Realised gain</span><span class="v mono" id="a-realised">$0.00</span></div>
+      <div class="chart-cap" id="a-pool-flag" hidden></div>
     </div>
   </section>
 
@@ -493,59 +499,82 @@
     <div class="rm-cards">
       <div class="rm-card rm-c1">
         <div class="rm-lab" data-i18n="rm_c1_h">Cash from option premiums</div>
-        <div class="rm-val mono" id="rm-c1-val">$674.72</div>
-        <div class="rm-sub" id="rm-c1-sub">8 trades · net $1,416.79 kept · withdrawals $0.00</div>
+        <div class="rm-val mono" id="rm-c1-val">$818.57</div>
+        <div class="rm-sub" id="rm-c1-sub">9 trades · net $1,560.64 kept · withdrawals $0.00</div>
       </div>
-      <div class="rm-card rm-c2">
+      <div class="rm-card rm-c2 yangon-feature" hidden>
         <div class="rm-lab" data-i18n="rm_c2_h">Gem-sale cash still left in Yangon</div>
-        <div class="rm-val mono" id="rm-c2-val">$4,059.26</div>
-        <div class="rm-sub" id="rm-c2-sub">Last withdrawal: none logged yet</div>
-        <div class="rm-sub" id="rm-c2-months">16.9 months left</div>
-        <span class="tag tag-wip" id="rm-c2-tag" data-i18n="rm_toconfirm">To confirm</span>
+        <div class="rm-val mono" id="rm-c2-val">$4,300.00</div>
       </div>
       <div class="rm-card rm-c3">
         <div class="rm-lab" data-i18n="rm_c3_h">Embassy remittance</div>
         <div class="rm-val mono" id="rm-c3-val">SGD 350</div>
-        <div class="rm-sub" id="rm-c3-sub">$259.26 · Dec 2026</div>
+        <div class="rm-sub" id="rm-c3-sub">$259.26 · 03/12</div>
       </div>
-      <div class="rm-card rm-c4">
+      <div class="rm-card rm-c4 yangon-feature" hidden>
         <div class="rm-lab" data-i18n="rm_c4_h">Withdraw from Yangon this month</div>
         <div class="rm-val mono" id="rm-c4-val">$240.74</div>
-        <div class="rm-sub" id="rm-c4-sub">Dec 2026 · $500 allowance − $259.26 Western Union</div>
+        <div class="rm-sub" id="rm-c4-sub">No withdrawal this month · suggested, reference only</div>
       </div>
     </div>
-    <div class="panel rm-ear">
+    <section id="remittance-withdrawals" aria-label="Withdrawals">
+      <h2 class="vtitle" data-i18n="nav_withdrawals">Withdrawals</h2>
+      <p class="vsub" data-i18n="wd_sub">The $500 monthly remittance to Baba &amp; Muma, paid from option premiums.</p>
+      <div class="panel">
+        <h3 data-i18n="wd_ready_h">Ready for this month</h3>
+        <div class="kv"><span class="k" data-i18n="wd_premcash">Premium cash</span><span class="v mono" id="w-premcash">$818.57</span></div>
+        <div class="kv"><span class="k" data-i18n="wd_monthly">Monthly remittance</span><span class="v mono">$500.00</span></div>
+        <div class="kv"><span class="k" data-i18n="wd_spare">Spare after this month</span><span class="v mono" id="w-spare">$318.57</span></div>
+        <div class="pbar" id="w-bar" style="background:var(--surface-2);margin-top:16px" role="img" aria-label="500 of 500 dollars ready"><i id="w-fill" style="background:var(--accent)"></i></div>
+        <div class="pbar-lab" style="color:var(--ink-2)"><span class="mono" id="w-bar-amt">$500 / $500</span><span data-i18n="vault_ready">$500 ready to send ✓</span></div>
+        <div class="chart-cap" id="w-flag" hidden></div>
+      </div>
+      <div class="panel">
+        <h3 data-i18n="wd_history">History</h3>
+        <div class="empty" id="w-history-empty"><strong data-i18n="wd_empty_h">No withdrawals yet</strong><span data-i18n="wd_empty">When the first $500 is sent, it will be recorded here with its date.</span></div>
+        <table class="log" id="w-history-table" hidden>
+          <thead><tr>
+            <th data-i18n="rm_th_date">Date</th><th data-i18n="rm_th_amount">Amount</th>
+          </tr></thead>
+          <tbody id="w-history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+    <div class="panel rm-ear yangon-feature" hidden>
       <h3 data-i18n="rm_ear_h">Earmarked for investment fund (due to cash withdrawal in Yangon)</h3>
       <div class="kv"><span class="k" data-i18n="rm_ear_amt">Yangon withdrawals, earmarked</span><span class="v mono" id="rm-ear-amt">$0.00</span></div>
       <div class="kv"><span class="k" data-i18n="rm_ear_inv">Invested in Syfe</span><span class="v mono" id="rm-ear-inv">$0.00</span></div>
       <div class="kv"><span class="k" data-i18n="rm_ear_rem">Remainder, not yet invested</span><span class="v mono" id="rm-ear-rem">$0.00</span></div>
-      <div class="chart-cap" data-i18n="rm_ear_note">No Yangon withdrawal logged yet — nothing earmarked.</div>
+      <div class="chart-cap" id="rm-ear-note">No Yangon withdrawal logged yet — nothing earmarked.</div>
     </div>
-    <details class="panel logdetails">
+    <details class="panel logdetails yangon-feature" hidden>
       <summary data-i18n="rm_log_yw">Yangon withdrawals</summary>
       <div class="empty" id="rm-yw-empty"><strong data-i18n="rm_none_yw_h">No Yangon withdrawal yet</strong><span data-i18n="rm_none_yw">When money is taken from the Yangon gem cash, it will be recorded here with its date.</span></div>
       <table class="log" id="rm-yw-table" hidden>
         <thead><tr>
           <th data-i18n="rm_th_date">Date</th><th data-i18n="rm_th_amount">Amount</th>
-          <th data-i18n="rm_th_invested">Invested</th><th data-i18n="rm_th_rem">Remainder</th>
           <th data-i18n="rm_th_note">Note</th>
         </tr></thead>
         <tbody id="rm-yw-tbody"></tbody>
       </table>
     </details>
-    <details class="panel logdetails">
+    <details class="panel logdetails yangon-feature" hidden>
       <summary data-i18n="rm_log_sug">Suggested withdrawals</summary>
       <p class="chart-cap" data-i18n="rm_sug_note">Reference only — suggestions, not withdrawals.</p>
       <table class="log" id="rm-sug-table">
         <thead><tr>
           <th data-i18n="rm_th_month">Month</th><th data-i18n="rm_th_sug">Suggested</th>
+          <th data-i18n="rm_th_actual">Actual</th><th data-i18n="rm_th_remaining">Remaining</th>
         </tr></thead>
         <tbody id="rm-sug-tbody"></tbody>
       </table>
     </details>
     <details class="panel logdetails">
       <summary data-i18n="rm_log_acct">Remittance accounting</summary>
-      <div class="kv"><span class="k" data-i18n="rm_acct_credit">Total topped up by Shyam</span><span class="v mono" id="rm-acct-credit">$259.26</span></div>
+      <div class="kv"><span class="k" id="rm-acct-owed-lab">Balance owed to Shyam (actual)</span><span class="v mono" id="rm-acct-credit">$259.26</span></div>
+      <div class="kv"><span class="k" data-i18n="rm_acct_credit">Total topped up by Shyam (actual)</span><span class="v mono" id="rm-acct-fronted">$259.26</span></div>
+      <div class="chart-cap" id="rm-acct-note" data-i18n="rm_acct_note">Actual entries only — plan figures are not counted here.</div>
+      <div class="chart-cap" id="rm-pairing-flag" hidden></div>
       <div class="empty" id="rm-acct-empty"><strong data-i18n="rm_acct_empty_h">No remittance logged yet</strong><span data-i18n="rm_acct_empty">When a remittance is logged, it will be recorded here with its date.</span></div>
       <table class="log" id="rm-acct-table" hidden>
         <thead><tr>
@@ -558,7 +587,7 @@
     </details>
     <details class="panel logdetails">
       <summary><span data-i18n="rm_form_h">Log a record</span></summary>
-      <form class="rm-form" id="form-yw">
+      <form class="rm-form yangon-feature" id="form-yw" hidden>
         <h3 data-i18n="rm_f_yw_h">Log a Yangon withdrawal</h3>
         <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
         <label><span data-i18n="rm_f_date">Date</span><input name="date" type="date" required></label>
@@ -566,7 +595,7 @@
         <div><button class="btn-gold" type="submit" data-i18n="rm_f_submit">Record</button></div>
         <p class="form-status" id="form-yw-status" role="status"></p>
       </form>
-      <div class="rm-form-sep"></div>
+      <div class="rm-form-sep yangon-feature" hidden></div>
       <form class="rm-form" id="form-rl">
         <h3 data-i18n="rm_f_rl_h">Log a remittance</h3>
         <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
@@ -580,12 +609,29 @@
         <div><button class="btn-gold" type="submit" data-i18n="rm_f_submit">Record</button></div>
         <p class="form-status" id="form-rl-status" role="status"></p>
       </form>
+      <div class="rm-form-sep yangon-feature" hidden></div>
+      <form class="rm-form yangon-feature" id="form-ep" hidden>
+        <h3 data-i18n="rm_f_ep_h">Log matching investment</h3>
+        <label><span data-i18n="rm_f_amt">Amount (USD)</span><input name="amount" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
+        <label><span data-i18n="rm_f_date">Date</span><input name="date" type="date" required></label>
+        <label><span data-i18n="rm_f_note">Note</span><input name="note" type="text" autocomplete="off"></label>
+        <div><button class="btn-gold" type="submit" data-i18n="rm_f_submit">Record</button></div>
+        <p class="form-status" id="form-ep-status" role="status"></p>
+      </form>
     </details>
   </section>
 
 </div>
 
 <!-- ================= FULL-SCREEN CHART ================= -->
+<nav class="bottomnav" aria-label="Sections">
+  <button data-open="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span data-i18n="nav_home">Home</span></button>
+  <button data-open="quotron"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3"/><path d="M7 15v6"/><rect x="4.5" y="6" width="5" height="9" rx="1"/><path d="M17 2v4"/><path d="M17 15v5"/><rect x="14.5" y="6" width="5" height="9" rx="1"/></svg><span data-i18n="nav_quotron">Daily price chart</span></button>
+  <button data-open="options"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5"/><path d="M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 7 4 5"/></svg><span data-i18n="nav_options">Call / put contracts</span></button>
+  <button data-open="account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.6 4.5-5.5 8-5.5s6.5 1.9 8 5.5"/></svg><span data-i18n="nav_account">Account</span></button>
+  <button data-open="remittance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span data-i18n="nav_remittance">Remittance</span></button>
+</nav>
+
 <div id="fs-chart-overlay" hidden>
   <div class="fs-top">
     <button class="backbtn" id="fs-back" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span data-i18n="back">Back to Home</span></button>
@@ -608,7 +654,7 @@
   <div class="legend fs-legend">
     <span><b style="background:var(--up)"></b><span data-i18n="lg_close">Daily close</span></span>
     <span><b style="background:var(--amber)"></b><span data-i18n="lg_cost">Your avg cost $71.64</span></span>
-    <span><b style="background:var(--blue)"></b><span data-i18n="lg_adjcost">Adjusted cost $67.40</span></span>
+    <span><b style="background:var(--blue)"></b><span data-i18n="lg_adjcost">Adjusted cost $66.97</span></span>
   </div>
 </div>
 
@@ -622,7 +668,17 @@
      Empty = use the baked-in snapshot below (correct as of Dec 2026). When the
      feed is deployed, paste its /exec URL here. */
   var REMIT_FEED_URL = 'https://script.google.com/macros/s/AKfycbzq4wIDlo8cWYvxbr812RwwT0OtqOX9AkpK4FL12LiDKi445D7sEuU_OZ0IR76LYrZCmg/exec';
-  var REFRESH_MS = 15*60*1000;
+  /* shared secret for the log-form POSTs; the same value is checked in
+     syfe-remittance-feed.gs — ship/rotate the two together */
+  var LOG_TOKEN = '57bad5e1a16f10fa2504a9f1e196bdd534feb3d02f2dc789';
+  var REFRESH_MS = 5*60*1000;
+  /* build version: bump together with version.json on EVERY build and upload
+     both files together; the page checks version.json and reloads itself
+     when a newer build is live, so no manual refresh is needed */
+  var BUILD_VERSION = '2026.12.23.19';
+  /* Yangon/gem features hidden for now (gem money arriving in Singapore);
+     set true to restore suggested card, earmark panel/forms, gem card and logs. */
+  var SHOW_YANGON_FEATURES = false;
   var curLang = 'my';
 
   /* baked-in daily candles (OHLC), oldest first — replaced by the feed's full history on load */
@@ -644,55 +700,377 @@
   /* baked-in trades / holdings / cash, in the data:application/json;base64,ewogInRyYWRlcyI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJQdXQiLAogICAic3RyaWtlIjogNjkuMCwKICAgImV4cGlyeSI6ICIyMDI2LTEwLTA5IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuOTEsCiAgICJncm9zcyI6IDI3My4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTEyIiwKICAgInR5cGUiOiAiUHV0IiwKICAgInN0cmlrZSI6IDcyLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMC0xNiIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAxLjcsCiAgICJncm9zcyI6IDUxMC4wLAogICAiZmVlcyI6IDAuMTYsCiAgICJvdXRjb21lIjogIkFzc2lnbmVkIFx1MjAxNCAzMDAgc2hhcmVzIEAgJDcyIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTIyIiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3MC4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTAtMjMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC4xOCwKICAgImdyb3NzIjogNTQuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yNiIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNzIuMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTA2IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuODcsCiAgICJncm9zcyI6IDI2MS4wLAogICAiZmVlcyI6IDAuMTUsCiAgICJvdXRjb21lIjogIkV4cGlyZWQgd29ydGhsZXNzIgogIH0sCiAgewogICAiZGF0ZSI6ICIyMDI2LTExLTA5IiwKICAgInR5cGUiOiAiQ2FsbCIsCiAgICJzdHJpa2UiOiA3Mi4wLAogICAiZXhwaXJ5IjogIjIwMjYtMTEtMTMiLAogICAibG90cyI6IDMsCiAgICJwcmVtaXVtIjogMC40NSwKICAgImdyb3NzIjogMTM1LjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTEtMTYiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDczLjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMS0yMCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjM1LAogICAiZ3Jvc3MiOiAxMDUuMCwKICAgImZlZXMiOiAwLjE1LAogICAib3V0Y29tZSI6ICJFeHBpcmVkIHdvcnRobGVzcyIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMS0yNyIsCiAgICJ0eXBlIjogIkNhbGwiLAogICAic3RyaWtlIjogNjguMCwKICAgImV4cGlyeSI6ICIyMDI2LTExLTI3IiwKICAgImxvdHMiOiAzLAogICAicHJlbWl1bSI6IDAuMDcsCiAgICJncm9zcyI6IDIwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfSwKICB7CiAgICJkYXRlIjogIjIwMjYtMTItMDEiLAogICAidHlwZSI6ICJDYWxsIiwKICAgInN0cmlrZSI6IDY4LjAsCiAgICJleHBpcnkiOiAiMjAyNi0xMi0wNCIsCiAgICJsb3RzIjogMywKICAgInByZW1pdW0iOiAwLjIsCiAgICJncm9zcyI6IDYwLjAsCiAgICJmZWVzIjogMC4xNSwKICAgIm91dGNvbWUiOiAiRXhwaXJlZCB3b3J0aGxlc3MiCiAgfQogXSwKICJzaGFyZXMiOiBbCiAgewogICAiZGF0ZSI6ICIyMDI2LTEwLTE2IiwKICAgInR5cGUiOiAiUHV0IiwKICAgInNoYXJlcyI6IDMwMCwKICAgInByaWNlIjogNzIuMCwKICAgImFtb3VudCI6IDIxNjAwLjAsCiAgICJub3RlIjogIlB1dCBhc3NpZ25lZCBAICQ3MiIKICB9LAogIHsKICAgImRhdGUiOiAiMjAyNi0xMC0yMSIsCiAgICJ0eXBlIjogIkJ1eSIsCiAgICJzaGFyZXMiOiAzNCwKICAgInByaWNlIjogNjguNSwKICAgImFtb3VudCI6IDIzMjkuMCwKICAgIm5vdGUiOiAiQm91Z2h0IEAgJDY4LjUwIgogIH0KIF0sCiAiY2FzaCI6IFsKICB7CiAgICJkYXRlIjogIjIwMjYtMTAtMDciLAogICAidHlwZSI6ICJEZXBvc2l0IiwKICAgImFtb3VudCI6IDIzMTg2LjkzLAogICAibm90ZSI6ICJJbml0aWFsIGZ1bmRpbmcgXHUyMDE0IHNpbmdsZSBkZXBvc2l0IgogIH0KIF0sCiAidG90YWxzIjogewogICJncm9zcyI6IDE0MTguMCwKICAiZmVlcyI6IDEuMjEsCiAgIm5ldCI6IDE0MTYuNzksCiAgInRyYWRlQ291bnQiOiA4LAogICJzaGFyZXMiOiAzMzQsCiAgInNoYXJlc0Nvc3QiOiAyMzkyOS4wLAogICJkZXBvc2l0cyI6IDIzMTg2LjkzLAogICJ3aXRoZHJhd2FscyI6IDAsCiAgImNhc2hEZXJpdmVkIjogNjc0LjcyLAogICJyZWFsaXNlZCI6IDAuMCwKICAicHJlbWl1bUNhc2giOiA2NzQuNzIKIH0sCiAidXBkYXRlZEF0IjogIjIwMjYtMTItMjBUMTE6MTE6MzQuMDAwWiIKfQ== shape */
   var TD = {
     trades:[
-      {date:'2026-12-01',type:'Call',strike:68,expiry:'2026-12-04',lots:3,gross:60,fees:0.15,outcome:'Expired worthless'},
-      {date:'2026-11-27',type:'Call',strike:68,expiry:'2026-11-27',lots:3,gross:20,fees:0.15,outcome:'Expired worthless'},
-      {date:'2026-11-16',type:'Call',strike:73,expiry:'2026-11-20',lots:3,gross:105,fees:0.15,outcome:'Expired worthless'},
-      {date:'2026-11-09',type:'Call',strike:72,expiry:'2026-11-13',lots:3,gross:135,fees:0.15,outcome:'Expired worthless'},
-      {date:'2026-10-26',type:'Call',strike:72,expiry:'2026-11-06',lots:3,gross:261,fees:0.15,outcome:'Expired worthless'},
-      {date:'2026-10-22',type:'Call',strike:70,expiry:'2026-10-23',lots:3,gross:54,fees:0.15,outcome:'Expired worthless'},
-      {date:'2026-10-12',type:'Put',strike:72,expiry:'2026-10-16',lots:3,gross:510,fees:0.16,outcome:'Assigned — 300 shares @ $72'},
-      {date:'2026-10-07',type:'Put',strike:69,expiry:'2026-10-09',lots:3,gross:273,fees:0.15,outcome:'Expired worthless'}
+      {ticker:'UBER',date:'2026-12-22',type:'Call',strike:68,expiry:'2027-01-29',lots:3,gross:144,fees:0.15,outcome:''},
+      {ticker:'UBER',date:'2026-12-01',type:'Call',strike:68,expiry:'2026-12-04',lots:3,gross:60,fees:0.15,outcome:'Expired worthless'},
+      {ticker:'UBER',date:'2026-11-27',type:'Call',strike:68,expiry:'2026-11-27',lots:3,gross:20,fees:0.15,outcome:'Expired worthless'},
+      {ticker:'UBER',date:'2026-11-16',type:'Call',strike:73,expiry:'2026-11-20',lots:3,gross:105,fees:0.15,outcome:'Expired worthless'},
+      {ticker:'UBER',date:'2026-11-09',type:'Call',strike:72,expiry:'2026-11-13',lots:3,gross:135,fees:0.15,outcome:'Expired worthless'},
+      {ticker:'UBER',date:'2026-10-26',type:'Call',strike:72,expiry:'2026-11-06',lots:3,gross:261,fees:0.15,outcome:'Expired worthless'},
+      {ticker:'UBER',date:'2026-10-22',type:'Call',strike:70,expiry:'2026-10-23',lots:3,gross:54,fees:0.15,outcome:'Expired worthless'},
+      {ticker:'UBER',date:'2026-10-12',type:'Put',strike:72,expiry:'2026-10-16',lots:3,gross:510,fees:0.16,outcome:'Assigned — 300 shares @ $72'},
+      {ticker:'UBER',date:'2026-10-07',type:'Put',strike:69,expiry:'2026-10-09',lots:3,gross:273,fees:0.15,outcome:'Expired worthless'}
     ],
     shareBuys:[
-      {date:'2026-10-16',type:'Put',shares:300,price:72,amount:21600},
-      {date:'2026-10-21',type:'Buy',shares:34,price:68.5,amount:2329}
+      {ticker:'UBER',date:'2026-10-16',type:'Put',shares:300,price:72,amount:21600},
+      {ticker:'UBER',date:'2026-10-21',type:'Buy',shares:34,price:68.5,amount:2329}
     ],
+    cashRows:[{date:'2026-10-07',type:'Deposit',amount:23186.93,purpose:'Investment'}],
     fundedDate:'2026-10-07',
-    totals:{gross:1418,fees:1.21,net:1416.79,shares:334,sharesCost:23929,deposits:23186.93,withdrawals:0,cash:674.72,premiumCash:674.72}
+    totals:{gross:1562,fees:1.36,net:1560.64,shares:334,sharesCost:23929,deposits:23186.93,withdrawals:0,cash:818.57,premiumCash:818.57,investmentCash:0,totalCash:818.57,realised:0}
   };
-  /* baked-in remittance snapshot (Dec 2026, from the Hub Log sheet's Remittance
-     tab) — replaced by the remittance feed once REMIT_FEED_URL is set.
-     Future months show the sheet's projections; premium null = not yet entered. */
-  /* baked-in remittance snapshot (Dec 2026, from the Hub Log sheet's Remittance
-     tab, read 9 Dec 2026) — replaced by the remittance feed once REMIT_FEED_URL
-     is set. Future months show the sheet's projections; premium null = not
-     yet entered. Gem proceeds are $4,300 in the sheet ("exact figure to
-     confirm — north of $4,000"), so gemConfirmed is false until the user
-     confirms it. yangonWithdrawals is empty (no Yangon withdrawal yet);
-     remitLog holds only the actual WU seed — the December matching
-     investment has not happened yet, so the accounting total tallies
-     with the log actuals ($259.26), not the ledger plan ($440.15). */
+  /* baked-in remittance snapshot (build 2026.12.22.8, actuals only) —
+     replaced by the remittance feed once it answers. Ledger Dec 2026 –
+     Dec 2027: suggestedYangon is the plan (allowance − WU USD); every
+     actual column is 0 except December's fronted WU credit ($259.26),
+     so owed stays $259.26 and the gem balance stays $4,300 in every
+     month until an actual draw is logged. Gem proceeds stay $4,300
+     in the sheet (build .10: card shows heading and figure only).
+     yangonWithdrawals / earmarkPool are empty; remitLog holds only the
+     actual WU seed. suggested is null — derived from the ledger. */
   var RM = {
     setup:{gemProceeds:4300, allowance:500, wuSgd:350, sgdPerUsd:1.35, wuUntil:'2027-04'},
-    summary:{gemBalance:4059.26, monthsLeft:16.9, owedToHim:440.15, totalWuShortfall:0, latestPremium:59.85, latestTopup:440.15},
+    summary:{gemBalance:4300, monthsLeft:8.6, owedToHim:259.26, totalFronted:259.26,
+      totalRepaid:0, totalWuShortfall:0, latestPremium:59.85, latestTopup:259.26,
+      gemOverdrawn:false},
     ledger:[
-      {month:'2026-12', premium:59.85, wuSgd:350, wuUsd:259.26, invested:240.74, topup:440.15, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:4059.26, monthsLeft:16.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-01', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3818.52, monthsLeft:15.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-02', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3577.78, monthsLeft:14.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-03', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3337.04, monthsLeft:13.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-04', premium:null, wuSgd:350, wuUsd:259.26, invested:240.74, topup:0, excess:0, owed:440.15, yangonSpent:240.74, gemBalance:3096.30, monthsLeft:12.9, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-05', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:2596.30, monthsLeft:5.2, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
-      {month:'2027-06', premium:null, wuSgd:0, wuUsd:0, invested:500, topup:0, excess:0, owed:440.15, yangonSpent:500, gemBalance:2096.30, monthsLeft:4.2, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0}
+      {month:'2026-12', premium:59.85, wuSgd:350, wuUsd:259.26, suggestedYangon:240.74, invested:240.74, actualFronted:259.26, topup:259.26, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-01', premium:null, wuSgd:350, wuUsd:259.26, suggestedYangon:240.74, invested:240.74, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-02', premium:null, wuSgd:350, wuUsd:259.26, suggestedYangon:240.74, invested:240.74, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-03', premium:null, wuSgd:350, wuUsd:259.26, suggestedYangon:240.74, invested:240.74, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-04', premium:null, wuSgd:350, wuUsd:259.26, suggestedYangon:240.74, invested:240.74, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-05', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-06', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-07', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-08', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-09', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-10', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-11', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0},
+      {month:'2027-12', premium:null, wuSgd:0, wuUsd:0, suggestedYangon:500, invested:500, actualFronted:0, topup:0, actualRepayment:0, excess:0, owedToHim:259.26, owed:259.26, yangonSpent:0, gemBalance:4300, monthsLeft:8.6, wuRate:null, marketRate:null, wuShortfall:0, cumWuShortfall:0}
     ],
     gemConfirmed:false,
     premiumCash:null,
-    withdrawals:0,
+    investmentCash:null,
+    totalCash:null,
+    cashPools:null,
+    withdrawals:null,
     yangonWithdrawals:[],
     remitLog:[{ref:'seed-wu-20261203', date:'2026-12-03', month:'2026-12', kind:'credit', amount:259.26, note:'WU SGD 350 sent from own savings', balance:259.26}],
-    suggested:null
+    suggested:null,
+    earmarkPool:[],
+    earmark:{drawn:0, invested:0, remainder:0, investedAhead:0},
+    pairing:{cashWithdrawals:0, remitDebitRepayment:0, mismatch:false}
   };
   var OUT_MY = {'Open':'ဖွင့်ထားဆဲ','Expired worthless':'စာချုပ်သက်တမ်းကုန်','Outcome pending':'အပြီးသတ်ရလဒ် စောင့်နေဆဲ','Assigned — 300 shares @ $72':'ပစ်စျေးအဝယ်မိ · ရှယ်ယာ ၃၀၀ @ $72'};
   function typeMy(t){ return t==='Put' ? 'ပစ်စျေး' : 'ခေါ်စျေး'; }
+
+  /* ---------- multi-holding state ----------
+     Positions are computed from the share rows + option trades, grouped by
+     ticker (blank ticker = UBER, for rows logged before the Ticker column
+     existed). Net premiums are allocated to the ticker they were sold on.
+     Sell/Called rows remove shares and remove cost basis in proportion to
+     the shares sold. Cash is two pools (build .8, computeCashPools):
+     premium cash (options income; drives the $500 readiness) and
+     investment cash / dry powder (investment deposits + sale proceeds
+     incl. realised gain, awaiting purchase; never remittable).
+     Premium + investment = deposits + net premiums - buys/assignments
+     + sale proceeds - withdrawals at all times. */
+  var SEL_TICKER = 'UBER';
+  var PRICES = { UBER: PRICE };
+  var OPT_FILTER = 'ALL';
+  var HOLD_COLS = ['#d9a441','#7fb3d5','#5ea58f','#b39ddb','#e07a5f','#5ea58f','#d9a441','#a49f92'];
+  function tickerOf(v){ var t=String(v==null?'':v).trim().toUpperCase(); return t || 'UBER'; }
+  /* Two-pool cash (build 2026.12.22.8). Chronological events across
+     Cash rows, option trades (net premium by sale date) and share rows.
+     Same-date order: deposits, premiums, sale proceeds, buys/assignments,
+     withdrawals (sheet order within each kind) — so money arriving that
+     day funds that day's buy. Rules:
+     - Cash Purpose column: 'Investment' or 'Premium'. Blank/unknown
+       defaults: Deposit = Investment, Withdrawal = Premium (an unknown
+       non-blank tag is counted in unknownPurpose and flagged).
+     - Net option premiums -> premium cash. Sale/Called proceeds
+       (principal + realised gain) -> investment cash, automatically.
+     - Buys / put assignments draw investment cash first; only the
+       excess draws premium cash (the matching-investment case).
+     - Withdrawals draw their tagged pool.
+     Negative pools are allowed and flagged, never clamped, so the
+     identity premium + investment = deposits + net premiums - net buy
+     cost - withdrawals always holds. Flags fire on the CURRENT (final)
+     balance only; the intra-history minimum of each pool is reported
+     in the breakdown for audit but does not flag on its own (real
+     history never went negative: after the $742.07 buy excess on
+     21 Oct 2026 premium cash stood at $40.62, then premiums rebuilt
+     it to $674.72; the 22 Dec 2026 sale took it to $818.57). The feed
+     (syfe-remittance-feed.gs v6) applies identical rules.
+     EarmarkPool is a separate tracking ledger vs Yangon draws; this
+     split is where the cash sits. A matching buy logged in EarmarkPool
+     should correspond to buyFromPremium here — the two never add. */
+  function purposeOf(c){
+    var t=String(c.purpose==null?'':c.purpose).trim().toLowerCase();
+    if(t.indexOf('invest')===0) return 'investment';
+    if(t.indexOf('prem')===0) return 'premium';
+    return null;
+  }
+  function computeCashPools(cashRows, trades, shareEffects){
+    var events=[], unknownPurpose=0;
+    (cashRows||[]).forEach(function(c,i){
+      var lt=String(c.type||'').trim().toLowerCase();
+      if(lt!=='deposit' && lt!=='withdrawal') return;
+      var pool=purposeOf(c);
+      if(!pool){
+        if(String(c.purpose==null?'':c.purpose).trim()) unknownPurpose++;
+        pool=(lt==='deposit')?'investment':'premium';
+      }
+      events.push({date:String(c.date||''), pri:(lt==='deposit'?0:4), seq:i,
+        kind:lt, pool:pool, amount:+c.amount||0});
+    });
+    (trades||[]).forEach(function(t,i){
+      events.push({date:String(t.date||''), pri:1, seq:i, kind:'premium',
+        amount:(+t.gross||0)-(+t.fees||0)});
+    });
+    (shareEffects||[]).forEach(function(e,i){
+      events.push({date:String(e.date||''), pri:(e.kind==='sale'?2:3),
+        seq:(e.seq!=null?e.seq:i), kind:e.kind, amount:+e.amount||0,
+        realised:+e.realised||0});
+    });
+    events.sort(function(x,y){
+      if(x.date!==y.date) return x.date<y.date?-1:1;
+      if(x.pri!==y.pri) return x.pri-y.pri;
+      return x.seq-y.seq;
+    });
+    var prem=0, inv=0, minPrem=0, minInv=0;
+    var depInv=0, depPrem=0, wdInv=0, wdPrem=0, netPrem=0;
+    var buys=0, buyFromInv=0, buyFromPrem=0, proceeds=0, realised=0;
+    events.forEach(function(e){
+      if(e.kind==='deposit'){
+        if(e.pool==='investment'){ inv+=e.amount; depInv+=e.amount; }
+        else { prem+=e.amount; depPrem+=e.amount; }
+      } else if(e.kind==='withdrawal'){
+        if(e.pool==='investment'){ inv-=e.amount; wdInv+=e.amount; }
+        else { prem-=e.amount; wdPrem+=e.amount; }
+      } else if(e.kind==='premium'){
+        prem+=e.amount; netPrem+=e.amount;
+      } else if(e.kind==='sale'){
+        inv+=e.amount; proceeds+=e.amount; realised+=e.realised;
+      } else if(e.kind==='buy'){
+        buys+=e.amount;
+        var fromInv=Math.min(Math.max(inv,0), e.amount);
+        inv-=fromInv; buyFromInv+=fromInv;
+        var excess=e.amount-fromInv;
+        prem-=excess; buyFromPrem+=excess;
+      }
+      if(prem<minPrem) minPrem=prem;
+      if(inv<minInv) minInv=inv;
+    });
+    var deposits=depInv+depPrem, withdrawals=wdInv+wdPrem;
+    var buyCostNet=buys-proceeds;
+    var identityTotal=deposits+netPrem-buyCostNet-withdrawals;
+    var premiumCash=round2(prem), investmentCash=round2(inv);
+    var totalCash=round2(prem+inv);
+    return {
+      premiumCash:premiumCash, investmentCash:investmentCash,
+      totalCash:totalCash,
+      deposits:round2(deposits), depositsInvestment:round2(depInv),
+      depositsPremium:round2(depPrem),
+      withdrawals:round2(withdrawals),
+      withdrawalsInvestment:round2(wdInv),
+      withdrawalsPremium:round2(wdPrem),
+      netPremiums:round2(netPrem), buysTotal:round2(buys),
+      buyFromInvestment:round2(buyFromInv),
+      buyFromPremium:round2(buyFromPrem),
+      saleProceeds:round2(proceeds), realised:round2(realised),
+      buyCostNet:round2(buyCostNet),
+      identityTotal:round2(identityTotal),
+      identityDiff:round2(totalCash-identityTotal),
+      minPremiumCash:round2(minPrem), minInvestmentCash:round2(minInv),
+      unknownPurpose:unknownPurpose,
+      flags:{
+        premiumNegative:premiumCash<-0.005,
+        investmentNegative:investmentCash<-0.005,
+        totalNegative:totalCash<-0.005,
+        unknownPurpose:unknownPurpose>0,
+        identityOk:Math.abs(totalCash-identityTotal)<=0.005
+      }
+    };
+  }
+  function computePositions(){
+    var byTicker={}, order=[];
+    function pos(ticker){
+      if(!byTicker[ticker]){
+        byTicker[ticker]={ticker:ticker,shares:0,cost:0,netPremiums:0,grossPremiums:0,fees:0,tradeCount:0,color:HOLD_COLS[order.length % HOLD_COLS.length]};
+        order.push(ticker);
+      }
+      return byTicker[ticker];
+    }
+    /* Share rows in date order (sheet order breaks ties). Only Buy/Put add
+       shares and only Sell/Called remove them; any other Type is ignored.
+       A sale larger than the holding is clamped to the shares held: basis
+       and proceeds count pro-rata for the shares held, the excess is
+       ignored. The feed (syfe-remittance-feed.gs) applies identical rules. */
+    var buyCostNet=0, realised=0, shareEffects=[];
+    (TD.shareBuys||[]).map(function(b,i){ return {b:b,i:i}; })
+      .sort(function(x,y){
+        var dx=String(x.b.date||''), dy=String(y.b.date||'');
+        return dx<dy?-1:(dx>dy?1:x.i-y.i);
+      })
+      .forEach(function(x){
+        var b=x.b;
+        var lt=String(b.type||'').trim().toLowerCase();
+        if(lt!=='buy' && lt!=='put' && lt!=='sell' && lt!=='called') return;
+        var sh=+b.shares||0, amt=+b.amount||0;
+        if(!(sh>0)) return;
+        if(amt<0) amt=0;
+        var p=pos(tickerOf(b.ticker));
+        if(lt==='sell' || lt==='called'){
+          var sold=Math.min(sh, p.shares);
+          if(sold<=0) return;
+          var basis=p.shares>0 ? (p.cost/p.shares)*sold : 0;
+          var proceeds=amt*(sold/sh);
+          realised += proceeds - basis;
+          p.shares -= sold;
+          p.cost -= basis;
+          buyCostNet -= proceeds;
+          shareEffects.push({date:b.date, kind:'sale', amount:proceeds,
+            realised:proceeds-basis, seq:x.i});
+        } else {
+          p.shares += sh;
+          p.cost += amt;
+          buyCostNet += amt;
+          shareEffects.push({date:b.date, kind:'buy', amount:amt, seq:x.i});
+        }
+      });
+    var gross=0, fees=0;
+    (TD.trades||[]).forEach(function(t){
+      var p=pos(tickerOf(t.ticker));
+      var g=+t.gross||0, f=+t.fees||0;
+      gross+=g; fees+=f;
+      p.grossPremiums+=g; p.fees+=f; p.netPremiums+=g-f; p.tradeCount++;
+    });
+    var deposits=0, withdrawals=0, firstDeposit=null;
+    (TD.cashRows||[]).forEach(function(c){
+      var lt=String(c.type||'').trim().toLowerCase();
+      if(lt==='deposit'){ deposits+=(+c.amount||0); if(!firstDeposit) firstDeposit=c.date; }
+      else if(lt==='withdrawal'){ withdrawals+=(+c.amount||0); }
+    });
+    if(firstDeposit) TD.fundedDate=firstDeposit;
+    var net=round2(gross-fees);
+    /* only holdings still held are shown; a sold-out or trade-only ticker
+       never appears as a zero-share holding */
+    var positions=[];
+    order.forEach(function(ticker){
+      var p=byTicker[ticker];
+      if(!(p.shares>0)) return;
+      p.cost=round2(p.cost);
+      p.netPremiums=round2(p.netPremiums);
+      p.avgCost=p.cost/p.shares;
+      p.adjustedCost=(p.cost-p.netPremiums)/p.shares;
+      positions.push(p);
+    });
+    TD.positions=positions;
+    var totalShares=0, totalCost=0;
+    positions.forEach(function(p){ totalShares+=p.shares; totalCost+=p.cost; });
+    /* two-pool cash: premium (options income, $500 readiness) +
+       investment (dry powder / sale proceeds, stays invested).
+       cash/totalCash is the sum and keeps the old identity:
+       deposits + net premiums - buys + sale proceeds - withdrawals. */
+    var pools=computeCashPools(TD.cashRows, TD.trades, shareEffects);
+    TD.totals={ gross:round2(gross), fees:round2(fees), net:net,
+      shares:totalShares, sharesCost:round2(totalCost),
+      deposits:round2(deposits), withdrawals:round2(withdrawals),
+      depositsInvestment:pools.depositsInvestment,
+      depositsPremium:pools.depositsPremium,
+      withdrawalsInvestment:pools.withdrawalsInvestment,
+      withdrawalsPremium:pools.withdrawalsPremium,
+      cash:pools.totalCash, totalCash:pools.totalCash,
+      premiumCash:pools.premiumCash, investmentCash:pools.investmentCash,
+      cashPools:pools, realised:round2(realised) };
+    var selHeld=positions.some(function(p){ return p.ticker===SEL_TICKER; });
+    if(!selHeld && positions.length) SEL_TICKER=positions[0].ticker;
+    return positions;
+  }
+  function posOf(ticker){
+    var ps=TD.positions||[];
+    for(var i=0;i<ps.length;i++) if(ps[i].ticker===ticker) return ps[i];
+    return {ticker:ticker,shares:0,cost:0,netPremiums:0,avgCost:null,adjustedCost:null,color:HOLD_COLS[0]};
+  }
+  function priceOf(ticker){ return PRICES[ticker]||null; }
+  function holdingValue(p){
+    var pr=priceOf(p.ticker);
+    return (pr && typeof pr.price==='number') ? round2(p.shares*pr.price) : round2(p.cost);
+  }
+  function knownTickers(){
+    return (TD.positions||[]).map(function(p){ return p.ticker; });
+  }
+  function tradeTickers(){
+    var seen={}, out=[];
+    (TD.trades||[]).forEach(function(t){ var tk=tickerOf(t.ticker); if(!seen[tk]){ seen[tk]=1; out.push(tk); } });
+    return out;
+  }
+  function filteredTrades(){
+    if(OPT_FILTER==='ALL') return TD.trades;
+    return TD.trades.filter(function(t){ return tickerOf(t.ticker)===OPT_FILTER; });
+  }
+  function selectTicker(ticker){
+    SEL_TICKER=ticker;
+    if(PRICES[ticker]) PRICE=PRICES[ticker];
+    FS.initialized=false; FS.range=null; FS.start=0; FS.end=0; FS.pinnedRight=true;
+    applyData();
+    maybeLoadNewTickers();
+  }
+  function renderHoldings(){
+    var panel=document.getElementById('holdings-panel');
+    if(panel) panel.hidden=(TD.positions||[]).length<2;
+    var el=document.getElementById('holdings-list'); if(!el) return;
+    el.innerHTML=(TD.positions||[]).map(function(p){
+      var pr=priceOf(p.ticker);
+      var val=holdingValue(p);
+      var pl=round2(val-p.cost);
+      var plPct=p.cost? (pl/p.cost*100) : 0;
+      var priceTxt=(pr && typeof pr.price==='number') ? fmt$(pr.price) : '—';
+      var sub=L(p.shares+' shares · avg cost '+(p.avgCost!=null?fmt$(p.avgCost):'—')+' · price '+priceTxt,
+                'ရှယ်ယာ '+myDigits(p.shares)+' · ပျမ်းမျှဝယ်စျေး '+(p.avgCost!=null?fmt$(p.avgCost):'—')+' · စျေး '+priceTxt);
+      return '<button class="hold-row" type="button" data-holding="'+escHtml(p.ticker)+'">'+
+        '<span class="hold-dot" style="background:'+p.color+'"></span>'+
+        '<span class="hold-main"><span class="hold-tick">'+escHtml(p.ticker)+'</span>'+
+        '<span class="hold-sub" style="display:block">'+escHtml(sub)+'</span></span>'+
+        '<span class="hold-val"><span class="hv mono">'+fmt$(val)+'</span>'+
+        '<span class="hp mono '+(pl<0?'down':'up')+'" style="display:block">'+fmtSign$(pl)+' · '+fmtPct(plPct,1)+'</span></span>'+
+        '</button>';
+    }).join('');
+    el.querySelectorAll('[data-holding]').forEach(function(b){
+      b.addEventListener('click', function(){
+        selectTicker(b.getAttribute('data-holding'));
+        show('quotron');
+      });
+    });
+  }
+  function renderTickerSelectors(){
+    var tickers=knownTickers();
+    var q=document.getElementById('q-tickers');
+    if(q){
+      q.hidden = tickers.length<2;
+      q.innerHTML=tickers.map(function(tk){
+        return '<button type="button" data-qticker="'+escHtml(tk)+'" aria-pressed="'+(tk===SEL_TICKER?'true':'false')+'">'+escHtml(tk)+'</button>';
+      }).join('');
+      q.querySelectorAll('[data-qticker]').forEach(function(b){
+        b.addEventListener('click', function(){ selectTicker(b.getAttribute('data-qticker')); });
+      });
+    }
+    var tt=tradeTickers();
+    var of=document.getElementById('opt-filter');
+    if(of){
+      of.hidden = tt.length<2;
+      var opts=['ALL'].concat(tt);
+      of.innerHTML=opts.map(function(tk){
+        var lab = tk==='ALL' ? tr('opt_all','All') : tk;
+        return '<button type="button" data-optfilter="'+escHtml(tk)+'" aria-pressed="'+(tk===OPT_FILTER?'true':'false')+'">'+escHtml(lab)+'</button>';
+      }).join('');
+      of.querySelectorAll('[data-optfilter]').forEach(function(b){
+        b.addEventListener('click', function(){ OPT_FILTER=b.getAttribute('data-optfilter'); applyData(); });
+      });
+    }
+  }
+  computePositions();
+
 
   /* ---------- formatting helpers ---------- */
   function commas(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g,','); }
@@ -749,7 +1127,8 @@
 
   var tbody = document.querySelector('#trade-table tbody');
   function renderTrades(){
-    var rows = TD.trades.slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
+    var multi = tradeTickers().length>1;
+    var rows = filteredTrades().slice().sort(function(a,b){ return a.date<b.date?1:(a.date>b.date?-1:0); });
     tbody.innerHTML = rows.map(function(t){
       var oc = deriveOutcome(t);
       var out = (curLang==='my' && OUT_MY[oc.text]) ? OUT_MY[oc.text] : oc.text;
@@ -757,6 +1136,7 @@
       var contract = curLang==='my'
         ? typeMy(t.type)+' '+myDigits(t.strike)+'$ - '+fmtContractExpiryMy(t.expiry)
         : t.type+' $'+t.strike+' · exp '+fmtDateShort(t.expiry);
+      if(multi) contract = tickerOf(t.ticker)+' · '+contract;
       return '<tr><td data-k="'+th('th_date')+'">'+fmtDate(t.date)+'</td>'+
         '<td data-k="'+th('th_contract')+'"><strong>'+contract+'</strong> · '+lots+'</td>'+
         '<td data-k="'+th('th_premium')+'" class="mono">'+fmt$(t.gross)+'</td>'+
@@ -765,15 +1145,20 @@
   }
 
   /* ---------- remittance: four cards + earmarked funds + on-demand logs ----------
+     Actuals only (build 2026.12.21.7): plan figures are labelled as
+     suggested/reference and never counted as spent, fronted or owed.
      Card 1 — premium cash, from the options log (trades) minus withdrawals.
-     Card 2 — Yangon gem cash, from the sheet's Remittance summary; the log
-       underneath lists ACTUAL Yangon withdrawals only, so the suggested
-       amount on Card 4 is never counted twice.
-     Card 3 — the SGD 350 embassy remittance (WU), USD figure from the sheet.
-     Card 4 — this month's suggested Yangon withdrawal: allowance minus the
-       WU USD figure. Its log is suggestions only, never withdrawals.
-     The earmark strip totals the Yangon withdrawal log: earmarked, invested
-     in Syfe (whole shares only), and the remainder not yet invested. */
+     Card 2 — Yangon gem cash: setup.gemProceeds minus ACTUAL logged
+       Yangon withdrawals (may go negative if overdrawn — shown raw).
+       Heading and figure only.
+     Card 3 — the SGD 350 embassy remittance (WU) for the CURRENT
+       calendar month: the actual logged WU credit, or "not logged yet"
+       — never implied sent. After setup.wuUntil it reads SGD 0, ended.
+     Card 4 — suggested Yangon withdrawal remaining this month:
+       max(0, allowance − WU USD − actual drawn this month).
+     The earmark strip is a pool: drawn (actual Yangon withdrawals) vs
+       invested (legacy per-row invested + EarmarkPool matching
+       investments), remainder / invested-ahead, never below $0. */
   function fmtMonthLabel(ym){
     var p=String(ym).split('-'); if(p.length<2) return String(ym);
     var y=+p[0], m=+p[1]-1;
@@ -792,18 +1177,91 @@
     if(p.length<3) return String(iso||'');
     return p[2]+'/'+p[1];
   }
-  function rmLatest(){
-    var rows=RM.ledger||[];
-    for(var i=rows.length-1;i>=0;i--){ if(rows[i].premium!=null) return rows[i]; }
-    return rows[0]||null;
+  /* Test hook: window.__SYFE_TODAY__ = 'YYYY-MM-DD' overrides "today"
+     for the remittance calendar logic (headless tests only; harmless
+     in production — nothing sets it there). */
+  function rmTodayISO(){
+    var o=(typeof window!=='undefined' && window.__SYFE_TODAY__) || null;
+    if(typeof o==='string' && /^\d{4}-\d{2}-\d{2}$/.test(o)) return o;
+    return todayISO();
   }
-  /* suggested withdrawal per ledger month: allowance minus that month's WU USD.
-     Derived from the ledger (or sent by the feed); never counted as spent. */
+  /* Current ledger row by CALENDAR month (local), never by premium:
+     before the first ledger month -> first row, after the last -> last
+     row, a gap month -> the latest row at or before it. */
+  function rmCurrent(){
+    var rows=RM.ledger||[];
+    if(!rows.length) return null;
+    var cur=rmTodayISO().slice(0,7);
+    var pick=rows[0];
+    for(var i=0;i<rows.length;i++){
+      if(rows[i].month<=cur) pick=rows[i];
+      if(rows[i].month===cur) return rows[i];
+    }
+    return pick;
+  }
+  function rmSumMonth(rows, month, field){
+    var t=0;
+    (rows||[]).forEach(function(r){
+      if(String(r.date||'').slice(0,7)===month) t=round2(t+(+r[field]||0));
+    });
+    return t;
+  }
+  function rmDrawnTotal(){
+    var t=0;
+    (RM.yangonWithdrawals||[]).forEach(function(r){ t=round2(t+(+r.amount||0)); });
+    return t;
+  }
+  /* Earmark pool totals: prefer the feed's RM.earmark, else compute
+     drawn from actual Yangon withdrawals and invested from legacy
+     per-row invested plus EarmarkPool matching investments. */
+  function rmEarmark(){
+    var e=RM.earmark;
+    if(e && typeof e.drawn==='number' && typeof e.invested==='number'){
+      return {drawn:e.drawn, invested:e.invested,
+        remainder:Math.max(0, round2(e.drawn-e.invested)),
+        investedAhead:Math.max(0, round2(e.invested-e.drawn))};
+    }
+    var drawn=rmDrawnTotal(), invested=0;
+    (RM.yangonWithdrawals||[]).forEach(function(r){ invested=round2(invested+(+r.invested||0)); });
+    (RM.earmarkPool||[]).forEach(function(r){ invested=round2(invested+(+r.amount||0)); });
+    return {drawn:drawn, invested:invested,
+      remainder:Math.max(0, round2(drawn-invested)),
+      investedAhead:Math.max(0, round2(invested-drawn))};
+  }
+  /* Latest actual WU credit in a month (RemitLog credit whose note
+     mentions WU / Western Union / SGD), or null. */
+  function rmWuCredit(month){
+    var best=null;
+    (RM.remitLog||[]).forEach(function(r){
+      if(r.kind!=='credit') return;
+      if(String(r.date||'').slice(0,7)!==month) return;
+      if(!/WU|Western Union|SGD/i.test(String(r.note||''))) return;
+      if(!best || String(r.date)>=String(best.date)) best=r;
+    });
+    return best;
+  }
+  function rmLastWuCredit(){
+    var best=null;
+    (RM.remitLog||[]).forEach(function(r){
+      if(r.kind!=='credit') return;
+      if(!/WU|Western Union|SGD/i.test(String(r.note||''))) return;
+      if(!best || String(r.date)>=String(best.date)) best=r;
+    });
+    return best;
+  }
+  /* Suggested withdrawal per ledger month: max(0, allowance − WU USD),
+     with the ACTUAL amount drawn that month and what remains of the
+     suggestion. Derived here from ledger + actual log so it stays
+     consistent even against an older feed; reference only. */
   function rmSuggested(){
-    if(RM.suggested && RM.suggested.length) return RM.suggested;
     var allow=(RM.setup&&RM.setup.allowance!=null)?RM.setup.allowance:500;
+    var wuUntil=(RM.setup&&RM.setup.wuUntil)||null;
     return (RM.ledger||[]).map(function(r){
-      return {month:r.month, suggested:(r.wuUsd!=null)?round2(allow-r.wuUsd):null};
+      var wuUsd=(wuUntil && r.month>wuUntil) ? 0 : r.wuUsd;
+      var sug=(wuUsd!=null)?Math.max(0, round2(allow-wuUsd)):null;
+      var drawn=rmSumMonth(RM.yangonWithdrawals, r.month, 'amount');
+      return {month:r.month, suggested:sug, actualDrawn:drawn,
+        remaining:(sug!=null)?Math.max(0, round2(sug-drawn)):null};
     });
   }
   function renderYwLog(yw){
@@ -820,20 +1278,23 @@
     if(empty) empty.hidden=true;
     if(table) table.hidden=false;
     tb.innerHTML=yw.slice().sort(function(a,b){ return a.date<b.date?1:-1; }).map(function(r){
-      var inv=(+r.invested||0);
       return '<tr><td data-k="'+th('rm_th_date')+'">'+fmtDM(r.date)+'</td>'+
         '<td data-k="'+th('rm_th_amount')+'" class="mono">'+fmt$(r.amount)+'</td>'+
-        '<td data-k="'+th('rm_th_invested')+'" class="mono">'+fmt$(inv)+'</td>'+
-        '<td data-k="'+th('rm_th_rem')+'" class="mono">'+fmt$(round2((+r.amount||0)-inv))+'</td>'+
         '<td data-k="'+th('rm_th_note')+'">'+escHtml(r.note||'')+'</td></tr>';
     }).join('');
   }
-  function renderSugLog(){
+  function renderSugLog(curMonth){
     var tb=document.getElementById('rm-sug-tbody');
     if(!tb) return;
     tb.innerHTML=rmSuggested().map(function(r){
+      var future=r.month>curMonth;
+      var actual=future ? L('Plan','Plan')
+        : (r.actualDrawn>0 ? fmt$(r.actualDrawn) : L('No withdrawal','No withdrawal'));
+      var remaining=future ? r.suggested : r.remaining;
       return '<tr><td data-k="'+th('rm_th_month')+'">'+fmtMonthLabel(r.month)+'</td>'+
-        '<td data-k="'+th('rm_th_sug')+'" class="mono">'+(r.suggested!=null?fmt$(r.suggested):'—')+'</td></tr>';
+        '<td data-k="'+th('rm_th_sug')+'" class="mono">'+(r.suggested!=null?fmt$(r.suggested):'—')+'</td>'+
+        '<td data-k="'+th('rm_th_actual')+'" class="mono">'+actual+'</td>'+
+        '<td data-k="'+th('rm_th_remaining')+'" class="mono">'+(remaining!=null?fmt$(remaining):'—')+'</td></tr>';
     }).join('');
   }
   function renderAcctLog(){
@@ -841,10 +1302,42 @@
     var empty=document.getElementById('rm-acct-empty');
     var table=document.getElementById('rm-acct-table');
     var rows=(RM.remitLog||[]).slice().sort(function(a,b){ return a.date<b.date?-1:1; });
-    /* Headline tallies with the log entries beneath it: last row's balance,
-       $0.00 when the log is empty — never the ledger plan figure. */
-    var lastRow=rows[rows.length-1]||null;
-    setText('rm-acct-credit', fmt$(lastRow&&lastRow.balance!=null?lastRow.balance:0));
+    /* Headline is the ACTUAL balance owed (credits − repayments from
+       the log itself), never the ledger plan figure. */
+    var credits=0, repayments=0, debitRepay=0;
+    rows.forEach(function(r){
+      var a=+r.amount||0;
+      if(r.kind==='credit') credits=round2(credits+a);
+      else if(r.kind==='repayment'){ repayments=round2(repayments+a); debitRepay=round2(debitRepay+a); }
+      else if(r.kind==='debit') debitRepay=round2(debitRepay+a);
+    });
+    setText('rm-acct-owed-lab', L('Balance owed to Shyam (actual)','ရုမ်းချိုရားစိုက်ထား၍ ငွေပေါ်ချိန်တွင် ပြန်ရယူရမယ့် စုစုပေါင်း'));
+    setText('rm-acct-credit', fmt$(round2(credits-repayments)));
+    setText('rm-acct-fronted', fmt$(credits));
+    /* Pairing check: Syfe cash withdrawals should pair with RemitLog
+       debit + repayment entries. Words + warning sign, never colour
+       alone. Prefer the feed's pairing; compute a fallback locally. */
+    var pairing=RM.pairing;
+    if(!pairing || typeof pairing.mismatch!=='boolean'){
+      var cw=(RM.withdrawals!=null)?RM.withdrawals:TD.totals.withdrawals;
+      pairing={cashWithdrawals:cw||0, remitDebitRepayment:debitRepay,
+        mismatch:Math.abs((cw||0)-debitRepay)>0.005};
+    }
+    var flag=document.getElementById('rm-pairing-flag');
+    if(flag){
+      if(pairing.mismatch){
+        flag.hidden=false;
+        flag.textContent=L('⚠ Pairing mismatch: Syfe cash withdrawals '+
+          fmt$(pairing.cashWithdrawals)+' · debit + repayment logged '+
+          fmt$(pairing.remitDebitRepayment)+' — check the logs.',
+          '⚠ Pairing mismatch: Syfe cash withdrawals '+
+          fmt$(pairing.cashWithdrawals)+' · debit + repayment logged '+
+          fmt$(pairing.remitDebitRepayment)+' — check the logs.');
+      } else {
+        flag.hidden=true;
+        flag.textContent='';
+      }
+    }
     if(!tb) return;
     if(!rows.length){
       if(empty) empty.hidden=false;
@@ -865,52 +1358,152 @@
         '<td data-k="'+th('rm_th_note')+'">'+escHtml(r.note||'')+'</td></tr>';
     }).join('');
   }
+  /* Withdrawal history (merged into Remittance, build .14): every
+     Withdrawal entry in the feed cashRows, newest first. The empty
+     state keeps its existing wording while there are none. */
+  function withdrawalHistoryRows(cashRows){
+    return (cashRows||[]).map(function(c,i){ return {c:c,i:i}; })
+      .filter(function(x){
+        return String(x.c.type||'').trim().toLowerCase()==='withdrawal';
+      })
+      .map(function(x){
+        return {date:String(x.c.date||''), amount:+x.c.amount||0, seq:x.i};
+      })
+      .sort(function(a,b){
+        if(a.date!==b.date) return a.date<b.date?1:-1;
+        return b.seq-a.seq;
+      });
+  }
+  function renderWithdrawalHistory(){
+    var tb=document.getElementById('w-history-tbody');
+    var empty=document.getElementById('w-history-empty');
+    var table=document.getElementById('w-history-table');
+    if(!tb) return;
+    var rows=withdrawalHistoryRows(TD.cashRows);
+    if(!rows.length){
+      if(empty) empty.hidden=false;
+      if(table) table.hidden=true;
+      tb.innerHTML='';
+      return;
+    }
+    if(empty) empty.hidden=true;
+    if(table) table.hidden=false;
+    tb.innerHTML=rows.map(function(r){
+      var d=/^\d{4}-\d{2}-\d{2}$/.test(r.date)
+        ? L(fmtDate(r.date), fmtDateMy(r.date)) : r.date;
+      return '<tr><td data-k="'+th('rm_th_date')+'">'+escHtml(d)+'</td>'+
+        '<td data-k="'+th('rm_th_amount')+'" class="mono">'+fmt$(r.amount)+'</td></tr>';
+    }).join('');
+  }
+  function applyYangonVisibility(){
+    var els=document.querySelectorAll('.yangon-feature');
+    for(var i=0;i<els.length;i++) els[i].hidden=!SHOW_YANGON_FEATURES;
+  }
   function renderRemittance(){
-    var latest=rmLatest(); if(!latest) return;
+    var current=rmCurrent(); if(!current) return;
     var S=RM.summary||{};
     var allow=(RM.setup&&RM.setup.allowance!=null)?RM.setup.allowance:500;
-    /* Card 1 — premium cash (feed value when the feed sends it, else the Hub's own trades figure) */
-    var pc=(RM.premiumCash!=null)?RM.premiumCash:TD.totals.premiumCash;
-    var wd=(RM.withdrawals!=null)?RM.withdrawals:TD.totals.withdrawals;
+    var wuUntil=(RM.setup&&RM.setup.wuUntil)||null;
+    /* Card 1 — premium cash only (never investment cash). When the
+       sheet rows are loaded the Hub's own two-pool figure wins, so an
+       older single-pool feed can never inflate Card 1 with dry powder;
+       otherwise the feed value, else the baked figure. Withdrawals in
+       the subtext are premium-pool withdrawals on the same basis. */
+    var rowsLive=(typeof sheetLiveLoaded!=='undefined' && sheetLiveLoaded);
+    var pc=rowsLive ? TD.totals.premiumCash
+      : (RM.premiumCash!=null)?RM.premiumCash:TD.totals.premiumCash;
+    var wd=rowsLive ? (TD.totals.withdrawalsPremium!=null
+        ? TD.totals.withdrawalsPremium : TD.totals.withdrawals)
+      : (RM.withdrawals!=null)?RM.withdrawals:TD.totals.withdrawals;
     setText('rm-c1-val', fmt$(pc));
     setText('rm-c1-sub', L(TD.trades.length+' trades · net '+fmt$(TD.totals.net)+' kept · withdrawals '+fmt$(wd),
       'အရောင်းအဝယ် '+myDigits(TD.trades.length)+' ခု · အာမခံကြေး (ဝင်ငွေ) '+fmt$(TD.totals.net)+' ရရှိ · ငွေထုတ်ယူမှု '+fmt$(wd)));
-    /* Card 2 — Yangon gem cash; subtext is the LAST ACTUAL withdrawal, never the suggestion */
-    var gem=(S.gemBalance!=null?S.gemBalance:latest.gemBalance);
-    var months=(S.monthsLeft!=null?S.monthsLeft:latest.monthsLeft);
-    setText('rm-c2-val', fmt$(gem));
+    /* Card 2 — Yangon gem cash (actuals only): heading and figure
+       only (build .10). Figure is gem proceeds minus actual logged
+       draws, straight from the sheet figures. */
     var yw=(RM.yangonWithdrawals||[]).slice().sort(function(a,b){ return a.date<b.date?-1:1; });
-    var lastYw=yw[yw.length-1]||null;
-    setText('rm-c2-sub', lastYw
-      ? L('Last withdrawal: '+fmt$(lastYw.amount)+' · '+fmtDM(lastYw.date),
-          'နောက်ဆုံး ထုတ်ယူမှု: '+fmt$(lastYw.amount)+' · '+fmtDM(lastYw.date))
-      : L('Last withdrawal: none logged yet','နောက်ဆုံး ထုတ်ယူမှု: မှတ်တမ်းမရှိသေးပါ'));
-    setText('rm-c2-months', L(months+' months left', myDigits(months)+' လ ကျန်'));
-    var tag=document.getElementById('rm-c2-tag');
-    if(tag) tag.style.display = RM.gemConfirmed ? 'none' : '';
-    /* Card 3 — SGD 350 embassy remittance, USD figure from the sheet */
-    setText('rm-c3-val', 'SGD '+((RM.setup&&RM.setup.wuSgd!=null)?RM.setup.wuSgd:350));
-    setText('rm-c3-sub', L(fmt$(latest.wuUsd)+' · '+fmtMonthLabel(latest.month),
-      fmt$(latest.wuUsd)+' · '+fmtMonthLabel(latest.month)));
-    /* Card 4 — suggested Yangon withdrawal for the latest month */
-    var sug=(latest.wuUsd!=null)?round2(allow-latest.wuUsd):null;
-    setText('rm-c4-val', sug!=null?fmt$(sug):'—');
-    setText('rm-c4-sub', L(fmtMonthLabel(latest.month)+' · $'+allow+' allowance − '+fmt$(latest.wuUsd)+' Western Union',
-      fmtMonthLabel(latest.month)+' · လစဉ် $'+allow+' ထောက်ပံ့ငွေ − '+fmt$(latest.wuUsd)+' Western Union'));
-    /* Earmarked strip — totals from the Yangon withdrawal log */
-    var earAmt=0, earInv=0;
-    yw.forEach(function(r){ earAmt=round2(earAmt+(+r.amount||0)); earInv=round2(earInv+(+r.invested||0)); });
-    setText('rm-ear-amt', fmt$(earAmt));
-    setText('rm-ear-inv', fmt$(earInv));
-    setText('rm-ear-rem', fmt$(round2(earAmt-earInv)));
-    /* door lines on Home */
-    setKey('rm_line1', L('Gem cash '+fmt$(gem)+' · '+months+' months left',
-                         'ကျောက်မျက်ရတနာငွေ '+fmt$(gem)+' · '+myDigits(months)+' လ ကျန်'));
-    setKey('rm_line2', L(fmtMonthShort(latest.month)+': WU '+fmt$(latest.wuUsd)+' · Yangon '+fmt$(latest.yangonSpent)+' · invested '+fmt$(latest.invested),
-                         'ဒီလ: Western Union '+fmt$(latest.wuUsd)+' · ရန်ကုန် '+fmt$(latest.yangonSpent)+' · ရင်းနှီးမြှုပ်နှံ '+fmt$(latest.invested)));
+    var drawnTotal=rmDrawnTotal();
+    var gem=(RM.setup&&RM.setup.gemProceeds!=null)
+      ? round2(RM.setup.gemProceeds-drawnTotal)
+      : (S.gemBalance!=null?S.gemBalance:current.gemBalance);
+    setText('rm-c2-val', fmt$(gem));
+    /* Card 3 — embassy remittance for the current calendar month */
+    var wuEnded=!!(wuUntil && current.month>wuUntil);
+    var wuCredit=rmWuCredit(current.month);
+    if(wuEnded){
+      var p=String(wuUntil).split('-');
+      var endedLab=(p.length>=2 && MONTHS[+p[1]-1]) ? MONTHS[+p[1]-1]+' '+p[0] : String(wuUntil);
+      setText('rm-c3-val', 'SGD 0');
+      setText('rm-c3-sub', L('Embassy WU ended '+endedLab, 'Embassy WU ended '+endedLab));
+    } else {
+      setText('rm-c3-val', 'SGD '+((RM.setup&&RM.setup.wuSgd!=null)?RM.setup.wuSgd:(current.wuSgd!=null?current.wuSgd:350)));
+      if(wuCredit){
+        setText('rm-c3-sub', L(fmt$(wuCredit.amount)+' · '+fmtDM(wuCredit.date),
+          fmt$(wuCredit.amount)+' · '+fmtDM(wuCredit.date)));
+      } else {
+        var lastWu=rmLastWuCredit();
+        var notLogged='Not logged yet · '+fmtMonthLabel(current.month)+
+          (lastWu ? ' · last '+fmt$(lastWu.amount)+' · '+fmtDM(lastWu.date) : '');
+        setText('rm-c3-sub', L(notLogged, notLogged));
+      }
+    }
+    /* Card 4 — suggested remaining this month (countdown against
+       actual draws; after the WU ends the suggestion is the full
+       allowance and the countdown still applies) */
+    var wuUsd=wuEnded ? 0 : current.wuUsd;
+    var sugBase=(wuUsd!=null)?Math.max(0, round2(allow-wuUsd)):null;
+    var drawnMonth=rmSumMonth(RM.yangonWithdrawals, current.month, 'amount');
+    var remaining=(sugBase!=null)?Math.max(0, round2(sugBase-drawnMonth)):null;
+    setText('rm-c4-val', remaining!=null?fmt$(remaining):'—');
+    var c4sub, c4subMy;
+    if(drawnMonth<=0){
+      c4sub='No withdrawal this month · suggested, reference only';
+      c4subMy='ယခုလအတွက်ကျောက်ရောင်းရငွေထုတ်ယူသုံးစွဲမှုမရှိသေးပါ။ ယခုပြထားသောပမာဏမှာ သံရုံးပြငွေအတွက်လွှဲထားသောငွေကို နှတ်ပြီး နောက်ထပ် ၅၀၀$ ပြည့်ရန် အပိုထုတ်ယူသုံးစွဲနိုင်သည့်ပမာဏကိုဆိုလိုသည်';
+    } else if(sugBase!=null && drawnMonth>sugBase){
+      c4sub='Withdrawn '+fmt$(drawnMonth)+' this month — over the suggested '+
+        fmt$(sugBase)+' · suggested, reference only';
+      c4subMy=c4sub;
+    } else {
+      c4sub='Withdrawn '+fmt$(drawnMonth)+' this month · suggested, reference only';
+      c4subMy=c4sub;
+    }
+    setText('rm-c4-sub', L(c4sub, c4subMy));
+    /* Earmarked pool — drawn vs invested (legacy + pool), guarded */
+    var ear=rmEarmark();
+    setText('rm-ear-amt', fmt$(ear.drawn));
+    setText('rm-ear-inv', fmt$(ear.invested));
+    setText('rm-ear-rem', fmt$(ear.remainder));
+    var earNote;
+    if(ear.drawn<=0 && ear.invested<=0){
+      earNote=L('No Yangon withdrawal logged yet — nothing earmarked.',
+        'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းမရှိသေး၍ လျာထားငွေမရှိသေးပါ။');
+    } else if(ear.investedAhead>0){
+      var aheadTxt='Invested ahead of Yangon withdrawals by '+fmt$(ear.investedAhead)+'.';
+      earNote=L(aheadTxt, aheadTxt);
+    } else if(ear.remainder>0){
+      earNote=L('Remainder, not yet invested: '+fmt$(ear.remainder),
+        tr('rm_ear_rem','Remainder, not yet invested')+': '+fmt$(ear.remainder));
+    } else {
+      earNote=L('Fully invested.','Fully invested.');
+    }
+    setText('rm-ear-note', earNote);
+    /* door lines on Home — current calendar month, actuals only */
+    var doorWu=wuCredit ? fmt$(wuCredit.amount) : '$0.00 · not logged';
+    if(SHOW_YANGON_FEATURES){
+      setKey('rm_line1', L('Gem cash '+fmt$(gem), 'ကျောက်မျက်ရတနာငွေ '+fmt$(gem)));
+      var poolMonth=rmSumMonth(RM.earmarkPool, current.month, 'amount');
+      var doorTxt=fmtMonthShort(current.month)+': WU '+doorWu+' · Yangon '+
+        fmt$(drawnMonth)+' · invested pool '+fmt$(poolMonth);
+      setKey('rm_line2', L(doorTxt, doorTxt));
+    } else {
+      setKey('rm_line1', L('Premium cash '+fmt$(pc), tr('wd_premcash','Premium cash')+' '+fmt$(pc)));
+      var doorTxt2=fmtMonthShort(current.month)+': WU '+doorWu;
+      setKey('rm_line2', L(doorTxt2, doorTxt2));
+    }
+    applyYangonVisibility();
     /* on-demand logs */
     renderYwLog(yw);
-    renderSugLog();
+    renderSugLog(current.month);
     renderAcctLog();
   }
 
@@ -921,6 +1514,7 @@
      feed is deployed, the poll never confirms and the forms say so honestly. */
   function rmPost(payload){
     if(!REMIT_FEED_URL) return Promise.resolve('skipped');
+    payload.token=LOG_TOKEN;
     var opts={method:'POST', mode:'no-cors',
       headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify(payload)};
@@ -1017,25 +1611,109 @@
         });
       });
     }
+    var fep=document.getElementById('form-ep');
+    if(fep){
+      var dIn3=fep.querySelector('[name="date"]');
+      if(dIn3 && !dIn3.value) dIn3.value=todayISO();
+      fep.addEventListener('submit', function(e){
+        e.preventDefault();
+        var amt=parseFloat(fep.querySelector('[name="amount"]').value);
+        var date=(fep.querySelector('[name="date"]').value||'').trim();
+        var note=(fep.querySelector('[name="note"]').value||'').trim();
+        var st=document.getElementById('form-ep-status');
+        if(!(amt>0) || !/^\d{4}-\d{2}-\d{2}$/.test(date)){
+          if(st) st.textContent=tr('rm_f_bad','Enter an amount and a date.');
+          return;
+        }
+        var ref=rmRef();
+        if(st) st.textContent=tr('rm_f_saving','Saving…');
+        rmPost({type:'earmarkPool', ref:ref, date:date, amount:amt, note:note}).then(function(){
+          return rmPoll(function(j){ return rmHasRef(j.earmarkPool, ref); }, 16);
+        }).then(function(ok){
+          if(ok){
+            if(st) st.textContent=tr('rm_f_ok','Recorded ✓');
+            loadRemittance();
+            fep.reset();
+            var d2=fep.querySelector('[name="date"]');
+            if(d2) d2.value=todayISO();
+          } else if(st){
+            st.textContent=tr('rm_f_fail','Could not confirm in the sheet — check the sheet before trying again.');
+          }
+        });
+      });
+    }
   }
 
-  /* ---------- navigation: doors + one back button, no tabs ---------- */
-  var views = ['home','quotron','options','withdrawals','account','remittance'];
+  /* ---------- navigation: bottom pill nav ---------- */
+  var views = ['home','quotron','options','account','remittance'];
   function show(name){
+    if(name==='withdrawals'){ showRemittanceWithdrawals(); return; }
+    var keepHash=(name==='remittance' &&
+        (location.hash==='#withdrawals' || location.hash==='#view-withdrawals')) ||
+      (name==='account' && location.hash==='#account-pl');
+    if(!keepHash &&
+       (location.hash==='#withdrawals' || location.hash==='#view-withdrawals' ||
+        location.hash==='#account-pl')){
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    }
     views.forEach(function(v){
       var el = document.getElementById('view-'+v);
       if(el) el.hidden = (v !== name);
+    });
+    document.querySelectorAll('.bottomnav [data-open]').forEach(function(b){
+      if(b.getAttribute('data-open')===name) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
     });
     window.scrollTo(0,0);
     var h = document.querySelector('#view-'+name+' .vtitle') || document.querySelector('#view-home h1, #view-home .doors-head h2');
     if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
   }
+  /* old Withdrawals deep link lands on the merged section in Remittance */
+  function showRemittanceWithdrawals(){
+    show('remittance');
+    var s=document.getElementById('remittance-withdrawals');
+    if(s){
+      s.scrollIntoView();
+      var h=s.querySelector('.vtitle');
+      if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+    }
+  }
+  /* Home P&L summary opens Account at the waterfall graph */
+  function showAccountPl(){
+    show('account');
+    try{ history.replaceState(null,'','#account-pl'); }catch(e){}
+    var s=document.getElementById('account-pl');
+    if(s){
+      s.scrollIntoView();
+      var h=document.getElementById('acct-pl-h');
+      if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+    }
+  }
+  function routeHash(){
+    if(location.hash==='#withdrawals' || location.hash==='#view-withdrawals')
+      showRemittanceWithdrawals();
+    else if(location.hash==='#account-pl')
+      showAccountPl();
+  }
+  window.addEventListener('hashchange', routeHash);
+  routeHash();
   document.querySelectorAll('[data-open]').forEach(function(b){
     b.addEventListener('click', function(){ show(b.getAttribute('data-open')); });
   });
   document.querySelectorAll('[data-back]').forEach(function(b){
     b.addEventListener('click', function(){ show('home'); });
   });
+  var homePl=document.getElementById('home-pl');
+  if(homePl){
+    homePl.addEventListener('click', function(){ showAccountPl(); });
+    homePl.addEventListener('keydown', function(e){
+      if(e.repeat) return;
+      if(e.key==='Enter' || e.key===' ' || e.key==='Spacebar'){
+        e.preventDefault();
+        showAccountPl();
+      }
+    });
+  }
 
   /* ---------- quotron preview: static image inside #q-open-fs (no live draw) ---------- */
 
@@ -1051,6 +1729,7 @@
     return 0;
   }
   function fsSetRange(kind){
+    if(!PRICES[SEL_TICKER]) return;
     var n=PRICE.candles.length; if(!n) return;
     var start;
     if(kind==='ytd') start=fsYtdStart();
@@ -1077,6 +1756,7 @@
     FS.pinnedRight=(FS.end===n);
   }
   function fsSyncOnData(){
+    if(!PRICES[SEL_TICKER]) return;
     var n=PRICE.candles.length; if(!n) return;
     if(!FS.initialized){
       /* The baked-in snapshot holds only 30 candles; don't let that seed
@@ -1095,6 +1775,7 @@
     fsClamp();
   }
   function fsZoom(factor, anchorFrac){
+    if(!PRICES[SEL_TICKER]) return;
     var n=PRICE.candles.length; if(!n) return;
     var len=FS.end-FS.start;
     var newLen=Math.max(8, Math.min(n, Math.round(len*factor)));
@@ -1105,20 +1786,27 @@
     fsClamp(); fsClearRangePressed(); drawFsChart();
   }
   function fsPan(dCandles){
-    if(!dCandles) return;
+    if(!dCandles || !PRICES[SEL_TICKER]) return;
     FS.start+=dCandles; FS.end+=dCandles; FS.initialized=true; FS.range=null;
     fsClamp(); fsClearRangePressed(); drawFsChart();
   }
   function drawFsChart(){
     var svg=document.getElementById('fs-chart'); if(!svg) return;
+    if(!PRICES[SEL_TICKER] || PRICE!==PRICES[SEL_TICKER]){
+      svg.innerHTML='';
+      svg.setAttribute('aria-label',SEL_TICKER+' daily candles');
+      return;
+    }
     var W=svg.clientWidth, H=svg.clientHeight;
     if(!W || !H) return;
     var n=PRICE.candles.length; if(!n) return;
     if(FS.end===0){ FS.end=n; FS.start=Math.max(0,n-FS_LEN[FS.range||FS_DEFAULT_RANGE]); }
     fsClamp();
     var data=PRICE.candles.slice(FS.start, FS.end);
-    var AVG=TD.totals.sharesCost/TD.totals.shares;
-    var ADJ=(TD.totals.sharesCost-TD.totals.net)/TD.totals.shares;
+    var selPos=posOf(SEL_TICKER);
+    var AVG=(selPos.avgCost!=null?selPos.avgCost:last0(data));
+    var ADJ=(selPos.adjustedCost!=null?selPos.adjustedCost:AVG);
+    function last0(d){ return d.length?d[d.length-1][3]:0; }
     var padL=8,padR=56,padT=14,padB=24;
     var min=Infinity,max=-Infinity;
     data.forEach(function(c){ min=Math.min(min,c[2]); max=Math.max(max,c[1]); });
@@ -1134,7 +1822,7 @@
     });
     data.forEach(function(c,i){
       var x=padL+step*i+step/2, up=c[3]>=c[0];
-      var col= up ? '#5d7a1e' : '#b3402a';
+      var col= up ? '#5ea58f' : '#e07a5f';
       s+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(c[1])+'" y2="'+Y(c[2])+'" stroke="'+col+'" stroke-width="1.6"/>';
       var y1=Y(Math.max(c[0],c[3])), y2=Y(Math.min(c[0],c[3]));
       s+='<rect x="'+(x-bw/2)+'" y="'+y1+'" width="'+bw+'" height="'+Math.max(2,y2-y1)+'" fill="'+col+'" rx="1.5"/>';
@@ -1153,7 +1841,7 @@
     s+='<text x="'+(W-padR+10)+'" y="'+(Y(last[3])+4)+'" font-size="12" fill="var(--ink)" font-weight="800">$'+last[3].toFixed(2)+'</text>';
     svg.setAttribute('viewBox','0 0 '+W+' '+H);
     svg.innerHTML=s;
-    svg.setAttribute('aria-label','UBER daily candles, '+data.length+' sessions shown, ending at $'+last[3].toFixed(2));
+    svg.setAttribute('aria-label',SEL_TICKER+' daily candles, '+data.length+' sessions shown, ending at $'+last[3].toFixed(2));
   }
   /* ---------- forced landscape: the overlay is always landscape.
      screen.orientation.lock() is not supported on iOS Safari, so when the
@@ -1271,18 +1959,19 @@
   /* ---------- infographics: inline SVG built from live TD + PRICE ---------- */
   function tr(key,en){ return (curLang==='my' && DICT.my[key]) ? DICT.my[key] : en; }
   function setHTML(id,html){ var el=document.getElementById(id); if(el) el.innerHTML=html; }
-  function round2(x){ return Math.round(x*100)/100; }
+  function round2(x){ var r=Math.round(x*100)/100; return r===0?0:r; }
   function netOf(t){ return round2(t.gross-(t.fees||0)); }
   function fmtInt$(v){ return '$'+commas(String(Math.round(v))); }
   function escHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function countTxt(n){ return curLang==='my' ? myDigits(n)+' ခု' : n+(n===1?' trade':' trades'); }
-  var COL={gold:'#b97f16',amber:'#8a5d0d',green:'#5d7a1e',red:'#b3402a',blue:'#2b5f8a',ink:'#3d2c14',ink2:'#7a6742',line:'#e2d0a4'};
+  var COL={gold:'#d9a441',amber:'#d9a441',green:'#5ea58f',red:'#e07a5f',blue:'#7fb3d5',ink:'#f2efe9',ink2:'#a49f92',line:'#3d3c47'};
   /* the trade line as shown in the log table, reused for chart labels */
   function tradeLine(t){
     var lots = curLang==='my' ? myDigits(t.lots)+' ခု' : t.lots+' lots';
     var contract = curLang==='my'
       ? typeMy(t.type)+' '+myDigits(t.strike)+'$ - '+fmtContractExpiryMy(t.expiry)
       : t.type+' $'+t.strike+' · exp '+fmtDateShort(t.expiry);
+    if(tradeTickers().length>1) contract = tickerOf(t.ticker)+' · '+contract;
     return contract+' · '+lots;
   }
   function donutSVG(slices, centerTop, centerBottom){
@@ -1315,7 +2004,7 @@
   }
   function ringSVG(slices, centerTop, centerBottom){
     var total=0,i; for(i=0;i<slices.length;i++) total+=slices[i].value;
-    var cx=100, cy=100, rad=71, w=26, gap=0.035;
+    var cx=100, cy=100, rad=71, w=26, gap=0.018;
     function xy(a){ return [cx+rad*Math.cos(a), cy+rad*Math.sin(a)]; }
     var s='<svg class="chart-svg" viewBox="0 0 200 200" role="img">';
     s+='<circle cx="100" cy="100" r="'+rad+'" fill="none" stroke="'+COL.line+'" stroke-width="'+w+'"/>';
@@ -1324,14 +2013,23 @@
       if(live.length===1){
         s+='<circle cx="100" cy="100" r="'+rad+'" fill="none" stroke="'+live[0].color+'" stroke-width="'+w+'"/>';
       } else {
+        /* Option F (build .10): flat-ended ring. Every segment has
+           square (butt) ends, the same radius and stroke width, and
+           is shortened by half the gap at each end, so the gap
+           between neighbouring segments is the same thin width all
+           the way round and no segment overlaps another. A 1% slice
+           still draws about 71% of its arc. Only a slice narrower
+           than about twice the gap gets a proportional inset
+           instead, so it stays visible rather than vanishing; its
+           gaps are then narrower, never overlapping. */
         var a=-Math.PI/2;
-        for(i=0;i<slices.length;i++){
-          var frac=slices[i].value/total; if(frac<=0) continue;
-          var a1=a+frac*Math.PI*2;
-          var p0=xy(a+gap), p1=xy(a1-gap);
-          var large=((a1-gap)-(a+gap))>Math.PI?1:0;
-          var caps=(i===slices.length-1)?'round':'butt';
-          s+='<path d="M '+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' A '+rad+' '+rad+' 0 '+large+' 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+'" fill="none" stroke="'+slices[i].color+'" stroke-width="'+w+'" stroke-linecap="'+caps+'"/>';
+        for(i=0;i<live.length;i++){
+          var frac=live[i].value/total;
+          var arc=frac*Math.PI*2, a1=a+arc;
+          var inset=Math.min(gap/2, arc*0.25);
+          var p0=xy(a+inset), p1=xy(a1-inset);
+          var large=(arc-2*inset)>Math.PI?1:0;
+          s+='<path d="M '+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' A '+rad+' '+rad+' 0 '+large+' 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2)+'" fill="none" stroke="'+live[i].color+'" stroke-width="'+w+'" stroke-linecap="butt"/>';
           a=a1;
         }
       }
@@ -1349,7 +2047,7 @@
   }
   function monthlyNet(){
     var byKey={}, order=[];
-    TD.trades.forEach(function(t){
+    filteredTrades().forEach(function(t){
       var key=t.date.slice(0,7);
       if(!byKey[key]){ byKey[key]={key:key,net:0}; order.push(byKey[key]); }
       byKey[key].net=round2(byKey[key].net+netOf(t));
@@ -1407,6 +2105,53 @@
     s+='</svg>';
     return s;
   }
+  /* Home P&L summary (build .12): shares value change (unrealised,
+     all holdings) + option premiums kept (net) + realised gain (row
+     shown only when non-zero) = total. Inputs are the Account
+     waterfall's own unrealised and net-premium figures; the waterfall
+     chart itself is unchanged and still plots unrealised + premiums.
+     Heading stays static (build .13, user's correction); the shares
+     row label follows the unrealised sign so it reads distinctly as
+     loss-on-paper or profit-on-paper; at exactly $0.00 the neutral
+     combined wording is kept. Sign and words carry the meaning;
+     colour is never the only signal. */
+  function unrealLabels(u){
+    u=round2(u);
+    if(u<0) return {en:'Loss on paper', my:'စာရင်းပေါ် ရှိအရှုံး',
+      enLines:['Loss','on paper'], myLines:['စာရင်းပေါ်','ရှိအရှုံး']};
+    if(u>0) return {en:'Profit on paper', my:'စာရင်းပေါ် ရှိအမြတ်',
+      enLines:['Profit','on paper'], myLines:['စာရင်းပေါ်','ရှိအမြတ်']};
+    return {en:'Shares value change (unrealised)', my:'စာရင်းပေါ် ရှိအရှုံး/အမြတ်',
+      enLines:['Unrealised'], myLines:['စာရင်းပေါ်','ရှိအရှုံး/အမြတ်']};
+  }
+  function plSummary(unreal, prem, realised){
+    var u=round2(unreal), p=round2(prem), r=round2(realised||0);
+    var total=round2(u+p+r);
+    var lab=unrealLabels(u);
+    return {unreal:u, prem:p, realised:r, total:total,
+      showRealised:Math.abs(r)>0.005,
+      headingEn:'Profit & loss', headingMy:'အရှုံး/အမြတ်',
+      unrealLabEn:lab.en, unrealLabMy:lab.my};
+  }
+  function fmtPl$(x){ return round2(x)===0 ? '$0.00' : fmtSign$(x); }
+  function renderHomePl(unreal, prem, realised){
+    var s=plSummary(unreal, prem, realised);
+    setText('home-pl-h', L(s.headingEn, s.headingMy));
+    setText('acct-pl-h', L(s.headingEn, s.headingMy));
+    setText('home-pl-unreal-lab', L(s.unrealLabEn, s.unrealLabMy));
+    setText('home-pl-prem-lab', tr('opt_kept','Option premiums kept'));
+    setText('home-pl-real-lab', tr('realised_gain','Realised gain'));
+    setText('home-pl-total-lab', tr('ch_mix_total','Total'));
+    [['home-pl-unreal',s.unreal],['home-pl-prem',s.prem],
+     ['home-pl-real',s.realised],['home-pl-total',s.total]].forEach(function(pair){
+      var el=document.getElementById(pair[0]); if(!el) return;
+      el.textContent=fmtPl$(pair[1]);
+      el.className='v mono'+(pair[1]<0?' down':(pair[1]>0?' up':''));
+    });
+    var row=document.getElementById('home-pl-real-row');
+    if(row) row.hidden=!s.showRealised;
+    return s;
+  }
   /* P&L waterfall: unrealised + premiums = cumulative */
   function waterfallSVG(U, P){
     var C=round2(U+P);
@@ -1417,7 +2162,7 @@
     function Y(v){ return top+(hi-v)/(hi-lo)*(base-top); }
     var slots=[10,130,250], bw=64;
     var bars=[
-      {from:0,to:U,color:U<0?COL.red:COL.green,label:tr('ch_wf_unreal','Unrealised').split('|'),val:U},
+      {from:0,to:U,color:U<0?COL.red:COL.green,label:(curLang==='my'?unrealLabels(U).myLines:unrealLabels(U).enLines),val:U},
       {from:U,to:U+P,color:P>=0?COL.green:COL.red,label:tr('ch_wf_prem','Premiums|kept').split('|'),val:P},
       {from:0,to:C,color:COL.gold,label:tr('ch_wf_total','Total').split('|'),val:C}
     ];
@@ -1442,7 +2187,7 @@
   }
   /* expiry timeline: one marker per trade at its expiry date */
   function timelineSVG(){
-    var trades=TD.trades.slice().sort(function(a,b){ return a.expiry<b.expiry?-1:1; });
+    var trades=filteredTrades().slice().sort(function(a,b){ return a.expiry<b.expiry?-1:1; });
     if(!trades.length) return '';
     var DAY=86400000;
     var t0=parseISO(trades[0].expiry).getTime()-4*DAY;
@@ -1467,60 +2212,99 @@
       var above=(i%2===0);
       var ly=above ? axisY-30 : axisY+34;
       var sy=above ? axisY-22 : axisY+22;
-      var lab = curLang==='my' ? myDigits(t.strike)+'$'+typeMy(t.type) : '$'+t.strike+' '+t.type;
+      var lab = (tradeTickers().length>1 ? tickerOf(t.ticker)+' ' : '') + (curLang==='my' ? myDigits(t.strike)+'$'+typeMy(t.type) : '$'+t.strike+' '+t.type);
       s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+axisY+'" y2="'+sy+'" stroke="'+col+'" stroke-width="1.5"/>';
-      s+='<circle cx="'+x.toFixed(1)+'" cy="'+axisY+'" r="5" fill="'+col+'" stroke="#fdf8ec" stroke-width="1.5"/>';
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+axisY+'" r="5" fill="'+col+'" stroke="#2a2933" stroke-width="1.5"/>';
       s+='<text x="'+x.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="10.5" fill="'+COL.ink+'">'+escHtml(lab)+'</text>';
     });
     s+='</svg>';
     return s;
   }
-  /* $500 readiness gauge: semicircle, $500 target tick, scale from live premium cash */
+  /* $500 readiness gauge: semicircle; scale is the next $500 milestone
+     above premium cash, so the arc is never full and every $500 tick
+     up to the scale maximum is marked and labelled */
   function gaugeSVG(pc){
-    var target=500;
-    var scale=Math.ceil(Math.max(pc,target)/100)*100;
-    var cx=170, cy=168, R=138;
+    var max=Math.ceil((Math.max(pc,0)+1)/500)*500;
+    var cx=170, cy=190, R=138;
     function pt(frac, rad){ var a=Math.PI*(1-frac); return [cx+rad*Math.cos(a), cy-rad*Math.sin(a)]; }
     function arcPath(f0,f1,rad){
       var p0=pt(f0,rad), p1=pt(f1,rad);
       return 'M '+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A '+rad+' '+rad+' 0 0 1 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);
     }
-    var s='<svg class="chart-svg" viewBox="0 0 340 196" role="img">';
+    var s='<svg class="chart-svg" viewBox="0 0 340 220" role="img">';
     s+='<path d="'+arcPath(0,1,R)+'" fill="none" stroke="'+COL.line+'" stroke-width="20" stroke-linecap="round"/>';
-    var f=Math.min(1, pc/scale);
+    var f=Math.max(0, Math.min(1, pc/max));
     if(f>0) s+='<path d="'+arcPath(0,f,R)+'" fill="none" stroke="'+COL.gold+'" stroke-width="20" stroke-linecap="round"/>';
-    var tf=target/scale;
-    var pIn=pt(tf,R-14), pOut=pt(tf,R+14);
-    s+='<line x1="'+pIn[0].toFixed(1)+'" y1="'+pIn[1].toFixed(1)+'" x2="'+pOut[0].toFixed(1)+'" y2="'+pOut[1].toFixed(1)+'" stroke="'+COL.ink+'" stroke-width="2.5" stroke-linecap="round"/>';
-    var pLab=pt(tf,R+32);
-    var lx=Math.max(36, Math.min(304, pLab[0]));
-    s+='<text x="'+lx.toFixed(1)+'" y="'+(pLab[1]+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+COL.ink+'">$500</text>';
-    s+='<text x="32" y="192" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">$0</text>';
-    s+='<text x="308" y="192" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+fmtInt$(scale)+'</text>';
+    for(var v=500; v<=max; v+=500){
+      var tf=v/max;
+      var pIn=pt(tf,R-14), pOut=pt(tf,R+14);
+      var emph=(v===500);
+      s+='<line x1="'+pIn[0].toFixed(1)+'" y1="'+pIn[1].toFixed(1)+'" x2="'+pOut[0].toFixed(1)+'" y2="'+pOut[1].toFixed(1)+'" stroke="'+(emph?COL.ink:COL.ink2)+'" stroke-width="'+(emph?'2.5':'1.5')+'" stroke-linecap="round"/>';
+      if(v<max){
+        var pLab=pt(tf,R+32);
+        var lx=Math.max(36, Math.min(304, pLab[0]));
+        var ly=Math.max(12, pLab[1]+4);
+        s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+COL.ink+'">'+fmtInt$(v)+'</text>';
+      }
+    }
+    s+='<text x="32" y="214" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">$0</text>';
+    s+='<text x="308" y="214" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+fmtInt$(max)+'</text>';
     s+='</svg>';
     return s;
   }
   function renderCharts(){
-    var T=TD.totals, price=PRICE.price;
-    if(!T || !T.shares) return;
-    var sharesVal=round2(T.shares*price);
-    var avg=T.sharesCost/T.shares, adj=(T.sharesCost-T.net)/T.shares;
+    var T=TD.totals;
+    if(!T || !TD.positions) return;
+    if(!TD.positions.length){
+      renderHomePl(round2(0-(T.sharesCost||0)), T.net, T.realised);
+      setHTML('acct-cost-panels',''); return;
+    }
+    var selPos=posOf(SEL_TICKER);
+    var selPrice=PRICES[SEL_TICKER]||null;
+    var price=selPrice?selPrice.price:null;
+    var sharesVal=0;
+    TD.positions.forEach(function(p){ sharesVal=round2(sharesVal+holdingValue(p)); });
+    var avg=(selPos.avgCost!=null?selPos.avgCost:(price!=null?price:0));
+    var adj=(selPos.adjustedCost!=null?selPos.adjustedCost:avg);
     var unreal=round2(sharesVal-T.sharesCost);
+    renderHomePl(unreal, T.net, T.realised);
     var pc=T.premiumCash;
-    var chg=price-PRICE.prevClose, chgPct=PRICE.prevClose?chg/PRICE.prevClose*100:0;
+    var chg=(price!=null && selPrice)?price-selPrice.prevClose:0;
+    var chgPct=(selPrice && selPrice.prevClose)?chg/selPrice.prevClose*100:0;
 
-    /* 1. portfolio mix donut (Home) — cash IS the premium cash here, so two
-       slices; a third slice would double-count the same $674.72 */
-    var mixTotal=round2(sharesVal+T.cash);
-    setHTML('ch-mix', ringSVG([
-      {value:sharesVal,color:COL.gold},
-      {value:T.cash,color:COL.blue}
-    ], tr('ch_mix_total','Total'), fmt$(mixTotal)));
-    setHTML('ch-mix-legend', legendHTML([
-      {color:COL.gold, label:tr('h_shares','Shares'), value:fmt$(sharesVal)+' · '+Math.round(sharesVal/mixTotal*100)+'%'},
-      {color:COL.blue, label:tr('wd_premcash','Premium cash'), value:fmt$(T.cash)+' · '+Math.round(T.cash/mixTotal*100)+'%'}
-    ]));
-    setHTML('ch-mix-cap', 'UBER '+fmt$(price)+' · <span class="'+(chg<0?'down':'up')+' mono">'+fmtSign$(chg)+' · '+fmtPct(chgPct,2)+'</span> · '+tr('q_prev','Prev close')+' '+fmt$(PRICE.prevClose));
+    /* 1. portfolio mix ring (Home) — holdings + premium cash +
+       investment cash as separate slices; the investment slice and
+       legend row appear only when investment cash is not $0, so the
+       current look is unchanged. A negative pool cannot be drawn as a
+       slice; its legend row still shows the figure with a warning. */
+    var invCash=(T.investmentCash!=null)?T.investmentCash:0;
+    var mixTotal=round2(sharesVal+T.totalCash);
+    var mixSlices=TD.positions.map(function(p){ return {value:holdingValue(p),color:p.color}; });
+    mixSlices.push({value:T.premiumCash,color:COL.blue});
+    if(invCash>0.005) mixSlices.push({value:invCash,color:'#5ea58f'});
+    setHTML('ch-mix', ringSVG(mixSlices, tr('ch_mix_total','Total'), fmt$(mixTotal)));
+    var mixLegend=TD.positions.map(function(p){
+      var v=holdingValue(p);
+      var lab=TD.positions.length>1 ? p.ticker+' · '+p.shares+' '+tr('h_shares','Shares') : tr('h_shares','Shares');
+      return {color:p.color, label:lab, value:fmt$(v)+' · '+(mixTotal?Math.round(v/mixTotal*100):0)+'%'};
+    });
+    mixLegend.push({color:COL.blue, label:tr('wd_premcash','Premium cash'), value:fmt$(T.premiumCash)+' · '+(mixTotal?Math.round(T.premiumCash/mixTotal*100):0)+'%'});
+    if(Math.abs(invCash)>0.005) mixLegend.push({color:'#5ea58f',
+      label:(invCash<0?'⚠ ':'')+tr('inv_cash','Investment cash (waiting to invest)'),
+      value:fmt$(invCash)+' · '+(mixTotal?Math.round(invCash/mixTotal*100):0)+'%'});
+    setHTML('ch-mix-legend', legendHTML(mixLegend));
+    if(TD.positions.length>1){
+      setHTML('ch-mix-cap', TD.positions.map(function(p){
+        var pr=priceOf(p.ticker);
+        if(!pr || typeof pr.price!=='number') return p.ticker+' —';
+        var c=pr.price-pr.prevClose, cp=pr.prevClose?c/pr.prevClose*100:0;
+        return p.ticker+' '+fmt$(pr.price)+' · <span class="'+(c<0?'down':'up')+' mono">'+fmtSign$(c)+' · '+fmtPct(cp,2)+'</span>';
+      }).join('<br>'));
+    } else if(price!=null) {
+      setHTML('ch-mix-cap', SEL_TICKER+' '+fmt$(price)+' · <span class="'+(chg<0?'down':'up')+' mono">'+fmtSign$(chg)+' · '+fmtPct(chgPct,2)+'</span> · '+tr('q_prev','Prev close')+' '+fmt$(selPrice.prevClose));
+    } else {
+      setHTML('ch-mix-cap', SEL_TICKER+' —');
+    }
 
     /* 2. premium income by month (Options) */
     var months=monthlyNet();
@@ -1530,7 +2314,7 @@
 
     /* 3. trade outcomes donut (Options) */
     var expired=0, assigned=0, openN=0, pendN=0;
-    TD.trades.forEach(function(t){ var o=deriveOutcome(t).text;
+    filteredTrades().forEach(function(t){ var o=deriveOutcome(t).text;
       if(o.indexOf('Expired')===0) expired++;
       else if(o.indexOf('Assigned')===0) assigned++;
       else if(o==='Open') openN++;
@@ -1542,13 +2326,13 @@
       {color:COL.blue,label:tr('ch_out_asg','Assigned'),value:countTxt(assigned)}
     ];
     if(openN>0){ outSlices.push({value:openN,color:COL.amber}); outLegend.push({color:COL.amber,label:tr('ch_out_open','Open'),value:countTxt(openN)}); }
-    if(pendN>0){ outSlices.push({value:pendN,color:'#c98f2e'}); outLegend.push({color:'#c98f2e',label:tr('ch_out_pend','Outcome pending'),value:countTxt(pendN)}); }
-    setHTML('ch-outcomes', donutSVG(outSlices, tr('opt_trades','Trades'), curLang==='my'?myDigits(TD.trades.length):String(TD.trades.length)));
+    if(pendN>0){ outSlices.push({value:pendN,color:'#d9a441'}); outLegend.push({color:'#d9a441',label:tr('ch_out_pend','Outcome pending'),value:countTxt(pendN)}); }
+    setHTML('ch-outcomes', donutSVG(outSlices, tr('opt_trades','Trades'), curLang==='my'?myDigits(filteredTrades().length):String(filteredTrades().length)));
     setHTML('ch-outcomes-legend', legendHTML(outLegend));
 
     /* 5. calls vs puts (Options) */
     var putN=0, callN=0, putNet=0, callNet=0;
-    TD.trades.forEach(function(t){ var n=netOf(t);
+    filteredTrades().forEach(function(t){ var n=netOf(t);
       if(t.type==='Put'){ putN++; putNet=round2(putNet+n); } else { callN++; callNet=round2(callNet+n); }
     });
     function cpLabel(type,n,net){
@@ -1561,7 +2345,7 @@
     ], {rowH:40}));
 
     /* 4. premium per trade (Options), oldest first */
-    var chrono=TD.trades.slice().sort(function(a,b){ return a.date<b.date?-1:1; });
+    var chrono=filteredTrades().slice().sort(function(a,b){ return a.date<b.date?-1:1; });
     setHTML('ch-pertrade', hbarsSVG(chrono.map(function(t){
       var oc=deriveOutcome(t).text;
       var col = oc.indexOf('Expired')===0 ? COL.green : oc.indexOf('Assigned')===0 ? COL.blue : COL.amber;
@@ -1574,18 +2358,32 @@
     /* 9. $500 readiness gauge (Home CashVault) */
     setHTML('ch-gauge', gaugeSVG(pc));
 
-    /* 6. cost vs price bars (Account) */
-    setHTML('ch-cost', vbarsSVG([
-      {label:tr('ch_cost_avg','Avg|cost').split('|'), value:round2(avg), color:COL.amber},
-      {label:tr('ch_cost_adj','Adjusted|cost').split('|'), value:round2(adj), color:COL.blue},
-      {label:tr('ch_cost_now','Price|now').split('|'), value:round2(price), color:price>=adj?COL.green:COL.red}
-    ], {}));
-    setHTML('ch-cost-cap', L(
-      T.shares+' shares · total cost '+fmt$(T.sharesCost)+' · value '+fmt$(sharesVal),
-      'ရှယ်ယာ '+myDigits(T.shares)+' · စုစုပေါင်း စားရိတ် '+fmt$(T.sharesCost)+' · တန်ဖိုး '+fmt$(sharesVal)));
+    /* 6. cost vs price — one small panel per holding, each on its own
+       scale; a single holding renders as the one panel it always was */
+    var multiPos=TD.positions.length>1;
+    setHTML('acct-cost-panels', TD.positions.map(function(p){
+      var pr=priceOf(p.ticker);
+      var pAvg=(p.avgCost!=null?p.avgCost:0);
+      var pAdj=(p.adjustedCost!=null?p.adjustedCost:pAvg);
+      var bars=[
+        {label:tr('ch_cost_avg','Avg|cost').split('|'), value:round2(pAvg), color:COL.amber},
+        {label:tr('ch_cost_adj','Adjusted|cost').split('|'), value:round2(pAdj), color:COL.blue}
+      ];
+      if(pr && typeof pr.price==='number'){
+        bars.push({label:tr('ch_cost_now','Price|now').split('|'), value:round2(pr.price),
+          color:pr.price>=pAdj?COL.green:COL.red});
+      }
+      var valTxt=(pr && typeof pr.price==='number') ? fmt$(holdingValue(p)) : '—';
+      var cap=L((multiPos?p.ticker+' · ':'')+p.shares+' shares · total cost '+fmt$(p.cost)+' · value '+valTxt,
+                (multiPos?p.ticker+' · ':'')+'ရှယ်ယာ '+myDigits(p.shares)+' · စုစုပေါင်း စားရိတ် '+fmt$(p.cost)+' · တန်ဖိုး '+valTxt);
+      return '<div class="panel"><h3>'+escHtml((multiPos?p.ticker+' · ':'')+tr('ch_cost','Cost vs price'))+'</h3>'+
+        '<div class="chart-wrap">'+vbarsSVG(bars,{})+'</div>'+
+        '<div class="chart-cap">'+escHtml(cap)+'</div></div>';
+    }).join(''));
 
-    /* 7. P&L waterfall (Account) */
+    /* 7. P&L waterfall (Account) — account-level, all holdings combined */
     setHTML('ch-waterfall', waterfallSVG(unreal, T.net));
+    setHTML('ch-waterfall-cap', L('All holdings','ပိုင်ဆိုင်မှုအားလုံး၏ စုစုပေါင်း အရှုံးအမြတ်ရလဒ်'));
   }
 
   /* ---------- render every figure from PRICE + TD ---------- */
@@ -1603,11 +2401,17 @@
   }
   function applyData(){
     var T=TD.totals;
-    var price=PRICE.price, prev=PRICE.prevClose;
-    var sharesVal=T.shares*price;
-    var avg=T.sharesCost/T.shares, adj=(T.sharesCost-T.net)/T.shares;
-    var chg=price-prev, chgPct=prev?chg/prev*100:0;
-    var vsCost=avg?(price/avg-1)*100:0;
+    var selPos=posOf(SEL_TICKER);
+    var selPrice=PRICES[SEL_TICKER]||null;
+    if(selPrice) PRICE=selPrice;
+    var price=selPrice?selPrice.price:null;
+    var prev=selPrice?selPrice.prevClose:null;
+    var sharesVal=0;
+    (TD.positions||[]).forEach(function(p){ sharesVal+=holdingValue(p); });
+    var avg=(selPos.avgCost!=null?selPos.avgCost:(price!=null?price:0));
+    var adj=(selPos.adjustedCost!=null?selPos.adjustedCost:avg);
+    var chg=(price!=null && prev!=null)?price-prev:0;
+    var chgPct=prev?chg/prev*100:0;
     var unreal=sharesVal-T.sharesCost;
     var pc=T.premiumCash, spare=pc-500;
     var ready=pc>=500;
@@ -1615,22 +2419,42 @@
     var ot=openTrade();
     var todayISO=etTodayISO();
     var expired=0, assigned=0;
-    TD.trades.forEach(function(t){ var o=deriveOutcome(t).text; if(o.indexOf('Expired')===0) expired++; if(o.indexOf('Assigned')===0) assigned++; });
+    filteredTrades().forEach(function(t){ var o=deriveOutcome(t).text; if(o.indexOf('Expired')===0) expired++; if(o.indexOf('Assigned')===0) assigned++; });
 
     /* home glance is now the portfolio mix donut, drawn by renderCharts() */
 
-    /* cash vault */
+    /* cash vault — premium cash only; investment cash gets its own
+       line only when it is not $0 */
     setText('v-amt', fmt$(pc));
+    var vInv=document.getElementById('v-inv');
+    if(vInv){
+      var invC=(T.investmentCash!=null)?T.investmentCash:0;
+      vInv.hidden=Math.abs(invC)<=0.005;
+      if(!vInv.hidden){
+        var invTxt=(invC<0?'⚠ ':'')+
+          tr('inv_cash','Investment cash (waiting to invest)')+' '+fmt$(invC);
+        vInv.textContent=L(invTxt,invTxt);
+      }
+    }
     setText('v-bar-amt', barAmt+' / $500');
     setKey('vault_ready', ready
       ? L('$500 ready to send ✓','ငွေလွှဲပို့ရန် ၅၀၀$ အဆင်သင့်ရှိ ✓')
       : 'Not yet · '+fmt$(500-pc)+' to go');
 
     /* doors */
-    setText('d-price','UBER '+fmt$(price));
+    setText('d-price', TD.positions.length>1
+      ? TD.positions.map(function(p){ var pr=priceOf(p.ticker); return p.ticker+' '+((pr&&typeof pr.price==='number')?fmt$(pr.price):'—'); }).join(' · ')
+      : SEL_TICKER+' '+(price!=null?fmt$(price):'—'));
+    setText('chip-tickers', TD.positions.length>1 ? knownTickers().join(' · ')
+      : SEL_TICKER+' · '+(selPrice?(selPrice.exchange||'NYSE'):'—'));
+    setText('acct-holdings', TD.positions.map(function(p){ return p.shares+' '+p.ticker; }).join(' · '));
     var dc=document.getElementById('d-change');
-    if(dc){ dc.textContent=fmtPct(chgPct,2); dc.className=(chg<0?'down':'up')+' mono'; }
-    drawSpark();
+    if(dc){
+      if(price!=null){ dc.textContent=fmtPct(chgPct,2); dc.className=(chg<0?'down':'up')+' mono'; }
+      else { dc.textContent='—'; dc.className='mono'; }
+    }
+    if(selPrice) drawSpark();
+    else { var sp=document.getElementById('d-spark'); if(sp) sp.setAttribute('points',''); }
     var pill=document.getElementById('opt-pill');
     if(pill){
       if(!ot){ pill.style.display='none'; }
@@ -1641,65 +2465,127 @@
     }
     if(ot){
       setKey('opt_next', L('Next expiry','နောက်ဆုံးအာမခံစာချုပ်ကုန်ဆုံးရက်'));
-      setKey('opt_next_v', L(fmtDateDow(ot.expiry)+' · $'+ot.strike+' '+ot.type.toLowerCase()+' · '+ot.lots+' lots',
-                             fmtNextExpiryMy(ot.expiry)+' · '+myDigits(ot.strike)+'$ '+typeMy(ot.type)+' · '+myDigits(ot.lots)+' ခု'));
+      var otTick = tradeTickers().length>1 ? tickerOf(ot.ticker)+' · ' : '';
+      setKey('opt_next_v', L(otTick+fmtDateDow(ot.expiry)+' · $'+ot.strike+' '+ot.type.toLowerCase()+' · '+ot.lots+' lots',
+                             otTick+fmtNextExpiryMy(ot.expiry)+' · '+myDigits(ot.strike)+'$ '+typeMy(ot.type)+' · '+myDigits(ot.lots)+' ခု'));
     } else {
       setKey('opt_next', L('Next expiry','နောက်ဆုံးအာမခံစာချုပ်ကုန်ဆုံးရက်'));
       setKey('opt_next_v', L('No open contracts','ဖွင့်ထားသော စာချုပ် မရှိပါ'));
     }
     setKey('opt_sum', L(TD.trades.length+' trades · '+fmt$(T.net)+' premiums kept',
                         'အရောင်းအဝယ် '+myDigits(TD.trades.length)+' ခု · အာမခံကြေး (ဝင်ငွေ) '+fmt$(T.net)+' ရရှိ'));
-    setKey('pill_ready', L(barAmt+' ready', barAmt+' အဆင်သင့်'));
-    setKey('wd_line2', L('Premium cash '+fmt$(pc)+' covers this month, with '+fmt$(spare)+' to spare',
-                         'အာမခံကြေးငွေသား '+fmt$(pc)+' သည် ဒီလကို လုံလောက်ပြီး '+fmt$(spare)+' ပိုပါသည်'));
-    if(T.withdrawals>0) setKey('wd_line', 'Monthly $500 remittance · '+fmt$(T.withdrawals)+' sent so far');
-    setKey('acct_line', L('avg cost '+fmt$(avg)+' · adjusted '+fmt$(adj)+' after premiums',
-                          'သင်၏ပျမ်းမျှဝယ်စျေး '+fmt$(avg)+' · အာမခံကြေးပြီးနောက် ညှိထားသော '+fmt$(adj)));
-    setKey('acct_line2', L('Funded '+fmt$(T.deposits)+' on '+fmtDate(TD.fundedDate),
-                           fmtDateMy(TD.fundedDate)+' တွင် '+fmt$(T.deposits)+' ဖြည့်သွင်းခဲ့'));
+    if(TD.positions.length>1){
+      setKey('acct_line', L('total cost '+fmt$(T.sharesCost)+' · value '+fmt$(sharesVal),
+                            'စုစုပေါင်း စားရိတ် '+fmt$(T.sharesCost)+' · တန်ဖိုး '+fmt$(sharesVal)));
+    } else {
+      setKey('acct_line', L('avg cost '+fmt$(avg)+' · adjusted '+fmt$(adj)+' after premiums',
+                            'သင်၏ပျမ်းမျှဝယ်စျေး '+fmt$(avg)+' · အာမခံကြေးပြီးနောက် ညှိထားသော '+fmt$(adj)));
+    }
+    var acctLine2En='Total funded '+fmt$(T.deposits);
+    var acctLine2My='စခဲ့သော အရင်းအနှီး '+fmt$(T.deposits);
+    if(T.investmentCash!=null && Math.abs(T.investmentCash)>0.005){
+      acctLine2En+=' · Investment cash (waiting to invest) '+
+        fmt$(T.investmentCash);
+      acctLine2My+=' · '+tr('inv_cash','Investment cash (waiting to invest)')+
+        ' '+fmt$(T.investmentCash);
+    }
+    setKey('acct_line2', L(acctLine2En, acctLine2My));
 
-    /* quotron view */
-    setText('q-price', fmt$(price));
+    /* quotron view — the selected holding only; while its price has not
+       loaded, show dashes, never another holding's name or price */
+    setText('q-sub', SEL_TICKER+(selPrice&&selPrice.name?' · '+selPrice.name:'')+(selPrice&&selPrice.exchange?' · '+selPrice.exchange:''));
+    var qImg=document.getElementById('q-preview');
+    if(qImg){
+      qImg.alt=SEL_TICKER+' price graph';
+      qImg.style.display=(SEL_TICKER==='UBER' && selPrice)?'':'none';
+    }
+    var qBtn=document.getElementById('q-open-fs');
+    if(qBtn) qBtn.disabled=!selPrice;
+    setText('q-price', price!=null?fmt$(price):'—');
     var qc=document.getElementById('q-change');
-    if(qc){ qc.textContent=fmtSign$(chg)+' · '+fmtPct(chgPct,2); qc.className='sub2 '+(chg<0?'down':'up')+' mono'; }
-    setText('q-prev', fmt$(prev));
+    if(qc){
+      if(price!=null){ qc.textContent=fmtSign$(chg)+' · '+fmtPct(chgPct,2); qc.className='sub2 '+(chg<0?'down':'up')+' mono'; }
+      else { qc.textContent='—'; qc.className='sub2 mono'; }
+    }
+    setText('q-prev', prev!=null?fmt$(prev):'—');
     setText('q-avg', fmt$(avg));
     setKey('q_adj', L('Adjusted '+fmt$(adj),'ညှိထားသော '+fmt$(adj)));
     setKey('lg_cost', L('Your avg cost '+fmt$(avg),'သင်၏ပျမ်းမျှဝယ်စျေး '+fmt$(avg)));
     setKey('lg_adjcost', L('Adjusted cost '+fmt$(adj),'ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် '+fmt$(adj)));
-    setText('q-low52', fmt$(PRICE.week52Low));
-    setText('q-high52', fmt$(PRICE.week52High));
-    setText('q-now', fmt$(price));
+    setText('q-low52', selPrice?fmt$(selPrice.week52Low):'—');
+    setText('q-high52', selPrice?fmt$(selPrice.week52High):'—');
+    setText('q-now', price!=null?fmt$(price):'—');
 
     /* options view — figures are now charts, drawn by renderCharts() */
 
-    /* withdrawals view */
+    /* withdrawals section (inside Remittance) */
     setText('w-premcash', fmt$(pc));
     setText('w-spare', fmt$(spare));
     var wf=document.getElementById('w-fill'); if(wf) wf.style.width=Math.min(100,pc/500*100)+'%';
     setText('w-bar-amt', barAmt+' / $500');
+    var wFlag=document.getElementById('w-flag');
+    if(wFlag){
+      wFlag.hidden=!(pc<-0.005);
+      if(!wFlag.hidden){
+        var wfTxt='⚠ Premium cash is below $0 — check the Cash, Trades and Shares logs.';
+        wFlag.textContent=L(wfTxt,wfTxt);
+      }
+    }
+    renderWithdrawalHistory();
 
     /* remittance view */
     renderRemittance();
 
     /* account view — holding figures are now charts, drawn by renderCharts() */
-    TD.shareBuys.forEach(function(b,i){
-      var key='buy'+(i+1);
-      if(b.type==='Put'){
-        setKey(key, L(b.shares+' shares · '+fmtDate(b.date)+' · put assigned @ '+fmtPrice(b.price),
-                      'ရှယ်ယာ '+myDigits(b.shares)+' · '+fmtDateMy(b.date)+' · '+fmtPrice(b.price)+' ပစ်စျေးအဝယ်မိ'));
-      } else {
-        setKey(key, L(b.shares+' shares · '+fmtDate(b.date)+' · bought @ '+fmtPrice(b.price),
-                      'ရှယ်ယာ '+myDigits(b.shares)+' · '+fmtDateMy(b.date)+' · @ '+fmtPrice(b.price)+' ဝယ်ယူ'));
-      }
-    });
-    setKey('funded', L('Initial funding · '+fmtDate(TD.fundedDate),'ကနဦးဖြည့်သွင်းငွေ · '+fmtDateMy(TD.fundedDate)));
+    var buysEl=document.getElementById('acct-buys');
+    if(buysEl){
+      var multiPos=TD.positions.length>1;
+      buysEl.innerHTML=(TD.shareBuys||[]).map(function(b){
+        var tk=multiPos ? tickerOf(b.ticker)+' · ' : '';
+        var lab;
+        if(b.type==='Put'){
+          lab=L(tk+b.shares+' shares · '+fmtDate(b.date)+' · put assigned @ '+fmtPrice(b.price),
+                tk+'ရှယ်ယာ '+myDigits(b.shares)+' · '+fmtDateMy(b.date)+' · '+fmtPrice(b.price)+' ပစ်စျေးအဝယ်မိ');
+        } else if(String(b.type).toLowerCase()==='sell' || String(b.type).toLowerCase()==='called'){
+          lab=L(tk+b.shares+' shares · '+fmtDate(b.date)+' · sold @ '+fmtPrice(b.price),
+                tk+'ရှယ်ယာ '+myDigits(b.shares)+' · '+fmtDateMy(b.date)+' · @ '+fmtPrice(b.price)+' ရောင်းချ');
+        } else {
+          lab=L(tk+b.shares+' shares · '+fmtDate(b.date)+' · bought @ '+fmtPrice(b.price),
+                tk+'ရှယ်ယာ '+myDigits(b.shares)+' · '+fmtDateMy(b.date)+' · @ '+fmtPrice(b.price)+' ဝယ်ယူ');
+        }
+        return '<div class="kv"><span class="k">'+escHtml(lab)+'</span><span class="v mono">'+fmt$(b.amount)+'</span></div>';
+      }).join('');
+    }
+    setKey('funded', L('Total funded','စခဲ့သော အရင်းအနှီး'));
     setText('a-funded', fmt$(T.deposits));
-    setText('a-cash', fmt$(T.cash));
+    setText('a-premcash', fmt$(T.premiumCash));
+    var invRow=document.getElementById('a-invcash-row');
+    if(invRow) invRow.hidden=!(T.investmentCash!=null &&
+      Math.abs(T.investmentCash)>0.005);
+    setText('a-invcash', fmt$(T.investmentCash||0));
+    setText('a-cash', fmt$(T.totalCash));
+    var realRow=document.getElementById('a-realised-row');
+    if(realRow) realRow.hidden=!(T.realised!=null &&
+      Math.abs(T.realised)>0.005);
+    setText('a-realised', fmtSign$(T.realised||0));
+    var poolFlag=document.getElementById('a-pool-flag');
+    if(poolFlag){
+      var pf=(T.cashPools&&T.cashPools.flags)||{};
+      var pfTxt='';
+      if(pf.premiumNegative) pfTxt+='⚠ Premium cash is below $0. ';
+      if(pf.investmentNegative) pfTxt+='⚠ Investment cash is below $0. ';
+      if(pf.unknownPurpose) pfTxt+='⚠ A Cash row has an unknown Purpose tag. ';
+      if(pf.identityOk===false) pfTxt+='⚠ Cash pools do not reconcile. ';
+      if(pfTxt) pfTxt+='Check the Cash, Trades and Shares logs.';
+      poolFlag.hidden=!pfTxt;
+      if(pfTxt) poolFlag.textContent=L(pfTxt,pfTxt);
+    }
 
+    renderHoldings();
+    renderTickerSelectors();
     renderTrades();
     renderCharts();
-    fsSyncOnData();
+    if(selPrice) fsSyncOnData();
     var fsOv=document.getElementById('fs-chart-overlay');
     if(fsOv && !fsOv.hidden) drawFsChart();
   }
@@ -1708,44 +2594,80 @@
   function fetchJSON(url){
     return fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
   }
-  function setPrices(j){
+  function priceObjFrom(j){
     var q=(j&&j.quote)||{};
-    if(typeof q.price!=='number' || !j.candles || !j.candles.length) return;
-    PRICE.price=q.price;
-    if(typeof q.prevClose==='number') PRICE.prevClose=q.prevClose;
-    if(typeof q.week52High==='number') PRICE.week52High=q.week52High;
-    if(typeof q.week52Low==='number') PRICE.week52Low=q.week52Low;
-    if(j.asOf) PRICE.asOf=j.asOf;
-    PRICE.candles=j.candles.map(function(c){ return [c[1],c[2],c[3],c[4]]; });
-    PRICE.dates=j.candles.map(function(c){ return c[0]; });
-    PRICE.closes=(j.closes&&j.closes.length)?j.closes.slice():PRICE.candles.map(function(c){ return c[3]; });
+    if(typeof q.price!=='number' || !j.candles || !j.candles.length) return null;
+    var candles=j.candles.map(function(c){ return [c[1],c[2],c[3],c[4]]; });
+    return {
+      symbol:j.symbol||'UBER', name:j.name||'', exchange:j.exchange||'',
+      price:q.price,
+      prevClose:(typeof q.prevClose==='number'?q.prevClose:q.price),
+      week52High:(typeof q.week52High==='number'?q.week52High:q.price),
+      week52Low:(typeof q.week52Low==='number'?q.week52Low:q.price),
+      asOf:j.asOf||'', candles:candles,
+      dates:j.candles.map(function(c){ return c[0]; }),
+      closes:(j.closes&&j.closes.length)?j.closes.slice():candles.map(function(c){ return c[3]; })
+    };
+  }
+  function setPrices(j){
+    if(!j) return;
+    var got=false;
+    if(j.symbols){
+      Object.keys(j.symbols).forEach(function(tk){
+        var po=priceObjFrom(j.symbols[tk]);
+        if(po){ PRICES[tickerOf(tk)]=po; got=true; }
+      });
+    }
+    if(!got){
+      var po2=priceObjFrom(j);
+      if(po2){ PRICES[tickerOf(j.symbol)]=po2; got=true; }
+    }
+    if(!got) return;
+    if(PRICES[SEL_TICKER]) PRICE=PRICES[SEL_TICKER];
     applyData();
   }
+  var pricesLoading=false, pricesQueued=false, sheetLiveLoaded=false;
   function loadPrices(){
-    return fetchJSON(FEED_URL).then(setPrices).catch(function(){
+    if(pricesLoading){ pricesQueued=true; return Promise.resolve(); }
+    pricesLoading=true;
+    var tickers=knownTickers();
+    if(!tickers.length) tickers=['UBER'];
+    var url=FEED_URL+'?symbols='+tickers.join(',');
+    function done(){
+      pricesLoading=false;
+      /* a holding that appeared while prices were loading gets its price
+         fetch now, instead of waiting for the next refresh cycle */
+      if(pricesQueued){ pricesQueued=false; maybeLoadNewTickers(); }
+    }
+    return fetchJSON(url).then(setPrices).catch(function(){
       return fetchJSON('assets/prices.json').then(setPrices).catch(function(){ /* keep last shown figures */ });
-    });
+    }).then(done, done);
+  }
+  function maybeLoadNewTickers(){
+    var missing=knownTickers().filter(function(tk){ return !PRICES[tk]; });
+    if(missing.length) loadPrices();
   }
   function setTrades(j){
     if(!j || !j.trades || !j.totals) return;
     TD.trades=j.trades.map(function(t){
-      return {date:t.date,type:t.type,strike:t.strike,expiry:t.expiry,lots:t.lots,gross:t.gross,fees:t.fees||0,outcome:t.outcome||''};
+      return {ticker:tickerOf(t.ticker),date:t.date,type:t.type,strike:t.strike,expiry:t.expiry,lots:t.lots,gross:t.gross,fees:t.fees||0,outcome:t.outcome||''};
     });
     if(j.shares&&j.shares.length){
-      TD.shareBuys=j.shares.map(function(s){ return {date:s.date,type:s.type,shares:s.shares,price:s.price,amount:s.amount}; });
+      TD.shareBuys=j.shares.map(function(s){ return {ticker:tickerOf(s.ticker),date:s.date,type:s.type,shares:s.shares,price:s.price,amount:s.amount}; });
     }
     if(j.cash&&j.cash.length){
-      for(var i=0;i<j.cash.length;i++){ if(j.cash[i].type==='Deposit'){ TD.fundedDate=j.cash[i].date; break; } }
+      TD.cashRows=j.cash.map(function(c){ return {date:c.date,type:c.type,amount:c.amount,purpose:c.purpose||''}; });
     }
-    var t=j.totals;
-    TD.totals={ gross:t.gross, fees:t.fees, net:t.net, shares:t.shares, sharesCost:t.sharesCost,
-      deposits:t.deposits, withdrawals:t.withdrawals||0,
-      cash:(t.cashDerived!=null?t.cashDerived:t.premiumCash),
-      premiumCash:(t.premiumCash!=null?t.premiumCash:t.cashDerived) };
+    computePositions();
     applyData();
+    maybeLoadNewTickers();
   }
   function loadTrades(){
-    return fetchJSON('assets/trades.json').then(setTrades).catch(function(){ /* keep baked-in trades */ });
+    /* assets/trades.json is a fallback only: once sheet-live rows have
+       loaded, the asset must never overwrite them */
+    return fetchJSON('assets/trades.json').then(function(j){
+      if(!sheetLiveLoaded) setTrades(j);
+    }).catch(function(){ /* keep baked-in trades */ });
   }
   function numOrNull(x){ return (typeof x==='number' && isFinite(x)) ? x : null; }
   function setRemittance(j){
@@ -1754,14 +2676,42 @@
     RM.summary=j.summary;
     if(typeof j.gemConfirmed==='boolean') RM.gemConfirmed=j.gemConfirmed;
     if(typeof j.premiumCash==='number') RM.premiumCash=j.premiumCash;
+    if(typeof j.investmentCash==='number') RM.investmentCash=j.investmentCash;
+    if(typeof j.totalCash==='number') RM.totalCash=j.totalCash;
+    if(j.cashPools) RM.cashPools=j.cashPools;
     if(typeof j.withdrawals==='number') RM.withdrawals=j.withdrawals;
     if(j.yangonWithdrawals) RM.yangonWithdrawals=j.yangonWithdrawals;
     if(j.remitLog) RM.remitLog=j.remitLog;
     if(j.suggested) RM.suggested=j.suggested;
+    if(j.earmarkPool) RM.earmarkPool=j.earmarkPool;
+    if(j.earmark) RM.earmark=j.earmark;
+    if(j.pairing) RM.pairing=j.pairing;
+    if(j.trades && j.trades.length && j.shareRows && j.shareRows.length){
+      sheetLiveLoaded=true;
+      TD.trades=j.trades.map(function(t){
+        return {ticker:tickerOf(t.ticker),date:t.date,type:t.type,strike:t.strike,expiry:t.expiry,lots:t.lots,gross:t.gross,fees:t.fees||0,outcome:t.outcome||''};
+      });
+      TD.shareBuys=j.shareRows.map(function(s2){
+        return {ticker:tickerOf(s2.ticker),date:s2.date,type:s2.type,shares:s2.shares,price:s2.price,amount:s2.amount};
+      });
+      if(j.cashRows && j.cashRows.length){
+        TD.cashRows=j.cashRows.map(function(c){ return {date:c.date,type:c.type,amount:c.amount,purpose:c.purpose||''}; });
+      }
+      computePositions();
+      maybeLoadNewTickers();
+    }
     RM.ledger=j.ledger.map(function(r){
+      /* new actuals fields, with legacy aliases as fallback so an older
+         feed (invested/topup/excess) still renders */
+      var sugYangon=numOrNull(r.suggestedYangon!=null?r.suggestedYangon:r.invested);
+      var actFronted=numOrNull(r.actualFronted!=null?r.actualFronted:r.topup);
+      var actRepay=numOrNull(r.actualRepayment!=null?r.actualRepayment:r.excess);
       return {month:r.month, premium:numOrNull(r.premium), wuSgd:numOrNull(r.wuSgd), wuUsd:numOrNull(r.wuUsd),
-        invested:numOrNull(r.invested), topup:numOrNull(r.topup), excess:numOrNull(r.excess),
-        owed:numOrNull(r.owedToHim), yangonSpent:numOrNull(r.yangonSpent), gemBalance:numOrNull(r.gemBalance),
+        suggestedYangon:sugYangon, invested:sugYangon,
+        actualFronted:actFronted, topup:actFronted,
+        actualRepayment:actRepay, excess:actRepay,
+        owedToHim:numOrNull(r.owedToHim), owed:numOrNull(r.owedToHim),
+        yangonSpent:numOrNull(r.yangonSpent), gemBalance:numOrNull(r.gemBalance),
         monthsLeft:numOrNull(r.monthsLeft), wuRate:numOrNull(r.wuRate), marketRate:numOrNull(r.marketRate),
         wuShortfall:numOrNull(r.wuShortfall), cumWuShortfall:numOrNull(r.cumWuShortfall)};
     });
@@ -1774,8 +2724,61 @@
   var lastLoad=0;
   function loadAll(){ lastLoad=Date.now(); loadPrices(); loadTrades(); loadRemittance(); }
   setInterval(loadAll, REFRESH_MS);
+
+  /* ---------- self-update: pick up new builds without a manual refresh ----------
+     Every 15 min (and on return to foreground) the page fetches version.json;
+     if it names a different build, the page reloads itself once. Any failure
+     (offline, missing file, bad JSON) leaves the current build running, and
+     the reload is deferred while a log form holds unsaved input or the
+     full-screen chart is open. */
+  var UPDATE_CHECK_MS = 15*60*1000;
+  var lastUpdateCheck=0;
+  var updateAttemptedVersion=null;
+  function rmFormDirty(){
+    var ids=['form-yw','form-rl','form-ep'];
+    for(var i=0;i<ids.length;i++){
+      var f=document.getElementById(ids[i]);
+      if(!f) continue;
+      var amt=f.querySelector('[name="amount"]');
+      var note=f.querySelector('[name="note"]');
+      var date=f.querySelector('[name="date"]');
+      var kind=f.querySelector('[name="kind"]');
+      if(amt && amt.value.trim()!=='') return true;
+      if(note && note.value.trim()!=='') return true;
+      if(date && date.value && date.value!==todayISO()) return true;
+      if(kind && kind.value && kind.value!=='credit') return true;
+    }
+    return false;
+  }
+  function fsChartOpen(){
+    var ov=document.getElementById('fs-chart-overlay');
+    return !!(ov && !ov.hidden);
+  }
+  function checkForUpdate(){
+    lastUpdateCheck=Date.now();
+    fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(j){
+      var v=j && j.version;
+      if(typeof v!=='string' || !v || v===BUILD_VERSION) return;
+      if(document.hidden) return; /* only reload while visible; retry next cycle */
+      if(rmFormDirty() || fsChartOpen()) return; /* defer; retry next cycle */
+      if(updateAttemptedVersion===v) return; /* already tried this build */
+      var attempted=null;
+      try{ attempted=sessionStorage.getItem('syfe-update-attempted'); }catch(e){}
+      if(attempted===v) return; /* already tried this build this session */
+      updateAttemptedVersion=v;
+      try{ sessionStorage.setItem('syfe-update-attempted', v); }catch(e){}
+      location.reload();
+    }).catch(function(){ /* offline or no version file: keep running this build */ });
+  }
+  setInterval(checkForUpdate, UPDATE_CHECK_MS);
+  setTimeout(checkForUpdate, 3000); /* catch a stale cached copy soon after opening */
   document.addEventListener('visibilitychange', function(){
-    if(!document.hidden && Date.now()-lastLoad>REFRESH_MS) loadAll();
+    if(document.hidden) return;
+    if(Date.now()-lastLoad>60*1000) loadAll();
+    if(Date.now()-lastUpdateCheck>5*60*1000) checkForUpdate();
   });
 
   /* ---------- language ---------- */
@@ -1785,47 +2788,47 @@
     st_equity:'စုစုပေါင်း တန်ဖိုး',
     st_shares:'ရှယ်ယာ တန်ဖိုး',
     glance_note:'ရှယ်ယာ + ငွေသား · ၄ ဒီဇင်ဘာ ၂၀၂၆ အထိ',
-    q_today:'ယနေ့', q_today2:'ယနေ့', q_prev:'ယခင် ပိတ်ဈေး', q_cost:'သင်၏ပျမ်းမျှဝယ်စျေး', q_adj:'ညှိထားသော $67.40',
+    q_today:'ယနေ့', q_today2:'ယနေ့', q_prev:'ယခင် ပိတ်ဈေး', q_cost:'သင်၏ပျမ်းမျှဝယ်စျေး', q_adj:'ညှိထားသော $66.97',
     v_lab:'ငွေသား လက်ကျန်',
     v_sub:'လစဉ် $500 ငွေလွှဲအတွက် အဆင်သင့်ရှိသော ငွေ',
-    vault_ready:'အဆင်သင့် ✓ · ပိုငွေ $174.72 ကို ရင်းနှီးမြှုပ်နှံထားဆဲ',
+    vault_ready:'အဆင်သင့် ✓ · ပိုငွေ $318.57 ကို ရင်းနှီးမြှုပ်နှံထားဆဲ',
+    nav_home:'ပင်မ',
     doors_h:'အသေးစိတ်ဝင်ကြည့်ရန်',
     nav_quotron:'နေ့စဉ်စျေးဇယား',
     nav_options:'ခေါ်စျေး/ပစ်စျေးစာချုပ်များ',
     nav_withdrawals:'ငွေထုတ်ယူမှုအကြိမ်အရေ',
     nav_account:'အကောင့်',
     pill_today:'ယနေ့ သက်တမ်းကုန်',
-    pill_ready:'$500 အဆင်သင့်',
     opt_next:'နောက်ဆုံးအာမခံစာချုပ်ကုန်ဆုံးရက်', opt_next_v:'ဖွင့်ထားသော စာချုပ် မရှိပါ',
-    opt_sum:'အရောင်းအဝယ် ၈ ခု · အာမခံကြေး (ဝင်ငွေ) $1,416.79 ရရှိ',
-    wd_line:'လစဉ် $500 ငွေလွှဲ · မပေးပို့ရသေး',
-    wd_line2:'အာမခံကြေးငွေသား $674.72 သည် ဒီလကို လုံလောက်ပြီး $174.72 ပိုပါသည်',
-    acct_line:'သင်၏ပျမ်းမျှဝယ်စျေး $71.64 · အာမခံကြေးပြီးနောက် ညှိထားသော $67.40',
-    acct_line2:'၇ အောက်တိုဘာ ၂၀၂၆ တွင် $23,186.93 ဖြည့်သွင်းခဲ့',
+    opt_sum:'အရောင်းအဝယ် ၉ ခု · အာမခံကြေး (ဝင်ငွေ) $1,560.64 ရရှိ',
+    acct_line2:'စခဲ့သော အရင်းအနှီး $23,186.93',
+    acct_line:'သင်၏ပျမ်းမျှဝယ်စျေး $71.64 · အာမခံကြေးပြီးနောက် ညှိထားသော $66.97',
     foot:"<span class='disc'>ဒီစာမျက်နှာက အစစ်အမှန် အကောင့် မဟုတ်ပါဘူး။ ဘာဘား မူမားတို့အတွက် ရှမ်းချိုရား ဖန်တီးပေးထားတဲ့ စာမျက်နှာပါ။ အစစ်အမှန် အကောင့်ကတော့ Syfe app မှာရှိပါတယ်။ စတော့ရောင်းတာဝယ်တာ ခေါ်စျေး/ပြစ်စျေးစာချုပ်ရောင်းတာတွေကိုတော့ Syfe app သုံးပြီးပဲ လုပ်နိုင်မှာပါ။ ဒီမှာတော့ အချိန်မရွေး စျေးအတက်အကျ ပိုက်ဆံအဝင်အထွက် စသည်တို့ကို အလွယ်တကူ ကြည့်နိုင်ရုံသက်သက်တာ အသုံးပြုနိုင်ပါတယ်။ စတော့နဲ့ကြီးပွါးချမ်းသာပြီး ဓမ္မဓါနများစွာလုပ်ဆောင်နိုင်ပါစေ 🙏🙏🙏</span>ဈေးနှုန်းများ — Yahoo Finance · ကိန်းဂဏန်းအားလုံး အမေရိကန်ဒေါ်လာ",
     foot_note:'ဤစာမျက်နှာရှိ မြန်မာအမည်အသစ်များသည် မူကြမ်းဖြစ်ပြီး သင့်စကားလုံးဖြင့် အစားထိုးရန် စောင့်နေပါသည်။',
     back:'ပင်မသို့ ပြန်သွားရန်',
     q_chart_title:'ဖယောင်းတိုင်ဇယား', q_full:'စျေးဇယားအပြည့်စုံကြည့်ရန်',
     lg_close:'နေ့စဉ် ဈေးနှုန်း မီးခွက်ပုံ',
     lg_cost:'သင်၏ပျမ်းမျှဝယ်စျေး $71.64',
-    lg_adjcost:'ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $67.40',
+    lg_adjcost:'ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် $66.97',
     q_52:'52 ပတ် အကွာအဝေး', q_low52:'52 ပတ် အနိမ့်ဆုံး', q_high52:'52 ပတ် အမြင့်ဆုံး', q_now:'လက်ရှိဈေး',
     opt_sub:'ရောင်းချခဲ့သော စာချုပ်အားလုံး၊ အသစ်မှ အဟောင်းသို့။ အာမခံကြေး (ဝင်ငွေ)များသည် $500 ငွေလွှဲ၏ အရင်းအမြစ်ဖြစ်သည်။',
     opt_trades:'အရောင်းအဝယ်', opt_split:'၇ ခု စာချုပ်သက်တမ်းကုန် · ၁ ခု လွှဲအပ်ခံရ',
-    opt_kept:'ရရှိထားသော အာမခံကြေး (ဝင်ငွေ)', opt_gross:'စုစုပေါင်း $1,418.00 · အခ $1.21',
+    opt_kept:'ရရှိထားသော အာမခံကြေး (ဝင်ငွေ)', opt_gross:'စုစုပေါင်း $1,562.00 · အခ $1.36',
     opt_open:'ယခုဖွင့်ထားဆဲ', opt_open_sub:'ဖွင့်ထားသော စာချုပ် မရှိပါ',
     th_date:'ရောင်းချသည့်နေ့', th_contract:'စာချုပ်', th_premium:'အာမခံကြေး (ဝင်ငွေ)', th_outcome:'အပြီးသတ်ရလဒ်',
     wd_sub:'ဘာဘား မူမားထံသို့ လစဉ် $500 ငွေလွှဲ — အော့ပ်ရှင်း အာမခံကြေး (ဝင်ငွေ)များမှ ပေးချေသည်။',
     wd_ready_h:'ဒီလအတွက် အဆင်သင့်',
     wd_premcash:'အာမခံကြေးငွေသား', wd_monthly:'လစဉ်ငွေလွှဲ', wd_spare:'ဒီလပြီးနောက် ပိုငွေ',
     wd_history:'မှတ်တမ်း', wd_empty_h:'ငွေထုတ်ယူမှု မရှိသေးပါ',
+    funded:'စခဲ့သော အရင်းအနှီး',
     wd_empty:'ပထမဆုံး $500 ပေးပို့သောအခါ ရက်စွဲနှင့်တကွ ဤနေရာတွင် မှတ်တမ်းတင်ပါမည်။',
-    acct_holding:'ပိုင်ဆိုင်မှု', h_shares:'ရှယ်ယာ', h_avg:'သင်၏ပျမ်းမျှဝယ်စျေး', h_cost:'စုစုပေါင်း စားရိတ်',
+    acct_holding:'ပိုင်ဆိုင်မှု', hold_h:'အစုကျပိုင်ဆိုင်ထားသော လုပ်ငန်းများ',
+    inv_cash:'ရင်းနှီးရန်စောင့်ဆိုင်းဆဲဖြစ်သော ထပ်ဖြည့်ငွေနှင့် ရောင်းရငွေ',
+    realised_gain:'လုပ်ငန်းတန်ဖိုးတက်၍ပြန်ထုတ်ရောင်းရာမှရသောအမြတ်', h_shares:'ရှယ်ယာ', h_avg:'သင်၏ပျမ်းမျှဝယ်စျေး', h_cost:'စုစုပေါင်း စားရိတ်',
     h_adj:'ညှိနှိုင်းပြင်ဆင်ထားသော စားရိတ် (အာမခံကြေးပြီးနောက်)', h_unreal:'စာရင်းပေါ် ရှိအရှုံး/အမြတ်',
     acct_how:'ရှယ်ယာများကို ဝယ်ယူခဲ့ပုံ',
     buy1:'ရှယ်ယာ ၃၀၀ · ၁၆ အောက်တိုဘာ ၂၀၂၆ · $72 ပစ်စျေးအဝယ်မိ',
     buy2:'ရှယ်ယာ ၃၄ · ၂၁ အောက်တိုဘာ ၂၀၂၆ · @ $68.50 ဝယ်ယူ',
-    funded:'ကနဦးဖြည့်သွင်းငွေ · ၇ အောက်တိုဘာ ၂၀၂၆',
     st_cash:'ငွေသား',
     ch_mix:'ပိုင်ဆိုင်မှု အချိုး', ch_mix_total:'စုစုပေါင်း',
     ch_monthly:'လအလိုက် အာမခံကြေး (ဝင်ငွေ)',
@@ -1844,12 +2847,11 @@
     rm_c2_h:'ရန်ကုန်တွင်ကျန်ရှိသေးသော ကျောက်ရောင်းရငွေ',
     rm_c3_h:'သံရုံးသို့ပြရန်ပို့ငွေ',
     rm_c4_h:'ဒီလ ရန်ကုန်မှ ထုတ်ယူရမည့်ငွေ',
-    rm_toconfirm:'အတည်ပြုရန် စောင့်နေပါသည်',
-    rm_ear_h:'အရံငွေ ဖယ်ထားမှု (ရန်ကုန်တွင် ကျောက်ရောင်းရငွေမှထုတ်ယူသုံးစွဲမှုများကို စတော့ရင်းနှီးမြှပ်နှံပေးရန်ဖယ်ထားသောအရံငွေပမာဏ)',
-    rm_ear_amt:'ရင်းနှီးမြှပ်နှံပေးရန် အရံဖယ်ထားသောငွေ',
-    rm_ear_inv:'အရံငွေမှ နှုတ်ယူပြီး ရင်းနှီးပြီးသော ပမာဏ',
-    rm_ear_rem:'လက်ကျန်ရှိသော အရံငွေ',
-    rm_ear_note:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းမရှိသေးပါ — ချန်ထားသောငွေ မရှိပါ။',
+    rm_ear_h:'ရန်ကုန်တွင် ကျောက်ရောင်းရငွေမှ ထုတ်ယူသုံးစွဲမှုများကို မှတ်သားထား၍ ငွေလွဲရန်မလိုတော့သည့်အဆိုပါပမာဏအား အရင်းအနှီးငွေအဖြစ် ပြောင်းလဲလျာထားရန်',
+    rm_ear_amt:'ထုတ်သုံးငွေဖြစ်၍ အစားထိုးရင်းနှီးပေးရန် လျာထားငွေ',
+    rm_ear_inv:'လျာထားငွေသုံး၍ ရင်းနှီးမြှပ်နှံထားသော ပမာဏ',
+    rm_ear_rem:'လက်ကျန်ရှိသေးသော လျာထားငွေ',
+    rm_ear_note:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းမရှိသေး၍ လျာထားငွေမရှိသေးပါ။',
     rm_log_yw:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်း',
     rm_log_sug:'အဆိုပါလစဉ်အတွက်ထုတ်ယူသုံးစွဲနိုင်သော ပမာဏ',
     rm_log_acct:'ငွေလွှဲ စာရင်းမှတ်တမ်း',
@@ -1857,11 +2859,13 @@
     rm_none_yw:'ရန်ကုန် ကျောက်မျက်ရတနာငွေမှ ထုတ်ယူသောအခါ ရက်စွဲနှင့်တကွ ဤနေရာတွင် မှတ်တမ်းတင်ပါမည်။',
     rm_sug_note:'အကိုးအကားသာ - ထုတ်ယူသုံးစွဲနိုင်သော ပမာဏအား ရှေ့လအနည်းငယ်စာ ဇယားချ၍ ခန့်မှန်းထားခြင်းသာဖြစ်သည်။ အမှန်တကယ်ထုတ်ယူသုံးစွဲငွေ နည်းခြင်း/များခြင်း ရှိပါက ခန့်မှန်းခြေပြောင်းလဲမည်။',
     rm_acct_credit:'ရှမ်းချိုရား ဖြည့်စွက်ထားသော စုစုပေါင်း',
+    rm_acct_note:'လက်တွေ့လွှဲငွေကိုသာထည့်တွက်သည်။ ရှေ့လများတွင်လွှဲမည့်ငွေများအတွက်ကြိုထည့်တွက်ထားခြင်းမရှိပါ။',
     rm_acct_empty_h:'ငွေလွှဲ မှတ်တမ်း မရှိသေးပါ',
     rm_acct_empty:'မှတ်တမ်းတင်ထားသော ငွေလွှဲ မရှိသေးပါ။',
     rm_form_h:'မှတ်တမ်းတင်ရန်',
     rm_f_yw_h:'ရန်ကုန် ငွေထုတ်ယူမှု မှတ်တမ်းတင်ရန်',
     rm_f_rl_h:'ငွေလွှဲ မှတ်တမ်းတင်ရန်',
+    rm_f_ep_h:'ရန်ကုန်ထုတ်သုံးငွေနှင့်အဆတူ ပြန်လည်ရင်းနှီးမြှပ်နှံပေးသည့်အခါတွင် မှတ်သားရန်',
     rm_f_amt:'ပမာဏ (USD)',
     rm_f_date:'ရက်စွဲ',
     rm_f_note:'မှတ်ချက်',
