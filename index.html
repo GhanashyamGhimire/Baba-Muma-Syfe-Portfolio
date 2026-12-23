@@ -171,6 +171,11 @@
   .chart-grid .panel{margin-bottom:0}
   .chart-svg{display:block;width:100%;height:auto}
   .chart-svg text{font-family:inherit}
+  .tl-viewport{overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:12px}
+  .tl-viewport:active{cursor:grabbing}
+  .tl-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .tl-inner{will-change:transform}
+  .tl-inner .chart-svg{width:100%}
   .lg-row{display:flex;gap:9px;align-items:baseline;padding:5px 0;font-size:14.5px}
   .lg-dot{flex:none;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
   .lg-val{margin-left:auto;font-weight:700;text-align:right;white-space:nowrap}
@@ -456,7 +461,7 @@
     </div>
     <div class="panel">
       <h3 data-i18n="ch_timeline">Expiry timeline</h3>
-      <div class="chart-wrap" id="ch-timeline"></div>
+      <div class="chart-wrap tl-viewport" id="ch-timeline" tabindex="0"></div>
     </div>
     <div class="panel">
       <table class="log" id="trade-table">
@@ -675,7 +680,7 @@
   /* build version: bump together with version.json on EVERY build and upload
      both files together; the page checks version.json and reloads itself
      when a newer build is live, so no manual refresh is needed */
-  var BUILD_VERSION = '2026.12.23.20';
+  var BUILD_VERSION = '2026.12.23.21';
   /* Yangon/gem features hidden for now (gem money arriving in Singapore);
      set true to restore suggested card, earmark panel/forms, gem card and logs. */
   var SHOW_YANGON_FEATURES = false;
@@ -2193,14 +2198,41 @@
     s+='</svg>';
     return s;
   }
-  /* expiry timeline: one marker per trade at its expiry date */
+  /* expiry timeline: dynamic width (never squeezed), drag pan,
+     pinch / wheel zoom, double-tap or double-click reset.
+     TL.zoom scales the virtual width and the SVG is re-rendered at
+     that width, so label type stays a constant readable size. */
+  var TL={zoom:1,pan:null,baseW:720};
+  function tlClampView(zoom,pan,baseW,viewW){
+    var minZ=Math.min(1,viewW/Math.max(1,baseW));
+    zoom=Math.max(minZ,Math.min(4,zoom));
+    var maxPan=Math.max(0,baseW*zoom-viewW);
+    pan=Math.max(0,Math.min(maxPan,pan||0));
+    return {zoom:zoom,pan:pan,maxPan:maxPan,minZoom:minZ};
+  }
+  function tlZoomAt(zoom,pan,factor,anchorX,baseW,viewW){
+    var coord=(pan+anchorX)/zoom;
+    var z=Math.max(Math.min(1,viewW/Math.max(1,baseW)),Math.min(4,zoom*factor));
+    return tlClampView(z,coord*z-anchorX,baseW,viewW);
+  }
+  function tlResetView(baseW,viewW){
+    var v=tlClampView(1,0,baseW,viewW);
+    v.pan=v.maxPan; /* default: latest expiries in view */
+    return v;
+  }
+  function tlViewW(){
+    var el=document.getElementById('ch-timeline');
+    return (el && el.clientWidth) ? el.clientWidth : 360;
+  }
   function timelineSVG(){
     var trades=filteredTrades().slice().sort(function(a,b){ return a.expiry<b.expiry?-1:1; });
     if(!trades.length) return '';
     var DAY=86400000;
-    var t0=parseISO(trades[0].expiry).getTime()-4*DAY;
-    var t1=parseISO(trades[trades.length-1].expiry).getTime()+4*DAY;
-    var W=360, H=132, left=14, right=W-14, axisY=72;
+    var t0=parseISO(trades[0].expiry).getTime()-6*DAY;
+    var t1=parseISO(trades[trades.length-1].expiry).getTime()+6*DAY;
+    var spanDays=Math.max(30,(t1-t0)/DAY);
+    TL.baseW=Math.round(Math.max(720,trades.length*88,spanDays*5.5));
+    var W=Math.round(TL.baseW*TL.zoom), H=156, left=42, right=W-42, axisY=78;
     function X(iso){ var t=parseISO(iso).getTime(); return left+(t-t0)/(t1-t0)*(right-left); }
     var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
     s+='<line x1="'+left+'" x2="'+right+'" y1="'+axisY+'" y2="'+axisY+'" stroke="'+COL.line+'" stroke-width="2"/>';
@@ -2208,26 +2240,104 @@
     while(m.getTime()<=t1){
       if(m.getTime()>=t0){
         var mx=left+(m.getTime()-t0)/(t1-t0)*(right-left);
-        s+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+(axisY-4)+'" y2="'+(axisY+4)+'" stroke="'+COL.ink2+'" stroke-width="1.5"/>';
-        var ml = curLang==='my' ? MONTHS_MY[m.getMonth()] : MONTHS[m.getMonth()];
-        s+='<text x="'+mx.toFixed(1)+'" y="16" text-anchor="middle" font-size="11" fill="'+COL.ink2+'">'+escHtml(ml)+'</text>';
+        s+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+(axisY-5)+'" y2="'+(axisY+5)+'" stroke="'+COL.ink2+'" stroke-width="1.5"/>';
+        var ml=(curLang==='my' ? MONTHS_MY[m.getMonth()] : MONTHS[m.getMonth()])+(m.getMonth()===0?' '+m.getFullYear():'');
+        s+='<text x="'+mx.toFixed(1)+'" y="16" text-anchor="middle" font-size="11.5" fill="'+COL.ink2+'">'+escHtml(ml)+'</text>';
       }
       m=new Date(m.getFullYear(), m.getMonth()+1, 1);
     }
+    var sameDay={};
+    trades.forEach(function(t){ sameDay[t.expiry]=(sameDay[t.expiry]||0)+1; });
+    var seenDay={};
     trades.forEach(function(t,i){
       var x=X(t.expiry), oc=deriveOutcome(t).text;
       var col = oc.indexOf('Expired')===0 ? COL.green : oc.indexOf('Assigned')===0 ? COL.blue : COL.amber;
-      var above=(i%2===0);
-      var ly=above ? axisY-30 : axisY+34;
-      var sy=above ? axisY-22 : axisY+22;
+      var level=i%3, above=(level!==1);
+      var ly=above ? axisY-34-(level===2?18:0) : axisY+42;
+      var sy=above ? ly+10 : axisY+26;
+      var dup=sameDay[t.expiry]>1, dupIdx=seenDay[t.expiry]||0; seenDay[t.expiry]=dupIdx+1;
+      var labX=x+(dup?(dupIdx-(sameDay[t.expiry]-1)/2)*76:0);
+      labX=Math.max(46,Math.min(W-46,labX));
       var lab = (tradeTickers().length>1 ? tickerOf(t.ticker)+' ' : '') + (curLang==='my' ? myDigits(t.strike)+'$'+typeMy(t.type) : '$'+t.strike+' '+t.type);
-      s+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+axisY+'" y2="'+sy+'" stroke="'+col+'" stroke-width="1.5"/>';
-      s+='<circle cx="'+x.toFixed(1)+'" cy="'+axisY+'" r="5" fill="'+col+'" stroke="#2a2933" stroke-width="1.5"/>';
-      s+='<text x="'+x.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="10.5" fill="'+COL.ink+'">'+escHtml(lab)+'</text>';
+      var dLab=curLang==='my' ? fmtContractExpiryMy(t.expiry) : fmtDateShort(t.expiry);
+      s+='<line x1="'+x.toFixed(1)+'" x2="'+labX.toFixed(1)+'" y1="'+axisY+'" y2="'+sy+'" stroke="'+col+'" stroke-width="1.5"/>';
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+axisY+'" r="5.5" fill="'+col+'" stroke="#2a2933" stroke-width="1.5"/>';
+      s+='<text x="'+labX.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+COL.ink+'">'+escHtml(lab)+'</text>';
+      s+='<text x="'+labX.toFixed(1)+'" y="'+(ly+14)+'" text-anchor="middle" font-size="10.5" fill="'+COL.ink2+'">'+escHtml(dLab)+'</text>';
     });
     s+='</svg>';
     return s;
   }
+  function renderTimeline(){
+    var el=document.getElementById('ch-timeline'); if(!el) return;
+    var svg=timelineSVG();
+    if(!svg){ el.innerHTML=''; return; }
+    var viewW=tlViewW();
+    var v=(TL.pan==null) ? tlResetView(TL.baseW,viewW) : tlClampView(TL.zoom,TL.pan,TL.baseW,viewW);
+    TL.zoom=v.zoom; TL.pan=v.pan;
+    el.innerHTML='<div class="tl-inner" style="width:'+Math.round(TL.baseW*TL.zoom)+'px;transform:translateX('+(-TL.pan)+'px)">'+svg+'</div>';
+  }
+  function tlApply(v){ TL.zoom=v.zoom; TL.pan=v.pan; renderTimeline(); }
+  (function bindTimeline(){
+    var el=document.getElementById('ch-timeline'); if(!el) return;
+    var pointers=new Map(), lastX=null, pinchD0=0, pinchZoom0=1, pinchPan0=0, pinchMid0=0;
+    var lastTap=0, downX=0, downT=0, moved=0;
+    function rectX(clientX){ return clientX-el.getBoundingClientRect().left; }
+    el.addEventListener('wheel',function(e){
+      e.preventDefault();
+      tlApply(tlZoomAt(TL.zoom,TL.pan||0,Math.exp(-e.deltaY*0.0016),rectX(e.clientX),TL.baseW,tlViewW()));
+    },{passive:false});
+    el.addEventListener('pointerdown',function(e){
+      try{ el.setPointerCapture(e.pointerId); }catch(err){}
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      lastX=e.clientX; downX=e.clientX; downT=Date.now(); moved=0;
+      if(pointers.size===2){
+        var pts=Array.from(pointers.values());
+        pinchD0=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+        pinchZoom0=TL.zoom; pinchPan0=TL.pan||0;
+        pinchMid0=rectX((pts[0].x+pts[1].x)/2);
+      }
+    });
+    el.addEventListener('pointermove',function(e){
+      if(!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pointers.size===2){
+        var pts=Array.from(pointers.values());
+        var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+        if(pinchD0>0 && d>0){
+          var coord=(pinchPan0+pinchMid0)/pinchZoom0;
+          var z=pinchZoom0*d/pinchD0;
+          tlApply(tlClampView(z,coord*z-pinchMid0,TL.baseW,tlViewW()));
+        }
+        moved=99; return;
+      }
+      if(lastX==null) return;
+      var dx=e.clientX-lastX; lastX=e.clientX; moved+=Math.abs(dx);
+      if(dx) tlApply(tlClampView(TL.zoom,(TL.pan||0)-dx,TL.baseW,tlViewW()));
+    });
+    function endPointer(e){
+      var wasSingle=pointers.size===1;
+      pointers.delete(e.pointerId);
+      if(pointers.size<2) pinchD0=0;
+      lastX=null;
+      if(wasSingle && moved<8 && Date.now()-downT<350){
+        var now=Date.now();
+        if(now-lastTap<350){ lastTap=0; tlApply(tlResetView(TL.baseW,tlViewW())); }
+        else lastTap=now;
+      }
+    }
+    el.addEventListener('pointerup',endPointer);
+    el.addEventListener('pointercancel',endPointer);
+    el.addEventListener('dblclick',function(){ tlApply(tlResetView(TL.baseW,tlViewW())); });
+    el.addEventListener('keydown',function(e){
+      var viewW=tlViewW();
+      if(e.key==='ArrowLeft'){ e.preventDefault(); tlApply(tlClampView(TL.zoom,(TL.pan||0)-80,TL.baseW,viewW)); }
+      else if(e.key==='ArrowRight'){ e.preventDefault(); tlApply(tlClampView(TL.zoom,(TL.pan||0)+80,TL.baseW,viewW)); }
+      else if(e.key==='+'||e.key==='='){ e.preventDefault(); tlApply(tlZoomAt(TL.zoom,TL.pan||0,1.35,viewW/2,TL.baseW,viewW)); }
+      else if(e.key==='-'){ e.preventDefault(); tlApply(tlZoomAt(TL.zoom,TL.pan||0,1/1.35,viewW/2,TL.baseW,viewW)); }
+      else if(e.key==='0'){ e.preventDefault(); tlApply(tlResetView(TL.baseW,viewW)); }
+    });
+  })();
   /* $500 readiness gauge: semicircle; scale is the next $500 milestone
      above premium cash, so the arc is never full and every $500 tick
      up to the scale maximum is marked and labelled */
@@ -2361,7 +2471,7 @@
     }), {rowH:36}));
 
     /* 8. expiry timeline (Options) */
-    setHTML('ch-timeline', timelineSVG());
+    renderTimeline();
 
     /* 9. $500 readiness gauge (Home CashVault) */
     setHTML('ch-gauge', gaugeSVG(pc));
