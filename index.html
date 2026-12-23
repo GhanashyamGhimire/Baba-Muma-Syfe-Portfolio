@@ -680,7 +680,7 @@
   /* build version: bump together with version.json on EVERY build and upload
      both files together; the page checks version.json and reloads itself
      when a newer build is live, so no manual refresh is needed */
-  var BUILD_VERSION = '2026.12.23.21';
+  var BUILD_VERSION = '2026.12.23.22';
   /* Yangon/gem features hidden for now (gem money arriving in Singapore);
      set true to restore suggested card, earmark panel/forms, gem card and logs. */
   var SHOW_YANGON_FEATURES = false;
@@ -2224,46 +2224,88 @@
     var el=document.getElementById('ch-timeline');
     return (el && el.clientWidth) ? el.clientWidth : 360;
   }
+  /* S-curve expiry timeline (.22): time left->right, bends alternate
+     labels above/below for full Burmese width. Past months compress
+     to summary points (count + premium); open + latest expiry groups
+     show full contract lines. Pan/zoom machinery unchanged. */
+  function tlGroupPoints(trades){
+    var byExpiry={}, order=[];
+    trades.forEach(function(t){
+      if(!byExpiry[t.expiry]){ byExpiry[t.expiry]=[]; order.push(t.expiry); }
+      byExpiry[t.expiry].push(t);
+    });
+    order.sort();
+    var groups=order.map(function(exp){
+      var ts=byExpiry[exp];
+      return {expiry:exp,trades:ts,
+        open:ts.some(function(t){ return deriveOutcome(t).text==='Open'; }),
+        gross:ts.reduce(function(a,t){ return a+(+t.gross||0); },0)};
+    });
+    /* full detail: every open group + the latest closed group */
+    var lastClosed=-1;
+    groups.forEach(function(g,i){ if(!g.open) lastClosed=i; });
+    var points=[], monthMap={};
+    groups.forEach(function(g,i){
+      if(g.open || i===lastClosed){
+        points.push({kind:'full',expiry:g.expiry,trades:g.trades,open:g.open,gross:g.gross});
+      }else{
+        var key=g.expiry.slice(0,7);
+        if(!monthMap[key]){
+          monthMap[key]={kind:'month',month:key,count:0,gross:0,expiry:g.expiry};
+          points.push(monthMap[key]);
+        }
+        monthMap[key].count+=g.trades.length;
+        monthMap[key].gross+=g.gross;
+        monthMap[key].expiry=g.expiry;
+      }
+    });
+    return points;
+  }
   function timelineSVG(){
     var trades=filteredTrades().slice().sort(function(a,b){ return a.expiry<b.expiry?-1:1; });
     if(!trades.length) return '';
-    var DAY=86400000;
-    var t0=parseISO(trades[0].expiry).getTime()-6*DAY;
-    var t1=parseISO(trades[trades.length-1].expiry).getTime()+6*DAY;
-    var spanDays=Math.max(30,(t1-t0)/DAY);
-    TL.baseW=Math.round(Math.max(720,trades.length*88,spanDays*5.5));
-    var W=Math.round(TL.baseW*TL.zoom), H=156, left=42, right=W-42, axisY=78;
-    function X(iso){ var t=parseISO(iso).getTime(); return left+(t-t0)/(t1-t0)*(right-left); }
-    var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
-    s+='<line x1="'+left+'" x2="'+right+'" y1="'+axisY+'" y2="'+axisY+'" stroke="'+COL.line+'" stroke-width="2"/>';
-    var m=new Date(t0); m=new Date(m.getFullYear(), m.getMonth(), 1);
-    while(m.getTime()<=t1){
-      if(m.getTime()>=t0){
-        var mx=left+(m.getTime()-t0)/(t1-t0)*(right-left);
-        s+='<line x1="'+mx.toFixed(1)+'" x2="'+mx.toFixed(1)+'" y1="'+(axisY-5)+'" y2="'+(axisY+5)+'" stroke="'+COL.ink2+'" stroke-width="1.5"/>';
-        var ml=(curLang==='my' ? MONTHS_MY[m.getMonth()] : MONTHS[m.getMonth()])+(m.getMonth()===0?' '+m.getFullYear():'');
-        s+='<text x="'+mx.toFixed(1)+'" y="16" text-anchor="middle" font-size="11.5" fill="'+COL.ink2+'">'+escHtml(ml)+'</text>';
-      }
-      m=new Date(m.getFullYear(), m.getMonth()+1, 1);
+    var points=tlGroupPoints(trades);
+    var step=200;
+    TL.baseW=Math.round(Math.max(720,points.length*step+80));
+    var W=Math.round(TL.baseW*TL.zoom), H=340;
+    var xs=points.map(function(p,i){ return (70+i*step)*TL.zoom; });
+    var ys=points.map(function(p,i){ return i%2===0 ? 240 : 110; });
+    /* extend curve a little past both ends */
+    var d='M '+Math.max(8,xs[0]-55*TL.zoom)+' '+ys[0];
+    for(var i=0;i<points.length;i++){
+      if(i===0){ d+=' L '+xs[0]+' '+ys[0]; continue; }
+      var mx=(xs[i-1]+xs[i])/2;
+      d+=' C '+mx+' '+ys[i-1]+', '+mx+' '+ys[i]+', '+xs[i]+' '+ys[i];
     }
-    var sameDay={};
-    trades.forEach(function(t){ sameDay[t.expiry]=(sameDay[t.expiry]||0)+1; });
-    var seenDay={};
-    trades.forEach(function(t,i){
-      var x=X(t.expiry), oc=deriveOutcome(t).text;
-      var col = oc.indexOf('Expired')===0 ? COL.green : oc.indexOf('Assigned')===0 ? COL.blue : COL.amber;
-      var level=i%3, above=(level!==1);
-      var ly=above ? axisY-34-(level===2?18:0) : axisY+42;
-      var sy=above ? ly+10 : axisY+26;
-      var dup=sameDay[t.expiry]>1, dupIdx=seenDay[t.expiry]||0; seenDay[t.expiry]=dupIdx+1;
-      var labX=x+(dup?(dupIdx-(sameDay[t.expiry]-1)/2)*76:0);
-      labX=Math.max(46,Math.min(W-46,labX));
-      var lab = (tradeTickers().length>1 ? tickerOf(t.ticker)+' ' : '') + (curLang==='my' ? myDigits(t.strike)+'$'+typeMy(t.type) : '$'+t.strike+' '+t.type);
-      var dLab=curLang==='my' ? fmtContractExpiryMy(t.expiry) : fmtDateShort(t.expiry);
-      s+='<line x1="'+x.toFixed(1)+'" x2="'+labX.toFixed(1)+'" y1="'+axisY+'" y2="'+sy+'" stroke="'+col+'" stroke-width="1.5"/>';
-      s+='<circle cx="'+x.toFixed(1)+'" cy="'+axisY+'" r="5.5" fill="'+col+'" stroke="#2a2933" stroke-width="1.5"/>';
-      s+='<text x="'+labX.toFixed(1)+'" y="'+ly+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+COL.ink+'">'+escHtml(lab)+'</text>';
-      s+='<text x="'+labX.toFixed(1)+'" y="'+(ly+14)+'" text-anchor="middle" font-size="10.5" fill="'+COL.ink2+'">'+escHtml(dLab)+'</text>';
+    d+=' C '+(xs[xs.length-1]+45*TL.zoom)+' '+ys[ys.length-1]+', '+(xs[xs.length-1]+70*TL.zoom)+' '+(ys[ys.length-1]+(ys[ys.length-1]>170?-35:35))+', '+(W-10)+' '+(ys[ys.length-1]+(ys[ys.length-1]>170?-55:55));
+    var s='<svg class="chart-svg" viewBox="0 0 '+W+' '+H+'" role="img">';
+    s+='<path d="'+d+'" fill="none" stroke="'+COL.line+'" stroke-width="3" stroke-linecap="round"/>';
+    points.forEach(function(p,i){
+      var x=xs[i], y=ys[i], above=(y<170);
+      var col=p.kind==='month' ? COL.ink2 : (p.open ? COL.amber : COL.green);
+      var anchor = x<110 ? 'start' : (x>W-110 ? 'end' : 'middle');
+      var tx = x<110 ? 10 : (x>W-110 ? W-10 : x);
+      var lines=[];
+      if(p.kind==='month'){
+        var dt=parseISO(p.expiry);
+        var mLab=curLang==='my' ? MONTHS_MY[dt.getMonth()] : MONTHS[dt.getMonth()]+' '+dt.getFullYear();
+        lines.push({t:mLab,b:1});
+        lines.push({t:(curLang==='my' ? myDigits(p.count)+' ခု' : p.count+' contracts')+' · $'+Math.round(p.gross).toLocaleString('en-US')});
+      }else{
+        var allExpired=p.trades.every(function(t){ return deriveOutcome(t).text.indexOf('Expired')===0; });
+        var dLab=curLang==='my' ? myDigits(parseISO(p.expiry).getDate())+' '+MONTHS_MY[parseISO(p.expiry).getMonth()] : fmtDateShort(p.expiry)+' '+parseISO(p.expiry).getFullYear();
+        lines.push({t:dLab+(allExpired?' ✓':''),b:1});
+        p.trades.forEach(function(t){
+          var lab=tickerOf(t.ticker)+' $'+t.strike+' '+t.type+' ×'+t.lots+' · $'+Math.round(+t.gross||0).toLocaleString('en-US');
+          lines.push({t:lab});
+        });
+      }
+      var blockH=lines.length*17;
+      var startY=above ? (y-18-blockH+14) : (y+30);
+      s+='<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="'+(p.open?10:8)+'" fill="'+col+'" stroke="#2a2933" stroke-width="2"/>';
+      lines.forEach(function(ln,li){
+        s+='<text x="'+tx.toFixed(1)+'" y="'+(startY+li*17)+'" text-anchor="'+anchor+'" font-size="'+(ln.b?14:12)+'"'+(ln.b?' font-weight="700"':'')+' fill="'+(ln.b?COL.ink:COL.ink2)+'">'+escHtml(ln.t)+'</text>';
+      });
     });
     s+='</svg>';
     return s;
