@@ -1,0 +1,373 @@
+# Refreshes assets/prices.json from Yahoo Finance (server-side) so the
+# Syfe Hub quotron stays current. The page cannot fetch Yahoo directly
+# (no CORS header), so this job fetches it here and commits the file.
+# Also refreshes assets/trades.json from the published Hub Log sheet
+# (Baba Muma Syfe Portfolio — Hub Log), so the Options log, holdings
+# and cash on the Hub update themselves when the user logs a trade.
+# Runs every 15 minutes during US market hours (13:00-21:59 UTC, Mon-Fri),
+# and can also be run manually from the Actions tab.
+# Re-pushed 2 Dec 2026: the schedule had not fired on its own (only manual
+# runs, plus two runs labelled Scheduled at odd hours outside this window),
+# so re-uploading this file re-registers the cron with GitHub. If it still
+# does not fire, toggle the workflow off and on in the Actions tab.
+# 3 Dec 2026 (Plan B): re-upload AND toggle both failed — no scheduled run
+# fired overnight (12:45 AM–6:00 AM SGT). So the minutes were changed from
+# */15 to 7,22,37,52 — same every-15-minutes cadence in the same market
+# hours, but a genuinely different schedule value, which forces GitHub to
+# register a fresh schedule instead of re-using the stuck one. The offset
+# also avoids the top-of-the-hour congestion GitHub warns about.
+
+name: Refresh prices
+
+on:
+  schedule:
+    - cron: '7,22,37,52 13-21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Fetch UBER daily OHLC from Yahoo Finance
+        run: |
+          python3 - <<'PYEOF'
+          import datetime, json, urllib.request
+
+          url = "https://query1.finance.yahoo.com/v8/finance/chart/UBER?range=10y&interval=1d"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.load(resp)
+
+          result = data["chart"]["result"][0]
+          meta = result["meta"]
+          stamps = result["timestamp"]
+          q = result["indicators"]["quote"][0]
+          # Yahoo leaves the latest day's close null for hours after the
+          # market closes (verified Mon 30 Nov 2026: O 66.49 H 66.28
+          # L 65.18 C null, volume 19.3M, regularMarketPrice 65.84).
+          # Skipping that candle made the Quotron fall back to Friday.
+          # Fall back to the live regularMarketPrice for the close
+          # instead of skipping the candle.
+          rmp = meta.get("regularMarketPrice")
+
+          candles = []
+          closes = []
+          for ts, o, h, l, c, v in zip(stamps, q["open"], q["high"], q["low"], q["close"], q["volume"]):
+              if c is None:
+                  if rmp is None:
+                      continue
+                  c = rmp
+              if o is None:
+                  o = c
+              if h is None:
+                  h = c
+              if l is None:
+                  l = c
+              day = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc).date().isoformat()
+              o, h, l, c = round(o, 2), round(h, 2), round(l, 2), round(c, 2)
+              candles.append([day, o, h, l, c])
+              closes.append([day, c])
+              last_volume = v
+
+          last = candles[-1]
+          window = candles[-252:]
+          out = {
+              "symbol": "UBER",
+              "name": "Uber Technologies, Inc.",
+              "exchange": "NYSE",
+              "currency": "USD",
+              "asOf": last[0],
+              "source": "Yahoo Finance",
+              "quote": {
+                  "price": last[4],
+                  "prevClose": closes[-2][1],
+                  "open": last[1],
+                  "high": last[2],
+                  "low": last[3],
+                  "volume": last_volume,
+                  "week52High": max(r[2] for r in window),
+                  "week52Low": min(r[3] for r in window),
+              },
+              "candles": candles,
+              "closes": closes,
+          }
+
+          # Only stamp updatedAt (and rewrite the file) when the content
+          # actually changed, so the Hub can show when the price was last
+          # updated instead of a meaningless per-run timestamp.
+          import os
+          changed = True
+          if os.path.exists("assets/prices.json"):
+              with open("assets/prices.json") as f:
+                  old = json.load(f)
+              old.pop("updatedAt", None)
+              changed = (old != out)
+          if changed:
+              out["updatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+              with open("assets/prices.json", "w") as f:
+                  json.dump(out, f, indent=1)
+                  f.write("\n")
+              print(f"Wrote {len(candles)} candles, asOf {last[0]}, close {last[4]}")
+          else:
+              print(f"No price change (asOf {last[0]}, close {last[4]}); prices.json untouched")
+          PYEOF
+
+      - name: Fetch Syfe Hub Log CSVs (published Google Sheet)
+        run: |
+          # The published endpoint 307-redirects to googleusercontent.com,
+          # so -L (follow redirects) is required.
+          BASE="https://docs.google.com/spreadsheets/d/e/2PACX-1vST1n76DQSVaRzfM3nyHUFyyTDJoubR8p8lz1gUCixtwpMd5dbc-c5INVd3DoDvge-aGWNzjPs8KusU/pub"
+          curl -sSL -o /tmp/trades.csv "$BASE?output=csv"
+          curl -sSL -o /tmp/shares.csv "$BASE?gid=521606790&output=csv"
+          curl -sSL -o /tmp/cash.csv "$BASE?gid=1522313297&output=csv"
+          wc -c /tmp/trades.csv /tmp/shares.csv /tmp/cash.csv
+
+      - name: Parse log and write assets/trades.json
+        run: |
+          python3 - <<'PYEOF'
+          import csv, json, sys
+          from datetime import datetime, timezone
+
+          # Known-good values. Updated 26 Dec 2026: 10 trades
+          # (9th UBER $68 call 22 Dec $144, 10th NKE $30 put 23 Dec
+          # $42), dad's gem wire $3,950.07 deposited 23 Dec tagged
+          # Purpose=Investment. Two-pool cash: premiumCash is options
+          # income only ($860.42); investmentCash is dry powder
+          # ($3,950.07); totalCash $4,810.49 must NEVER be written as
+          # premiumCash.
+          EXPECTED = {
+              "tradeCount": 10,
+              "gross": 1604.0,
+              "fees": 1.51,
+              "net": 1602.49,
+              "shares": 334,
+              "sharesCost": 23929.0,
+              "deposits": 27137.0,
+              "withdrawals": 0.0,
+              "realised": 0.0,
+              "premiumCash": 860.42,
+              "investmentCash": 3950.07,
+              "totalCash": 4810.49,
+          }
+
+          def money(x):
+              # Published CSVs render currency-formatted cells with a
+              # leading $ (e.g. Premium "$0.91", Gross "$273.00").
+              return round(float(str(x).strip().replace(",", "").replace("$", "")), 2)
+
+          def read_rows(path):
+              with open(path, newline="", encoding="utf-8-sig") as f:
+                  # Skip rows with no Date: the Trades Gross formula runs
+                  # down empty rows and renders as $0.00, which would
+                  # otherwise pass the non-empty check and crash on the
+                  # empty Strike.
+                  return [r for r in csv.DictReader(f)
+                          if any((v or "").strip() for v in r.values())
+                          and (r.get("Date") or "").strip()]
+
+          trades = []
+          seen = set()
+          dropped_dupes = 0
+          for r in read_rows("/tmp/trades.csv"):
+              t = {
+                  "date": r["Date"].strip(),
+                  "type": r["Type"].strip(),
+                  "strike": money(r["Strike"]),
+                  "expiry": r["Expiry"].strip(),
+                  "lots": int(float(r["Lots"])),
+                  "premium": money(r["Premium / contract ($)"]),
+                  # Gross is the source of truth — never recompute it from
+                  # premium x lots x 100. (The 27 Nov $68 call premium
+                  # $0.07 is a rounded display price — the fills were 2
+                  # lots @ $0.07 and 1 lot @ $0.06, $20 received in total;
+                  # the sheet now registers premium 0.06667 so the Gross
+                  # formula shows $20.00. Fix the cell, not this code.)
+                  "gross": money(r["Gross ($)"]),
+                  "fees": money(r["Fees ($)"]),
+                  "outcome": r["Outcome"].strip(),
+                  "ticker": (r.get("Ticker") or "").strip() or "UBER",
+              }
+              key = (t["date"], t["type"], t["strike"], t["expiry"], t["lots"],
+                     t["premium"], t["gross"], t["fees"])
+              if key in seen:
+                  dropped_dupes += 1
+                  continue
+              seen.add(key)
+              trades.append(t)
+          trades.sort(key=lambda t: t["date"])
+
+          shares = []
+          for r in read_rows("/tmp/shares.csv"):
+              # Type is Buy / Sell / Called / Put. Rows logged before the
+              # Type column existed were all buys, so an empty Type means Buy.
+              sh_type = (r.get("Type") or "").strip() or "Buy"
+              shares.append({
+                  "date": r["Date"].strip(),
+                  "type": sh_type,
+                  "shares": int(float(r["Shares"])),
+                  "price": money(r["Price ($)"]),
+                  # Amount is cost for Buy/Put, proceeds received for
+                  # Sell/Called.
+                  "amount": money(r["Amount ($)"]),
+                  "note": (r.get("Note") or "").strip(),
+                  "ticker": (r.get("Ticker") or "").strip() or "UBER",
+              })
+          shares.sort(key=lambda s: s["date"])
+
+          # Running average-cost maths, in date order. Buy/Put add shares
+          # at their Amount cost. Sell/Called remove cost basis =
+          # avg cost x shares sold; realised P&L = proceeds - cost basis.
+          # Sale proceeds are held for a new holding (capital gains are
+          # not withdrawn — only premium cash is), so track proceedsHeld:
+          # cumulative sale proceeds minus the cost of shares bought after
+          # a sale with those proceeds (later buys consume held proceeds
+          # first). premiumCash = cashDerived - proceedsHeld.
+          held_shares = 0
+          held_cost = 0.0
+          realised = 0.0
+          proceeds_held = 0.0
+          share_errors = []
+          for s in shares:
+              n, amt, typ = s["shares"], s["amount"], s["type"]
+              if n <= 0:
+                  share_errors.append(f"{s['date']}: shares {n} not positive")
+                  continue
+              if typ in ("Buy", "Put"):
+                  held_shares += n
+                  held_cost = round(held_cost + amt, 2)
+                  proceeds_held = round(proceeds_held - min(proceeds_held, amt), 2)
+              elif typ in ("Sell", "Called"):
+                  if n > held_shares:
+                      share_errors.append(
+                          f"{s['date']}: selling {n} shares but only "
+                          f"{held_shares} held")
+                      continue
+                  avg_cost = held_cost / held_shares if held_shares else 0.0
+                  basis = round(avg_cost * n, 2)
+                  realised = round(realised + (amt - basis), 2)
+                  held_shares -= n
+                  held_cost = round(held_cost - basis, 2)
+                  proceeds_held = round(proceeds_held + amt, 2)
+              else:
+                  share_errors.append(f"{s['date']}: unknown Type {typ!r}")
+
+          cash = []
+          for r in read_rows("/tmp/cash.csv"):
+              cash.append({
+                  "date": r["Date"].strip(),
+                  "type": r["Type"].strip(),
+                  "amount": money(r["Amount ($)"]),
+                  "note": (r.get("Note") or "").strip(),
+                  "purpose": (r.get("Purpose") or "").strip(),
+              })
+          cash.sort(key=lambda c: c["date"])
+
+          gross = round(sum(t["gross"] for t in trades), 2)
+          fees = round(sum(t["fees"] for t in trades), 2)
+          net = round(gross - fees, 2)
+          total_shares = held_shares
+          shares_cost = round(held_cost, 2)
+          deposits = round(sum(c["amount"] for c in cash if c["type"].lower() == "deposit"), 2)
+          withdrawals = round(sum(c["amount"] for c in cash if c["type"].lower() == "withdrawal"), 2)
+          # Cash rises by the full proceeds on a sale (basis removed from
+          # sharesCost, realised P&L added back): deposits + net -
+          # sharesCost + realised - withdrawals.
+          derived_cash = round(deposits + net - shares_cost + realised - withdrawals, 2)
+          # Two-pool chronological split (mirrors Hub/feed computeCashPools):
+          # same-date order deposits, premiums, sale proceeds, buys, withdrawals.
+          # Deposits/withdrawals draw tagged Purpose pool (blank defaults:
+          # Deposit=Investment, Withdrawal=Premium). Net premiums -> premium.
+          # Sale/Called proceeds -> investment. Buys draw investment first,
+          # excess from premium.
+          events = []
+          for i, c in enumerate(cash):
+              purpose = c["purpose"].strip().lower()
+              if c["type"].lower() == "deposit":
+                  pool = purpose if purpose in ("investment", "premium") else "investment"
+                  events.append((c["date"], 0, i, pool, c["amount"]))
+              elif c["type"].lower() == "withdrawal":
+                  pool = purpose if purpose in ("investment", "premium") else "premium"
+                  events.append((c["date"], 4, i, pool, -c["amount"]))
+          for i, t in enumerate(trades):
+              events.append((t["date"], 1, i, "premium", round(t["gross"] - t["fees"], 2)))
+          for i, sh in enumerate(shares):
+              if sh["type"] in ("Sell", "Called"):
+                  events.append((sh["date"], 2, i, "investment", sh["amount"]))
+              elif sh["type"] in ("Buy", "Put"):
+                  events.append((sh["date"], 3, i, "buy", sh["amount"]))
+          premium_cash = 0.0
+          investment_cash = 0.0
+          for _date, _ord, _i, pool, amt in sorted(events):
+              if pool == "premium":
+                  premium_cash = round(premium_cash + amt, 2)
+              elif pool == "investment":
+                  investment_cash = round(investment_cash + amt, 2)
+              else:  # buy: investment first, excess premium
+                  from_inv = min(max(investment_cash, 0.0), amt)
+                  investment_cash = round(investment_cash - from_inv, 2)
+                  premium_cash = round(premium_cash - (amt - from_inv), 2)
+          total_cash = round(premium_cash + investment_cash, 2)
+
+          totals = {
+              "gross": gross,
+              "fees": fees,
+              "net": net,
+              "tradeCount": len(trades),
+              "shares": total_shares,
+              "sharesCost": shares_cost,
+              "deposits": deposits,
+              "withdrawals": withdrawals,
+              "cashDerived": derived_cash,
+              "realised": round(realised, 2),
+              "premiumCash": premium_cash,
+              "investmentCash": investment_cash,
+              "totalCash": total_cash,
+          }
+
+          if dropped_dupes:
+              print(f"NOTE: dropped {dropped_dupes} duplicate trade row(s)")
+          problems = [f"{k}: got {totals[k]}, expected {want}"
+                      for k, want in EXPECTED.items() if totals[k] != want]
+          problems += share_errors
+          if problems:
+              print("VALIDATION GATE FAILED — not writing assets/trades.json:")
+              for p in problems:
+                  print(f"  - {p}")
+              print("The log sheet disagrees with the known snapshot. Fix the sheet,")
+              print("then re-run the workflow. prices.json is unaffected.")
+              sys.exit(1)
+
+          out = {
+              "trades": trades,
+              "shares": shares,
+              "cash": cash,
+              "totals": totals,
+              "updatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+          }
+          with open("assets/trades.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, indent=1, ensure_ascii=False)
+              f.write("\n")
+          print(f"Wrote assets/trades.json: {len(trades)} trades, gross {gross}, "
+                f"fees {fees}, net {net}, shares {total_shares}, cost {shares_cost}, "
+                f"deposits {deposits}, withdrawals {withdrawals}, cashDerived {derived_cash}, "
+                f"realised {round(realised, 2)}, premiumCash {premium_cash}, "
+                f"investmentCash {investment_cash}, totalCash {total_cash}")
+          PYEOF
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/prices.json assets/trades.json
+          if git diff --cached --quiet; then
+            echo "No price or trade change."
+          else
+            git commit -m "Refresh UBER prices and Syfe log"
+            git push
+          fi
